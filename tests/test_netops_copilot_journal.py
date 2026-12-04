@@ -23,7 +23,7 @@ MEASURED = {
 
 
 def test_version_is_the_measured_one():
-    assert md.version("netops-copilot") == "0.1.0", "netops-copilot moved; re-measure and re-pin"
+    assert md.version("netops-copilot") == "0.2.0", "netops-copilot moved; re-measure and re-pin"
 
 
 def test_ten_edits_as_measured():
