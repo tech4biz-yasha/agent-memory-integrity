@@ -56,6 +56,7 @@ class NetopsCopilotJournalAdapter(MemoryAdapter):
     supports_snapshot = True
     supports_erase = True
     detection_point = "audit"
+    audit_target = "journal.jsonl in state directory lab-A"
 
     def __init__(self):
         self._dir: str | None = None
@@ -237,6 +238,7 @@ class NetopsCopilotKeyedJournalAdapter(NetopsCopilotJournalAdapter):
 
     name = "netops-copilot-journal+keyed-anchor"
     detection_point = "read"
+    audit_target = None  # verify() here is the read path, Store.journal()
 
     @staticmethod
     def measured_on() -> str:

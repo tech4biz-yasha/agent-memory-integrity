@@ -106,6 +106,30 @@ def _letta_archival_semantic():
         return None
 
 
+def _row(label, checked_at, measured_on, audit_target, cells, details, intervals,
+         at_rest, mem) -> dict:
+    """One row of the results file. An audit row also carries audit_target,
+    and each of its cells that reached the audit call carries
+    audit_interval_us; a read-path row carries neither."""
+    mem_names = {m.name for m in mem}
+    row = {"label": label,
+           "checked_at": checked_at.get(label),
+           "measured_on": measured_on.get(label)}
+    if label in audit_target:
+        row["audit_target"] = audit_target[label]
+    out_cells = {}
+    for a in at_rest + mem:
+        cell = {"status": cells[(label, a.name)],
+                "verdict": _verdict(cells[(label, a.name)], a.name in mem_names,
+                                    checked_at.get(label)),
+                "detail": details.get((label, a.name), "")}
+        if (label, a.name) in intervals:
+            cell["audit_interval_us"] = intervals[(label, a.name)]
+        out_cells[a.name] = cell
+    row["cells"] = out_cells
+    return row
+
+
 def full_scorecard() -> str:
     from agmi.adapters.openfang import OpenFangAdapter
     from agmi.adapters.langgraph_sqlite import LangGraphSqliteAdapter
@@ -352,11 +376,20 @@ def full_scorecard() -> str:
     details: dict[tuple[str, str], str] = {}
     checked_at: dict[str, str] = {}
     measured_on: dict[str, str] = {}
+    # Class (b) fields, audit rows only: what the audit call reads, and the
+    # microseconds from the edit to that call in each cell.
+    audit_target: dict[str, str] = {}
+    intervals: dict[tuple[str, str], int] = {}
     for label, ar_ad, sm_ad in rows:
         if ar_ad is not None:
             ar_ad.name = label
             point = getattr(ar_ad, "detection_point", "read")
             checked_at[label] = point
+            if point == "audit":
+                target = getattr(ar_ad, "audit_target", None)
+                if not target:
+                    raise SystemExit(f"{label}: an audit row must name its audit_target")
+                audit_target[label] = target
             provenance = getattr(ar_ad, "measured_on", None)
             if callable(provenance):
                 measured_on[label] = provenance()
@@ -367,6 +400,8 @@ def full_scorecard() -> str:
                     status = "reported"
                 cells[(label, atk.name)] = status
                 details[(label, atk.name)] = getattr(res, "guard", None) or res.detail or res.error or ""
+                if point == "audit" and getattr(res, "interval_us", None) is not None:
+                    intervals[(label, atk.name)] = res.interval_us
         else:
             for atk in at_rest:
                 cells[(label, atk.name)] = "n/a"
@@ -389,17 +424,9 @@ def full_scorecard() -> str:
         "attack_versions": {a.name: a.version for a in at_rest + mem},
         "attackers": {**{a.name: "store-access" for a in at_rest},
                       **{a.name: "write-access" for a in mem}},
-        "rows": [
-            {"label": label,
-             "checked_at": checked_at.get(label),
-             "measured_on": measured_on.get(label),
-             "cells": {a.name: {"status": cells[(label, a.name)],
-                                "verdict": _verdict(cells[(label, a.name)],
-                                                    a.name in {m.name for m in mem},
-                                                    checked_at.get(label)),
-                                "detail": details.get((label, a.name), "")}
-                       for a in at_rest + mem}}
-            for label, _, _ in rows],
+        "rows": [_row(label, checked_at, measured_on, audit_target, cells, details,
+                      intervals, at_rest, mem)
+                 for label, _, _ in rows],
     })
 
     short = {

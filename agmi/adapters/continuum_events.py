@@ -52,6 +52,7 @@ class ContinuumEventsAdapter(MemoryAdapter):
     supports_replay = True
     supports_metadata = True
     detection_point = "audit"
+    audit_target = "run agmi-run-A in agent.db"
     attested = False
 
     def __init__(self):
@@ -284,3 +285,5 @@ class ContinuumEventsAttestedAdapter(ContinuumEventsAdapter):
 
     name = "continuum-events+attest"
     attested = True
+    audit_target = ("run agmi-run-A in agent.db and the signed head attestation for that run, "
+                    "held outside the store directory")

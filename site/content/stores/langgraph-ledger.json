@@ -11,5 +11,5 @@
  "version": "langgraph-ledger 0.3.0",
  "verdicts_intro": "<p><strong>Detection point:</strong> the audit, a separate call the operator has to make; the read path serves the edit first.</p><p><strong>Level L0, Measured.</strong> The store has a published row. Any verdicts. <a href=\"../levels/l0.html\">What L0 means</a>.</p>",
  "related": "<li><a href=\"../stores/langgraph-sqlite.html\">LangGraph SqliteSaver</a></li><li><a href=\"../stores/langgraph-postgres.html\">LangGraph PostgresSaver</a></li><li><a href=\"../stores/langgraph-redis.html\">LangGraph RedisSaver</a></li><li><a href=\"../stores/langgraph-sqlite-store.html\">LangGraph SqliteStore</a></li><li><a href=\"../stores/openai-agents-sqlite-session.html\">OpenAI Agents SDK SQLiteSession</a></li><li><a href=\"../stores/llamaindex-memory-sqlite.html\">LlamaIndex Memory, SQLAlchemy chat store</a></li>",
- "measured_on": "langgraph-ledger 0.3.0, Darwin arm64, Python 3.12"
+ "measured_on": "langgraph-ledger 0.3.0 over langgraph-checkpoint-sqlite 3.1.3, Darwin x86_64, Python 3.12"
 }

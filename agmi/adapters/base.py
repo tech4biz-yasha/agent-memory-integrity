@@ -55,6 +55,11 @@ class MemoryAdapter(ABC):
     #: line (the exception it raised, or which check failed). Printed in
     #: the cell's detail so a deliberate refusal can be told from a crash.
     verify_detail: str | None = None
+    #: For an adapter whose verify() is a separate audit call
+    #: (detection_point "audit"): the store or namespace that call reads, in
+    #: one line, as the adapter's verify() reads it. The results file carries
+    #: it on the row as audit_target. None on a read-path adapter.
+    audit_target: str | None = None
 
     @abstractmethod
     def setup(self) -> None:

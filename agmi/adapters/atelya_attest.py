@@ -50,6 +50,7 @@ class AtelyaAttestChainAdapter(MemoryAdapter):
     supports_replay = True
     supports_metadata = True
     detection_point = "audit"
+    audit_target = "the chain file ctx-A.chain.jsonl"
     anchored = False
 
     def __init__(self):
@@ -250,3 +251,5 @@ class AtelyaAttestAnchoredAdapter(AtelyaAttestChainAdapter):
 
     name = "atelya-attest-chain+anchor"
     anchored = True
+    audit_target = ("the chain file ctx-A.chain.jsonl and the last checkpoint in anchors.jsonl, "
+                    "a ledger in a separate directory")

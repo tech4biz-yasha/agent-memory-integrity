@@ -543,6 +543,9 @@ class WhiteMagicCrystalsCiphertextAuditAdapter(WhiteMagicCrystalsAdapter):
 
     name = "whitemagic-crystals+ciphertext-audit"
     detection_point = "audit"
+    audit_target = ("context a: the signed envelopes in crystals.json, checked against the "
+                    "off-store anchor public key without the decryption key, and their slot "
+                    "binding in slots.json")
 
     @staticmethod
     def measured_on() -> str:

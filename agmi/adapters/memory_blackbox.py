@@ -59,6 +59,8 @@ class MemoryBlackboxMdAdapter(MemoryAdapter):
     supports_replay = True
     supports_metadata = True
     detection_point = "audit"
+    audit_target = ("the watched files MEMORY.md and AGENTS.md; a write the scan records to "
+                    "MEMORY.md counts")
 
     def __init__(self):
         self._dir: str | None = None

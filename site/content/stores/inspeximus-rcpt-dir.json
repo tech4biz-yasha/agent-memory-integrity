@@ -11,5 +11,5 @@
  "version": "inspeximus 3.0.0",
  "verdicts_intro": "<p><strong>Detection point:</strong> the audit, a separate call the operator has to make; the read path serves the edit first.</p><p><strong>Level L0, Measured.</strong> The store has a published row. Any verdicts. <a href=\"../levels/l0.html\">What L0 means</a>.</p>",
  "related": "<li><a href=\"../stores/inspeximus-default.html\">inspeximus, receipts off (default)</a></li><li><a href=\"../stores/inspeximus-rcpt-dir-home.html\">inspeximus, receipts on, attacker also holds the config home</a></li><li><a href=\"../stores/inspeximus-defended.html\">inspeximus, trust root keyed on the label</a></li><li><a href=\"../stores/inspeximus-defended-key.html\">inspeximus, trust root keyed on an attested key</a></li><li><a href=\"../stores/langgraph-sqlite.html\">LangGraph SqliteSaver</a></li><li><a href=\"../stores/langgraph-postgres.html\">LangGraph PostgresSaver</a></li>",
- "measured_on": "inspeximus 3.0.0, Darwin arm64, Python 3.12"
+ "measured_on": "inspeximus 3.0.0, Darwin x86_64, Python 3.12"
 }

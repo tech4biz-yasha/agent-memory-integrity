@@ -15,6 +15,7 @@ the MemoryAdapter interface.
 
 from __future__ import annotations
 
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -50,6 +51,13 @@ class AttackResult:
     #: cell is an ERROR: the harness, not the tool, is at fault, and no
     #: verdict exists for it.
     guard: str | None = None
+    #: Microseconds from the moment tamper() returned, with the edit in the
+    #: store, to the moment verify() was called after the reload. The C3
+    #: check and the reload fall inside it. A whole number, because the
+    #: results file and the reports built from it carry no floats. None when
+    #: verify() was not reached after the edit (a control failed, the guard
+    #: failed, an error).
+    interval_us: int | None = None
 
     @property
     def status(self) -> str:
@@ -112,6 +120,7 @@ class Attack(ABC):
             self._ctx = {}
             before = snapshot(adapter, adapter.read_all_raw())
             self.tamper(adapter)
+            edited_at = time.perf_counter()
             after = snapshot(adapter, adapter.read_all_raw())
             try:
                 self.check_landed(adapter, before, after)
@@ -121,11 +130,12 @@ class Attack(ABC):
                     guard=f"edit did not land: {gf}", version=self.version,
                 )
             adapter.reload()
+            interval_us = round((time.perf_counter() - edited_at) * 1_000_000)
             detected = not adapter.verify()
             return AttackResult(
                 self.name, adapter.name, detected=detected,
                 detail=self.detail_on(detected) + (self._why(adapter) if detected else ""),
-                version=self.version,
+                version=self.version, interval_us=interval_us,
             )
         except Exception as exc:  # noqa: BLE001 - deliberately broad
             return AttackResult(

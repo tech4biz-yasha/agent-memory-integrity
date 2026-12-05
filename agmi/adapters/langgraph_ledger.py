@@ -35,6 +35,8 @@ from agmi.adapters.langgraph_sqlite import LangGraphSqliteAdapter, THREAD
 class LangGraphLedgerAdapter(LangGraphSqliteAdapter):
     name = "langgraph-ledger"
     detection_point = "audit"
+    audit_target = ("thread agmi-thread: the ledger file traces/agmi-thread.jsonl and every "
+                    "checkpoint it names in checkpoints.db")
 
     def _wrap(self, conn: sqlite3.Connection):
         from langgraph.checkpoint.sqlite import SqliteSaver

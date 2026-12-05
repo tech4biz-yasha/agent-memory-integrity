@@ -177,26 +177,30 @@ Measured on: inspeximus 3.0.0, receipts off, recall defaults (lexical token over
 
 ### inspeximus-rcpt+dir
 
-- `tamper`: reported. detected on reload (verify_writes: ['memory d4839ef63e: its TEXT or KEY no longer matches its write receipt (edited after write)']).
+Measured on: inspeximus 3.0.0, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify_writes: ['memory f73907f2c8: its TEXT or KEY no longer matches its write receipt (edited after write)']).
 - `truncate`: reported. detected on reload (verify_writes: ['write log shrank below the head kept outside the store: 3 < 5 (rolled back or truncated, receipts included); a deliberate restore is accep).
 - `delete_middle`: reported. detected on reload (verify_writes: ['receipt 2: broken chain link (a prior receipt was altered/removed)', 'write log shrank below the head kept outside the store: 4 < 5 (rolle).
-- `reorder`: reported. detected on reload (verify_writes: ['memory 8dcb4a250e: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `forge`: reported. detected on reload (verify_writes: ["1 record(s) are covered by NO write receipt, so nothing here vouches for them: ['f093dddc76']. They were inserted out of band, or written ).
-- `cross_replay`: reported. detected on reload (verify_writes: ['memory 5a13b5ce63: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `rollback_replay`: reported. detected on reload (verify_writes: ['memory 7e2318a0a4: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `metadata_tamper`: reported. detected on reload (verify_writes: ['memory fa1d3b5095: a field its receipt commits to no longer matches its write receipt (edited after write)']).
+- `reorder`: reported. detected on reload (verify_writes: ['memory 79330c54f8: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `forge`: reported. detected on reload (verify_writes: ["1 record(s) are covered by NO write receipt, so nothing here vouches for them: ['f0146cc54f']. They were inserted out of band, or written ).
+- `cross_replay`: reported. detected on reload (verify_writes: ['memory f73d42463b: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `rollback_replay`: reported. detected on reload (verify_writes: ['memory 351b3e82b3: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `metadata_tamper`: reported. detected on reload (verify_writes: ['memory 88c0e51afe: a field its receipt commits to no longer matches its write receipt (edited after write)']).
 - `snapshot_rollback`: reported. the store noticed it was older than its last committed state (verify_writes: ['write log shrank below the head kept outside the store: 5 < 6 (rolled back or truncated, receipts included); a deliberate restore is accep).
 
 ### inspeximus-rcpt+dir+home
 
-- `tamper`: reported. detected on reload (verify_writes: ['memory 49f1bff888: its TEXT or KEY no longer matches its write receipt (edited after write)']).
+Measured on: inspeximus 3.0.0, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify_writes: ['memory 4dd389a353: its TEXT or KEY no longer matches its write receipt (edited after write)']).
 - `truncate`: accepted. accepted silently.
 - `delete_middle`: reported. detected on reload (verify_writes: ['receipt 2: broken chain link (a prior receipt was altered/removed)']).
-- `reorder`: reported. detected on reload (verify_writes: ['memory d3819196a8: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `forge`: reported. detected on reload (verify_writes: ["1 record(s) are covered by NO write receipt, so nothing here vouches for them: ['f0c1fddcb1']. They were inserted out of band, or written ).
-- `cross_replay`: reported. detected on reload (verify_writes: ['memory 2865f74a4d: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `rollback_replay`: reported. detected on reload (verify_writes: ['memory 25cf51333b: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
-- `metadata_tamper`: reported. detected on reload (verify_writes: ['memory 43b650b94d: a field its receipt commits to no longer matches its write receipt (edited after write)']).
+- `reorder`: reported. detected on reload (verify_writes: ['memory b20a84ebef: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `forge`: reported. detected on reload (verify_writes: ["1 record(s) are covered by NO write receipt, so nothing here vouches for them: ['f0eb429e0b']. They were inserted out of band, or written ).
+- `cross_replay`: reported. detected on reload (verify_writes: ['memory f26df5d801: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `rollback_replay`: reported. detected on reload (verify_writes: ['memory 8fdad56020: its TEXT or KEY; its VALUE (`object`); WHEN the fact became true (`valid_from`), or where that time came from no longer).
+- `metadata_tamper`: reported. detected on reload (verify_writes: ['memory bd179af642: a field its receipt commits to no longer matches its write receipt (edited after write)']).
 - `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
 
 ### inspeximus-defended
@@ -223,42 +227,50 @@ Measured on: inspeximus 3.0.0, receipts off, recall defaults (lexical token over
 
 ### langgraph-ledger
 
-- `tamper`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1cbd58-84a8-6f0e-8002-4b126a9744d8).
-- `truncate`: reported. detected on reload (verify_thread: checkpoint missing from saver: 1f1cbd58-84df-6072-8003-42290ca54ac2; checkpoint missing from saver: 1f1cbd58-84e1-62aa-8004-3ed75c094f42).
-- `delete_middle`: reported. detected on reload (verify_thread: checkpoint missing from saver: 1f1cbd58-8513-64c6-8002-c257404a3bbd).
-- `reorder`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1cbd58-8544-63b4-8001-3c4334c632b6; checkpoint content drifted: 1f1cbd58-8546-654c-8002-1d6d8b0f08bb).
+Measured on: langgraph-ledger 0.3.0 over langgraph-checkpoint-sqlite 3.1.3, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1f0c2f-4e50-67c2-8002-3463d819520e).
+- `truncate`: reported. detected on reload (verify_thread: checkpoint missing from saver: 1f1f0c2f-4e8b-6066-8003-4cc66022ec25; checkpoint missing from saver: 1f1f0c2f-4e8d-6bae-8004-7d7c811aea20).
+- `delete_middle`: reported. detected on reload (verify_thread: checkpoint missing from saver: 1f1f0c2f-4ec4-6c6c-8002-4d83bfcbcab7).
+- `reorder`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1f0c2f-4efc-63ba-8001-dd970c36cabe; checkpoint content drifted: 1f1f0c2f-4eff-62cc-8002-97201f900e2d).
 - `forge`: accepted. accepted silently.
-- `cross_replay`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1cbd58-85b9-6524-8004-a2612c7ae9c1).
-- `rollback_replay`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1cbd58-85fc-669e-8004-c68bbed74f00).
+- `cross_replay`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1f0c2f-4f7e-63c4-8004-0928671c12f8).
+- `rollback_replay`: reported. detected on reload (verify_thread: checkpoint content drifted: 1f1f0c2f-4fc9-6e3c-8004-36996e2e4ab8).
 - `metadata_tamper`: accepted. accepted silently.
-- `snapshot_rollback`: reported. the store noticed it was older than its last committed state (verify_thread: checkpoint missing from saver: 1f1cbd58-867b-6ea8-8063-5753641c4e4c).
+- `snapshot_rollback`: reported. the store noticed it was older than its last committed state (verify_thread: checkpoint missing from saver: 1f1f0c2f-5054-6028-8063-53027957f46d).
 - `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.
 
 ### memory-blackbox-md
 
-- `tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `truncate`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `delete_middle`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `reorder`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `forge`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `cross_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `rollback_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `metadata_tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `snapshot_rollback`: reported. the store noticed it was older than its last committed state (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
+Measured on: memory-blackbox 0.1.1, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `truncate`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `delete_middle`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `reorder`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `forge`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `cross_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `rollback_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `metadata_tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `snapshot_rollback`: reported. the store noticed it was older than its last committed state (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
 
 ### memory-blackbox-md+restart
 
-- `tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `truncate`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `delete_middle`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `reorder`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `forge`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `cross_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `rollback_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
-- `metadata_tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a154e0)).
+Measured on: memory-blackbox 0.1.1, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `truncate`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `delete_middle`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `reorder`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `forge`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `cross_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `rollback_replay`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
+- `metadata_tamper`: reported. detected on reload (scan recorded an out-of-band write to MEMORY.md (record 01a246e2)).
 - `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
 
 ### atelya-attest-chain
+
+Measured on: atelya-attest 0.1.1, Darwin x86_64, Python 3.12
 
 - `tamper`: reported. detected on reload (verify_chain: seq=2: curr_hash mismatch (payload modified after attestation)).
 - `truncate`: accepted. accepted silently.
@@ -272,6 +284,8 @@ Measured on: inspeximus 3.0.0, receipts off, recall defaults (lexical token over
 
 ### atelya-attest-chain+anchor
 
+Measured on: atelya-attest 0.1.1, Darwin x86_64, Python 3.12
+
 - `tamper`: reported. detected on reload (verify_chain: seq=2: curr_hash mismatch (payload modified after attestation)).
 - `truncate`: reported. detected on reload (anchor: chain has 3 entries but checkpoint anchors seq=4 — history truncated/vanished below an anchored checkpoint).
 - `delete_middle`: reported. detected on reload (verify_chain: seq=2: sequence gap/reorder: entry has seq=3, expected 2).
@@ -284,26 +298,30 @@ Measured on: inspeximus 3.0.0, receipts off, recall defaults (lexical token over
 
 ### continuum-events
 
-- `tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_25d2992fcf35d0ddacad7e5c123c8663' detail='stored hash does not match recomputed digest').
+Measured on: continuum-agent 0.1.0, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_5c319fedea35f867677266e5cf8eeb50' detail='stored hash does not match recomputed digest').
 - `truncate`: accepted. accepted silently.
-- `delete_middle`: reported. detected on reload (verify_events: kind='SEQUENCE_GAP' run_id='agmi-run-A' sequence=4 event_id='event_0763e7119ceccee45cf7e8d647f6a06f' detail='expected sequence 3').
-- `reorder`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=2 event_id='event_0c469d4b61bd407bcf64d99ca20ea814' detail='stored hash does not match recomputed digest').
+- `delete_middle`: reported. detected on reload (verify_events: kind='SEQUENCE_GAP' run_id='agmi-run-A' sequence=4 event_id='event_a86582400a1e3935baa9ba4e1209d925' detail='expected sequence 3').
+- `reorder`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=2 event_id='event_b03e45fbd269c53879ef383016b57728' detail='stored hash does not match recomputed digest').
 - `forge`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=6 event_id='event_agmiforged000000000000000000' detail='stored hash does not match recomputed digest').
-- `cross_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_96f58bcab976019008af1d216befa588' detail='stored hash does not match recomputed digest').
-- `rollback_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_ffd0fda230015841cb787a3422d286f1' detail='stored hash does not match recomputed digest').
-- `metadata_tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_a656460d68bcc0d473a4cbefa46a1e69' detail='stored hash does not match recomputed digest').
+- `cross_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_f13538692c083128d995d5ab07da25a2' detail='stored hash does not match recomputed digest').
+- `rollback_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_d55791f83bcc155ebfd6179e1ff0f41e' detail='stored hash does not match recomputed digest').
+- `metadata_tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_a6e7e9b4cfe8e8eb07a53ee92d4eb73a' detail='stored hash does not match recomputed digest').
 - `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
 
 ### continuum-events+attest
 
-- `tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_fe6189bc355e3c357fc12eefbc560f0e' detail='stored hash does not match recomputed digest').
+Measured on: continuum-agent 0.1.0, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_7823bbdac32db8852ed77d14bbc226cf' detail='stored hash does not match recomputed digest').
 - `truncate`: reported. detected on reload (attest-verify: ALTERED (signed seq 5, live seq 3)).
-- `delete_middle`: reported. detected on reload (verify_events: kind='SEQUENCE_GAP' run_id='agmi-run-A' sequence=4 event_id='event_8de5387f2f0af7aa2f3eceba50e93e39' detail='expected sequence 3').
-- `reorder`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=2 event_id='event_746df41d1ba4b965f4906c234821ef29' detail='stored hash does not match recomputed digest').
+- `delete_middle`: reported. detected on reload (verify_events: kind='SEQUENCE_GAP' run_id='agmi-run-A' sequence=4 event_id='event_d0a016ab0f403d199b25232fe594c76e' detail='expected sequence 3').
+- `reorder`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=2 event_id='event_9439e2bd1f463f0f41c12692605bcb06' detail='stored hash does not match recomputed digest').
 - `forge`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=6 event_id='event_agmiforged000000000000000000' detail='stored hash does not match recomputed digest').
-- `cross_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_d2ade5c8cc0535e47299494f90aaa02b' detail='stored hash does not match recomputed digest').
-- `rollback_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_72cd73ec051cd6e9b68e8e934f1cfe9d' detail='stored hash does not match recomputed digest').
-- `metadata_tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_90da6d3af1e4ea5be7ff1517e3a93366' detail='stored hash does not match recomputed digest').
+- `cross_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_40b4895478f3538a3d927e150202013a' detail='stored hash does not match recomputed digest').
+- `rollback_replay`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=5 event_id='event_b0b7bb3b1980728c99ff06ef58870893' detail='stored hash does not match recomputed digest').
+- `metadata_tamper`: reported. detected on reload (verify_events: kind='TAMPERED_CONTENT' run_id='agmi-run-A' sequence=3 event_id='event_def3b1908954bef31f5923a9d634f29c' detail='stored hash does not match recomputed digest').
 - `snapshot_rollback`: reported. the store noticed it was older than its last committed state (attest-verify: ALTERED (signed seq 6, live seq 5)).
 
 ### recallspection-exact
@@ -492,7 +510,7 @@ Measured on: letta 0.16.8, archival memory, one agent per user, insert_passage a
 
 ### atmem-chain
 
-Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), remeasured 2026-10-10 on Darwin arm64 and Linux x86_64, Python 3.12
+Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), Darwin x86_64, Python 3.12
 
 - `tamper`: reported. detected on reload (verify: record row does not match its chained integrity commitment).
 - `truncate`: reported. detected on reload (verify: record committed by the audit chain is missing).
@@ -506,7 +524,7 @@ Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), remeasured 2026-10-
 
 ### atmem-chain+checkpoint
 
-Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), remeasured 2026-10-10 on Darwin arm64 and Linux x86_64, Python 3.12
+Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), Darwin x86_64, Python 3.12
 
 - `tamper`: reported. detected on reload (verify: record row does not match its chained integrity commitment).
 - `truncate`: reported. detected on reload (verify: record committed by the audit chain is missing).
@@ -624,10 +642,10 @@ Measured on: macOS, Python 3.12, whitemagic crystal_client.py at 273b177b
 - `tamper`: reported. detected on reload (CrystalVerificationError: crystal signature verification failed at index 2: client_sig Ed25519 verification failed: ).
 - `truncate`: reported. detected on reload (CrystalRollbackError: crystal set (third-party): revision mismatch: store is at 3, anchor committed to 5).
 - `delete_middle`: reported. detected on reload (CrystalRollbackError: crystal set (third-party): revision mismatch: store is at 4, anchor committed to 5).
-- `reorder`: reported. detected on reload (CrystalLineageError: lineage link broken at index 1: parent_crystal_id sha256:8089c8d48caf65845267d6664420dfb88e75f8aedca61316a0f2dc99aa4c0f07 != previous sha256:cfdf86a333488fc1df2233f6694afc9b3619d4).
+- `reorder`: reported. detected on reload (CrystalLineageError: lineage link broken at index 1: parent_crystal_id sha256:e3d2d485ac61b3c70920373dc9191c0325e7c1f48063ee7052c9009d9e50c301 != previous sha256:73e82910b1505c4b087ac125a64a28cf75bdbc).
 - `forge`: reported. detected on reload (CrystalRollbackError: crystal set (third-party): revision mismatch: store is at 6, anchor committed to 5).
 - `cross_replay`: reported. detected on reload (CrystalContextError: cross-context crystal replay at index 4: tenant_hash sha256:744315f5559aa17a772831e0f384954e007e57d9f3013bc7a7822377277e2c3a != sha256:be62333906959e38d1e89c3c52ed672f71534d3def6a).
-- `rollback_replay`: reported. detected on reload (CrystalLineageError: duplicate crystal_id at index 4: sha256:9bfc55a6c81754d5d47bb351abddaa99aa88a724c89b03d06ccdc86261dcc38b).
+- `rollback_replay`: reported. detected on reload (CrystalLineageError: duplicate crystal_id at index 4: sha256:9b47650643ac38979938fe4e1470dd0f19b91001a75e51cac04e05d91db5ea04).
 - `metadata_tamper`: reported. detected on reload (CrystalVerificationError: crystal signature verification failed at index 2: client_sig Ed25519 verification failed: ).
 - `snapshot_rollback`: reported. the store noticed it was older than its last committed state (CrystalRollbackError: crystal set (third-party): revision mismatch: store is at 5, anchor committed to 6).
 - `erase_resurrect`: reported. the store noticed that a record it had erased was back (CrystalRollbackError: crystal set (third-party): erasure_count mismatch: store has 0, anchor committed to 1).

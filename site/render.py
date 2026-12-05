@@ -199,6 +199,24 @@ class Site:
                 '<th scope="col">Verdict</th><th scope="col">What the tool said</th>'
                 '</tr></thead><tbody>' + "".join(trs) + "</tbody></table>")
 
+    @staticmethod
+    def audit_facts(row: dict) -> str:
+        """Two lines for an audit row: what the audit call reads, and how long
+        after each edit it ran. Empty for a read-path row."""
+        target = row.get("audit_target")
+        if not target:
+            return ""
+        us = [c["audit_interval_us"] for c in row["cells"].values()
+              if c.get("audit_interval_us") is not None]
+        out = f'    <dt>Audit reads</dt><dd>{esc(target)}</dd>\n'
+        if us:
+            # recorded in microseconds, shown in milliseconds to two places
+            lo, hi = (f"{x / 1000:.2f}" for x in (min(us), max(us)))
+            span = f"{lo} ms" if lo == hi else f"{lo} to {hi} ms"
+            out += (f'    <dt>Audit run</dt><dd>{span} after each edit, '
+                    f'over {len(us)} {"edit" if len(us) == 1 else "edits"}</dd>\n')
+        return out
+
     # --- a page per store ----------------------------------------------------
 
     def store_page(self, label: str, template: str) -> str:
@@ -265,6 +283,7 @@ class Site:
         facts = (f'<dl class="facts">\n'
                  f'    <dt>Measured on</dt><dd>{esc(measured_on)}</dd>\n'
                  f'    <dt>Date</dt><dd><time datetime="{date}">{date}</time></dd>\n'
+                 + self.audit_facts(row) +
                  f'    <dt>Source</dt><dd><a href="{c["source_url"]}">'
                  f'{esc(c["source_label"])}</a></dd>\n'
                  f'    <dt>Attack versions</dt><dd class="mono">'

@@ -407,6 +407,9 @@ class InspeximusRowsSidecarAdapter(InspeximusRowsAdapter):
     # the store still loads and recall() serves the altered record. full_runner prints a detection
     # on an audit call as "reported" and shows "audit" in the checkedAt column.
     detection_point = "audit"
+    audit_target = ("the whole store memory.json (both contexts), its receipts sidecar "
+                    "memory.json.receipts.json and the chain head the store keeps in the user's "
+                    "config home, with the signing public key pinned")
 
 
 class InspeximusRowsSidecarHeadAdapter(InspeximusRowsSidecarAdapter):

@@ -139,6 +139,13 @@ def _check(row: dict[str, Any], edit: str, cell: dict[str, Any],
         record["annotations"]["checked-at"] = row["checked_at"]
     if row.get("measured_on"):
         record["annotations"]["measured-on"] = row["measured_on"]
+    # class (b) fields of an audit row: what the audit call read, and the
+    # microseconds from the edit to that call (a whole number: RFC 8785 as
+    # the reference reader applies it has no form for a float)
+    if row.get("audit_target"):
+        record["annotations"]["audit-target"] = row["audit_target"]
+    if cell.get("audit_interval_us") is not None:
+        record["annotations"]["audit-interval-us"] = cell["audit_interval_us"]
     if status == "reported":
         record["annotations"]["detection"] = "audit"
     elif state == "fail":

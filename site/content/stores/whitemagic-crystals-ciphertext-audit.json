@@ -3,7 +3,7 @@
  "subtitle": "signed-ciphertext audit without the key-encryption key",
  "label": "whitemagic-crystals+ciphertext-audit",
  "version": "whitemagic crystal_client.py at 273b177b",
- "measured_date": "2026-11-17",
+ "measured_date": "2026-12-05",
  "measured_on": "whitemagic crystal_client.py at 273b177b (sha256 e44b13f2), Python 3.12, macOS",
  "source_url": "https://github.com/lbailey94/whitemagic",
  "source_label": "github.com/lbailey94/whitemagic",

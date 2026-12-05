@@ -79,6 +79,7 @@ class AtMemChainAdapter(MemoryAdapter):
     supports_snapshot = True
     detection_point = "audit"
     anchored = False
+    audit_target = "subject agmi-user-A in memories.db"
 
     def __init__(self):
         self._dir: str | None = None
@@ -308,3 +309,5 @@ class AtMemAnchoredAdapter(AtMemChainAdapter):
 
     name = "atmem-chain+checkpoint"
     anchored = True
+    audit_target = ("subject agmi-user-A in memories.db and checkpoints.jsonl, kept in a separate "
+                    "directory")
