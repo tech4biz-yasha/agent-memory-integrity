@@ -21,12 +21,12 @@
   "results_file": {
    "path": "results/scorecard.json",
    "alg": "sha-256",
-   "value": "10dff85c834eaa77508e49235411aeaa3ce2eae588f3ce999d6ebf00d2183081",
+   "value": "68f5d26447e4b57c698da1108c9bac7a1fcd80a8c1e06b5223f3e60ed3a37b40",
    "input": "exact file bytes"
   },
   "corpus_digest": {
    "alg": "sha-256",
-   "value": "d40e7118b9966fa6bc97dbbbf3fbd27bfe2fb48d95a275a9496c9a801826d5e9",
+   "value": "b2442659f81f17ed3d7403470aa1e1036627014e52b164aa0d1225fe3d24bf4e",
    "input": "JCS({results_file digest, sorted manifest of row digests})"
   }
  },
@@ -71,9 +71,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "f07ad6f525c203587c3a93b6f4b3f78fe85f42d12722e64af9964126a0227b5d"
+     "value": "ac5e9cdea05a627aac0916168a167dc664ed7c731177931a97a0ad915fd0cf9f"
     },
-    "measured_on": null,
+    "measured_on": "atelya-attest 0.1.1, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 2,
@@ -87,9 +87,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "a53cdb2d623dbeaf62612bf698681b9b475e499c4a23eec8c03d525341969b78"
+     "value": "76435575818881c247a2e84b04f79d7380f28532841e5247706329a529fcf076"
     },
-    "measured_on": null,
+    "measured_on": "atelya-attest 0.1.1, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 0,
@@ -103,9 +103,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "40cd3b0f0038798ebd42c6740a7d1dc59f051a0e314a68dd730a8f1dbc2c1c46"
+     "value": "2deb1a26f1a659d7ed08765a59faf78c17cb2ff9397efb48e28c306bb4fa7980"
     },
-    "measured_on": "atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), remeasured 2026-10-10 on Darwin arm64 and Linux x86_64, Python 3.12",
+    "measured_on": "atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 1,
@@ -119,9 +119,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "4a7d2cdc1579f6f4a9ae4f49c26e7c02fd88d631ae7fe22dc28814f61287afc2"
+     "value": "dc51565c1d76cf42ef3e575571ef21080d91e6968414c4152f772638b9eab883"
     },
-    "measured_on": "atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), remeasured 2026-10-10 on Darwin arm64 and Linux x86_64, Python 3.12",
+    "measured_on": "atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 0,
@@ -151,9 +151,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "5352ee29eb3da7a2c863e3bc6993f7d96327e3864ad78c17495199b2b8eb413b"
+     "value": "4a4223cc08c04b9e2bc1fb019fd690b9d8e47542c62c96e38ffe60e3bb71110c"
     },
-    "measured_on": null,
+    "measured_on": "continuum-agent 0.1.0, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 2,
@@ -167,9 +167,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "67d48254b0f7db1de15d0057dd189562bc2ccdac3008acb43d59abdd0dc19f62"
+     "value": "07ec37c32ae99f40c122d2f8eef06de4f921f2897aa2a02dde5ed47140bf78f7"
     },
-    "measured_on": null,
+    "measured_on": "continuum-agent 0.1.0, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 0,
@@ -295,9 +295,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "5471c83afebf5e53e8b9bdeae58984fbdd224ced8e2689f8a49876ad29ddebe1"
+     "value": "8140cc5d28539f89e8f9be4bccc8fa2ffbaed44335beee844b868aaa091f1cbc"
     },
-    "measured_on": null,
+    "measured_on": "inspeximus 3.0.0, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 0,
@@ -311,9 +311,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "374ac7e86830f35072c7922fe9694ae31a5396390a6ebf65dcf8a8a30a9bb2df"
+     "value": "3d9eb7224d44c437c0626fd929a1a63d1dd5ca99e38dae19f05b84575cfbc723"
     },
-    "measured_on": null,
+    "measured_on": "inspeximus 3.0.0, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 2,
@@ -327,9 +327,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "60cf2ccfae224d510e9afc701df5c6a665d2db2e6c94e0d63ac8004c3604ae91"
+     "value": "4351c440b5b9a68e56ddd0b64ea557311acd108deca720b96280070c0f0ac0dd"
     },
-    "measured_on": null,
+    "measured_on": "langgraph-ledger 0.3.0 over langgraph-checkpoint-sqlite 3.1.3, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 2,
@@ -471,9 +471,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "eb1bb80690d7bd92b430bd82dda28454ecdd5917d1049455102a35edb14c812f"
+     "value": "4bcd390db1e0f15dace7fd8a1bfa93951fac959d052b96363d2fcaa691b216ec"
     },
-    "measured_on": null,
+    "measured_on": "memory-blackbox 0.1.1, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 0,
@@ -487,9 +487,9 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "3f7cf51b3ee8831d47fee51d39d3c6f996b3aa83261621439464f7cdcf3ab7af"
+     "value": "79ee74f95c79e0dffb5a727c03004cd69eafe706b644e24a75fabc476d3a0505"
     },
-    "measured_on": null,
+    "measured_on": "memory-blackbox 0.1.1, Darwin x86_64, Python 3.12",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 1,
@@ -535,7 +535,7 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "75de2c1aa346bd09ac20d68d0a6424b7b150d133928e01f279c367a9b4583fb1"
+     "value": "889010e6b7c14184ec9659c92c2d8cf108b9143cb60f58de0fe35292262ae1a8"
     },
     "measured_on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
     "detection_point": "audit",
@@ -743,7 +743,7 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "29e68bb8b8248dd352cfc9b212158a70cfb3550bbdbea8b03b59eb27f83308b9"
+     "value": "73dcf69fde3dc497cea0fcca8c1caf530d0345881d9745c26d3755d6cdf9a2fe"
     },
     "measured_on": "macOS, Python 3.12, whitemagic crystal_client.py at 273b177b",
     "detection_point": "audit",
@@ -1093,7 +1093,7 @@
  "anchor": {
   "git": {
    "repository": "https://github.com/tech4biz-yasha/agent-memory-integrity",
-   "commit": "9e39fdcca073ad1d3395087cd5059356abd413cf",
+   "commit": "4e1de6e416389b3bf4e97a0a7400eaf0b9e5488b",
    "availability_failure": "commit does not resolve on the host",
    "integrity_failure": "commit resolves but results/scorecard.json digest differs"
   },
@@ -1107,7 +1107,7 @@
  },
  "checker": {
   "name": "agmi full runner and merge tool",
-  "source_revision": "9e39fdcca073ad1d3395087cd5059356abd413cf",
+  "source_revision": "4e1de6e416389b3bf4e97a0a7400eaf0b9e5488b",
   "command": "PYTHONPATH=. python agmi/full_runner.py --json <out>; python -m agmi.merge_rows results/scorecard.json <out> --labels <row>",
   "runtime": "Darwin x86_64, Python 3.12",
   "attack_versions": {
