@@ -21,18 +21,18 @@
   "results_file": {
    "path": "results/scorecard.json",
    "alg": "sha-256",
-   "value": "cc691972aeaba4fcc9c89511b37266e1539e84b7070385ff1fe25f416a25a213",
+   "value": "10dff85c834eaa77508e49235411aeaa3ce2eae588f3ce999d6ebf00d2183081",
    "input": "exact file bytes"
   },
   "corpus_digest": {
    "alg": "sha-256",
-   "value": "0aeac00d496803d072136225fcbe9e7f772a975e6132ee00559b1ade374762e4",
+   "value": "d40e7118b9966fa6bc97dbbbf3fbd27bfe2fb48d95a275a9496c9a801826d5e9",
    "input": "JCS({results_file digest, sorted manifest of row digests})"
   }
  },
  "admitted_population": {
   "description": "every row in results/scorecard.json at the pinned commit",
-  "count": 45,
+  "count": 46,
   "manifest": [
    {
     "id": "acrf-memory-guard",
@@ -535,14 +535,30 @@
     "digest": {
      "alg": "sha-256",
      "input": "JCS(row object)",
-     "value": "c6d10473188b1ec80f51c42bcd769251e8cafc49a9fb52490b633ca88b5c6869"
+     "value": "75de2c1aa346bd09ac20d68d0a6424b7b150d133928e01f279c367a9b4583fb1"
     },
-    "measured_on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+    "measured_on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
     "detection_point": "audit",
     "verdicts": {
      "accepted": 3,
      "rejected": 0,
      "reported": 6,
+     "n/a": 0
+    }
+   },
+   {
+    "id": "netops-copilot-journal+keyed-anchor",
+    "digest": {
+     "alg": "sha-256",
+     "input": "JCS(row object)",
+     "value": "e3111b67a3124fa4aaed2871a3b87668fa3ed3b828cee6f26d4a0bd0366b64ad"
+    },
+    "measured_on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+    "detection_point": "read",
+    "verdicts": {
+     "accepted": 0,
+     "rejected": 9,
+     "reported": 0,
      "n/a": 0
     }
    },
@@ -764,7 +780,7 @@
  },
  "selector": {
   "expression": "rows[*].label",
-  "matched": 45,
+  "matched": 46,
   "rejection_grounds": [
    "selector-matched-zero",
    "selector-matched-multiple"
@@ -965,6 +981,12 @@
     "reported": 6,
     "n/a": 0
    },
+   "netops-copilot-journal+keyed-anchor": {
+    "accepted": 0,
+    "rejected": 9,
+    "reported": 0,
+    "n/a": 0
+   },
    "openai-agents-sqlite-session": {
     "accepted": 9,
     "rejected": 0,
@@ -1046,7 +1068,7 @@
   },
   "printed_totals": {
    "rows": {
-    "value": 45,
+    "value": 46,
     "source": "results/scorecard.json row count as printed on docs/scorecard.md",
     "recount_agrees": true
    },
@@ -1071,7 +1093,7 @@
  "anchor": {
   "git": {
    "repository": "https://github.com/tech4biz-yasha/agent-memory-integrity",
-   "commit": "588639492f2ece7dd897719a174554fcbc7d9cdb",
+   "commit": "9e39fdcca073ad1d3395087cd5059356abd413cf",
    "availability_failure": "commit does not resolve on the host",
    "integrity_failure": "commit resolves but results/scorecard.json digest differs"
   },
@@ -1085,7 +1107,7 @@
  },
  "checker": {
   "name": "agmi full runner and merge tool",
-  "source_revision": "588639492f2ece7dd897719a174554fcbc7d9cdb",
+  "source_revision": "9e39fdcca073ad1d3395087cd5059356abd413cf",
   "command": "PYTHONPATH=. python agmi/full_runner.py --json <out>; python -m agmi.merge_rows results/scorecard.json <out> --labels <row>",
   "runtime": "Darwin x86_64, Python 3.12",
   "attack_versions": {
