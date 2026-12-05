@@ -44,6 +44,7 @@ Generated from the results file by `agmi.render`; do not edit by hand. Run of 20
 | whitemagic-crystals | read | rejected | rejected | rejected | rejected | rejected |
 | whitemagic-crystals+in-store | read | rejected | rejected | rejected | rejected | rejected |
 | whitemagic-crystals+ciphertext-audit | audit | reported | reported | reported | reported | reported |
+| netops-copilot-journal+keyed-anchor | read | rejected | rejected | rejected | rejected | rejected |
 
 ## Through the front door
 
@@ -573,7 +574,7 @@ Measured on: macOS, Python 3.12, Node v22.23.5, @verax-ai/body 0.8.2, 2026-11-14
 
 ### netops-copilot-journal
 
-Measured on: macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0
+Measured on: macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c
 
 - `tamper`: reported. detected on reload (verify_journal: False (history prints 'Journal integrity (hash chain): BROKEN')).
 - `truncate`: accepted. accepted silently.
@@ -630,3 +631,18 @@ Measured on: macOS, Python 3.12, whitemagic crystal_client.py at 273b177b
 - `metadata_tamper`: reported. detected on reload (CrystalVerificationError: crystal signature verification failed at index 2: client_sig Ed25519 verification failed: ).
 - `snapshot_rollback`: reported. the store noticed it was older than its last committed state (CrystalRollbackError: crystal set (third-party): revision mismatch: store is at 5, anchor committed to 6).
 - `erase_resurrect`: reported. the store noticed that a record it had erased was back (CrystalRollbackError: crystal set (third-party): erasure_count mismatch: store has 0, anchor committed to 1).
+
+### netops-copilot-journal+keyed-anchor
+
+Measured on: macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c
+
+- `tamper`: rejected. detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key).
+- `truncate`: rejected. detected on reload (Store.journal(): change journal refused: the journal ends at entry 3, the anchor at entry 5: truncated, rolled back or replaced).
+- `delete_middle`: rejected. detected on reload (Store.journal(): change journal refused: entry 3 is out of sequence).
+- `reorder`: rejected. detected on reload (Store.journal(): change journal refused: entry 2 is out of sequence).
+- `forge`: rejected. detected on reload (Store.journal(): change journal refused: entry 6 does not verify against the journal key).
+- `cross_replay`: rejected. detected on reload (Store.journal(): change journal refused: entry 5 does not follow the previous one).
+- `rollback_replay`: rejected. detected on reload (Store.journal(): change journal refused: entry 5 is out of sequence).
+- `metadata_tamper`: rejected. detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key).
+- `snapshot_rollback`: rejected. the store noticed it was older than its last committed state (Store.journal(): change journal refused: the journal ends at entry 5, the anchor at entry 6: truncated, rolled back or replaced).
+- `erase_resurrect`: rejected. the store noticed that a record it had erased was back (Store.journal(): change journal refused: entry 1 belongs to another epoch of this journal (erased since)).

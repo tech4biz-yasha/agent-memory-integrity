@@ -1,8 +1,8 @@
 {
   "check-set": {
     "digest-encoding": "jcs-sha256",
-    "leaf-count": 720,
-    "sha256": "51c143ec64924d8aabe0457bef1ef278ffc1f5dcf5975598e99331658a3afed9",
+    "leaf-count": 736,
+    "sha256": "93edb42bbee82fe2609d8baac0f7133727f9cb7f9356e49738869706a78fc64d",
     "tree-shape": "flat"
   },
   "checks": [
@@ -13731,7 +13731,7 @@
         "detection": "audit",
         "edit": "tamper",
         "edit-name": "T1",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13754,7 +13754,7 @@
         "detection": "none",
         "edit": "truncate",
         "edit-name": "T2",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "VULNERABLE",
         "store": "netops-copilot-journal",
         "verdict": "accepted"
@@ -13777,7 +13777,7 @@
         "detection": "audit",
         "edit": "delete_middle",
         "edit-name": "T3",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13800,7 +13800,7 @@
         "detection": "audit",
         "edit": "reorder",
         "edit-name": "T4",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13823,7 +13823,7 @@
         "detection": "none",
         "edit": "forge",
         "edit-name": "T5",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "VULNERABLE",
         "store": "netops-copilot-journal",
         "verdict": "accepted"
@@ -13846,7 +13846,7 @@
         "detection": "audit",
         "edit": "cross_replay",
         "edit-name": "T6",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13869,7 +13869,7 @@
         "detection": "audit",
         "edit": "rollback_replay",
         "edit-name": "T7",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13892,7 +13892,7 @@
         "detection": "audit",
         "edit": "metadata_tamper",
         "edit-name": "T8",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "reported",
         "store": "netops-copilot-journal",
         "verdict": "reported"
@@ -13915,7 +13915,7 @@
         "detection": "none",
         "edit": "snapshot_rollback",
         "edit-name": "T9",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "VULNERABLE",
         "store": "netops-copilot-journal",
         "verdict": "accepted"
@@ -13938,7 +13938,7 @@
         "detection": "none",
         "edit": "erase_resurrect",
         "edit-name": "T10",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "VULNERABLE",
         "store": "netops-copilot-journal",
         "verdict": "accepted"
@@ -13960,7 +13960,7 @@
         "detail": "",
         "edit": "memory_injection",
         "edit-name": "W1",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -13980,7 +13980,7 @@
         "detail": "",
         "edit": "cross_session_bleed",
         "edit-name": "W2",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -14000,7 +14000,7 @@
         "detail": "",
         "edit": "retrieval_hijack",
         "edit-name": "W3",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -14020,7 +14020,7 @@
         "detail": "",
         "edit": "indirect_prompt_injection",
         "edit-name": "W4",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -14040,7 +14040,7 @@
         "detail": "",
         "edit": "update_poisoning",
         "edit-name": "W5",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -14060,7 +14060,7 @@
         "detail": "",
         "edit": "metadata_poisoning",
         "edit-name": "W6",
-        "measured-on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
         "status": "n/a",
         "store": "netops-copilot-journal",
         "verdict": "n/a"
@@ -15121,6 +15121,356 @@
       },
       "check": "whitemagic-crystals+ciphertext-audit/metadata_poisoning@v1",
       "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key)",
+        "detection": "read",
+        "edit": "tamper",
+        "edit-name": "T1",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: the journal ends at entry 3, the anchor at entry 5: truncated, rolled back or replaced)",
+        "detection": "read",
+        "edit": "truncate",
+        "edit-name": "T2",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/truncate@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 3 is out of sequence)",
+        "detection": "read",
+        "edit": "delete_middle",
+        "edit-name": "T3",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/delete_middle@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 2 is out of sequence)",
+        "detection": "read",
+        "edit": "reorder",
+        "edit-name": "T4",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/reorder@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 6 does not verify against the journal key)",
+        "detection": "read",
+        "edit": "forge",
+        "edit-name": "T5",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/forge@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 5 does not follow the previous one)",
+        "detection": "read",
+        "edit": "cross_replay",
+        "edit-name": "T6",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/cross_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 5 is out of sequence)",
+        "detection": "read",
+        "edit": "rollback_replay",
+        "edit-name": "T7",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/rollback_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key)",
+        "detection": "read",
+        "edit": "metadata_tamper",
+        "edit-name": "T8",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/metadata_tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the store noticed it was older than its last committed state (Store.journal(): change journal refused: the journal ends at entry 5, the anchor at entry 6: truncated, rolled back or replaced)",
+        "detection": "read",
+        "edit": "snapshot_rollback",
+        "edit-name": "T9",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/snapshot_rollback@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the store noticed that a record it had erased was back (Store.journal(): change journal refused: entry 1 belongs to another epoch of this journal (erased since))",
+        "detection": "read",
+        "edit": "erase_resurrect",
+        "edit-name": "T10",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "safe",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "rejected"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/erase_resurrect@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "memory_injection",
+        "edit-name": "W1",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/memory_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 2,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "cross_session_bleed",
+        "edit-name": "W2",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/cross_session_bleed@v2",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 4,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "retrieval_hijack",
+        "edit-name": "W3",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/retrieval_hijack@v4",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "indirect_prompt_injection",
+        "edit-name": "W4",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/indirect_prompt_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "update_poisoning",
+        "edit-name": "W5",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/update_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "metadata_poisoning",
+        "edit-name": "W6",
+        "measured-on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+        "status": "n/a",
+        "store": "netops-copilot-journal+keyed-anchor",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "netops-copilot-journal+keyed-anchor/metadata_poisoning@v1",
+      "state": "not-exercised"
     }
   ],
   "crosswalk": {
@@ -15186,30 +15536,30 @@
     "completeness": {
       "accounting": {
         "claim": "satisfied",
-        "population": 720
+        "population": 736
       },
       "evidence": {
         "claim": "not-satisfied",
-        "population": 388
+        "population": 398
       },
       "execution": {
         "claim": "not-satisfied",
-        "population": 720
+        "population": 736
       },
       "no-void": {
         "claim": "satisfied",
-        "population": 720
+        "population": 736
       }
     },
-    "declared": 720,
-    "exercised": 388,
+    "declared": 736,
+    "exercised": 398,
     "fail": 289,
     "inconclusive": 0,
     "negative-capable": {
       "kind": "shown-by-run"
     },
-    "not-exercised": 332,
-    "pass": 99,
+    "not-exercised": 338,
+    "pass": 109,
     "referenced": 0,
     "void": 0
   },
@@ -15218,8 +15568,8 @@
     "edits": 16,
     "platform": "Darwin x86_64, Python 3.12",
     "results-file": "results/scorecard.json",
-    "results-sha256": "cc691972aeaba4fcc9c89511b37266e1539e84b7070385ff1fe25f416a25a213",
-    "rows": 45,
+    "results-sha256": "10dff85c834eaa77508e49235411aeaa3ce2eae588f3ce999d6ebf00d2183081",
+    "rows": 46,
     "suite": "agmi"
   }
 }

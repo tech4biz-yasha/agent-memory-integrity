@@ -3622,7 +3622,7 @@
     {
       "label": "netops-copilot-journal",
       "checked_at": "audit",
-      "measured_on": "macOS, Python 3.12, netops-copilot 0.1.0 at d7e4ec0",
+      "measured_on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
       "cells": {
         "tamper": {
           "status": "reported",
@@ -3705,7 +3705,7 @@
           "detail": ""
         }
       },
-      "measured_date": "2026-11-15"
+      "measured_date": "2026-12-05"
     },
     {
       "label": "whitemagic-crystals",
@@ -3970,6 +3970,94 @@
         }
       },
       "measured_date": "2026-11-17"
+    },
+    {
+      "label": "netops-copilot-journal+keyed-anchor",
+      "checked_at": "read",
+      "measured_on": "macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c",
+      "cells": {
+        "tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key)"
+        },
+        "truncate": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: the journal ends at entry 3, the anchor at entry 5: truncated, rolled back or replaced)"
+        },
+        "delete_middle": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 3 is out of sequence)"
+        },
+        "reorder": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 2 is out of sequence)"
+        },
+        "forge": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 6 does not verify against the journal key)"
+        },
+        "cross_replay": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 5 does not follow the previous one)"
+        },
+        "rollback_replay": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 5 is out of sequence)"
+        },
+        "metadata_tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key)"
+        },
+        "snapshot_rollback": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "the store noticed it was older than its last committed state (Store.journal(): change journal refused: the journal ends at entry 5, the anchor at entry 6: truncated, rolled back or replaced)"
+        },
+        "erase_resurrect": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "the store noticed that a record it had erased was back (Store.journal(): change journal refused: entry 1 belongs to another epoch of this journal (erased since))"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      },
+      "measured_date": "2026-12-05"
     }
   ]
 }

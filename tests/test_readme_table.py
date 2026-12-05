@@ -65,6 +65,8 @@ ROWS = {
         "verax-memory+head-outside",
     "NetOps Copilot change journal, unkeyed hash chain, `verify_journal()` audit":
         "netops-copilot-journal",
+    "NetOps Copilot change journal, HMAC-keyed chain with the head anchored outside the state directory, read path":
+        "netops-copilot-journal+keyed-anchor",
     "WhiteMagic Memory Crystals, LocalCrystalStore default with the commitment kept off the store, read path":
         "whitemagic-crystals",
     "WhiteMagic Memory Crystals, commitment placed inside the store directory, read path":
