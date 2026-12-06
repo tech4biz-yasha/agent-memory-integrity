@@ -291,10 +291,10 @@ def build() -> dict:
                     "commit": commit,
                     "availability_failure": "commit does not resolve on the host",
                     "integrity_failure": "commit resolves but results/scorecard.json digest differs"},
-            "pypi": {"package": "agent-memory-integrity", "version": "0.6.3",
-                     "sdist_sha256_prefix": "422c4c5f3ead2512",
-                     "wheel_sha256_prefix": "3913eb165ab91e43",
-                     "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.6.3/"},
+            "pypi": {"package": "agent-memory-integrity", "version": "0.7.1",
+                     "sdist_sha256_prefix": "9302bb6b82577e19",
+                     "wheel_sha256_prefix": "cfbd9a15e6619b3c",
+                     "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.7.1/"},
         },
 
         # criterion 8: checker and helper provenance

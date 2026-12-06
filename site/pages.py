@@ -42,6 +42,26 @@ def esc(s: str | None) -> str:
 
 VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
 
+# the draft's datatracker page, which always shows its latest revision
+DRAFT_URL = "https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/"
+
+
+def cited_dois() -> tuple[str, tuple[str, str]]:
+    """From CITATION.cff: the concept DOI, which always opens the latest
+    release, and (version, DOI) of the newest release that has its own
+    software record."""
+    found = re.findall(r'value: (10\.5281/zenodo\.\d+)\n\s+description: "([^"]+)"',
+                       (ROOT / "CITATION.cff").read_text())
+    concept = [doi for doi, what in found if what.startswith("Concept DOI")]
+    releases = [(m.group(1), doi) for doi, what in found
+                if (m := re.fullmatch(r"Software record for v(\d+\.\d+\.\d+)", what))]
+    if len(concept) != 1 or not releases:
+        raise SystemExit("CITATION.cff: expected one concept DOI and at least one software record")
+    return concept[0], max(releases, key=lambda r: tuple(int(x) for x in r[0].split(".")))
+
+
+CONCEPT_DOI, LATEST_RELEASE = cited_dois()
+
 
 def badge_count() -> int:
     m = re.search(r"stores%20measured-(\d+)-", (ROOT / "README.md").read_text())
@@ -102,12 +122,46 @@ class Pages:
         # the suite version every page states, from pyproject.toml
         page = re.sub(r"<strong>agmi \d+\.\d+\.\d+</strong>", f"<strong>agmi {VERSION}</strong>", page)
         page = re.sub(r'"softwareVersion": "\d+\.\d+\.\d+"', f'"softwareVersion": "{VERSION}"', page)
+        page = re.sub(r'<footer class="foot">.*?</footer>', self.footer_links, page, flags=re.S)
         return re.sub(
             r"Measured \d{4}-\d\d-\d\d\. \d+ rows, \d+ stores, \w+ storage-level edits, "
             r"\w+ front-door attacks\.",
             f"Measured {self.date}. {len(self.rows)} rows, {self.stores} stores, "
             f"{WORDS[self.n_edits]} storage-level edits, {WORDS[self.n_front]} front-door attacks.",
             page)
+
+    @staticmethod
+    def footer_links(m: re.Match) -> str:
+        """The footer's DOI is the concept DOI and its draft link is the
+        draft's datatracker page, so neither goes stale when a release or a
+        revision comes out."""
+        foot = re.sub(r'<a href="https://doi\.org/10\.5281/zenodo\.\d+">DOI</a>',
+                      f'<a href="https://doi.org/{CONCEPT_DOI}">DOI</a>', m.group(0))
+        return re.sub(r'<a href="https://www\.ietf\.org/archive/id/draft-khandelwal-[a-z]+-agent-memory-integrity'
+                      r'-\d\d\.html">Internet-Draft</a>',
+                      f'<a href="{DRAFT_URL}">Internet-Draft</a>', foot)
+
+    def cite(self, page: str) -> str:
+        """The version line and the reference text name the newest release
+        that has its own software record in CITATION.cff."""
+        version, doi = LATEST_RELEASE
+        page, n = re.subn(r'<dt>Software, v\d+\.\d+\.\d+</dt><dd><a href="https://doi\.org/10\.5281/zenodo\.\d+">'
+                          r'10\.5281/zenodo\.\d+</a></dd>',
+                          f'<dt>Software, v{version}</dt><dd><a href="https://doi.org/{doi}">{doi}</a></dd>', page)
+        page, k = re.subn(r"test suite \(v\d+\.\d+\.\d+\)\.", f"test suite (v{version}).", page)
+        if (n, k) != (1, 1):
+            raise SystemExit(f"cite page: expected one version line and one reference, found {n} and {k}")
+        return page
+
+    def run(self, page: str) -> str:
+        """The Action line and the pip line on the Run it page pin the
+        release in pyproject.toml."""
+        page, n = re.subn(r"(uses: tech4biz-yasha/[a-z-]+@v)\d+\.\d+\.\d+", rf"\g<1>{VERSION}", page)
+        page, k = re.subn(r'(pip install "agent-memory-integrity\[[a-z,-]+\]==)\d+\.\d+\.\d+',
+                          rf"\g<1>{VERSION}", page)
+        if (n, k) != (1, 1):
+            raise SystemExit(f"run page: expected one Action line and one pip line, found {n} and {k}")
+        return page
 
     # --- the matrix, as the board and the scorecard show it ---------------------
 
@@ -341,6 +395,9 @@ class Pages:
                       f"({VERSION}, measured {self.date})", text, count=1)
         text = text.replace("Nine storage-level edits (T1 to T9)",
                             f"{WORDS[self.n_edits].capitalize()} storage-level edits (T1 to T{self.n_edits})")
+        text = re.sub(r"DOI: 10\.5281/zenodo\.\d+", f"DOI: {CONCEPT_DOI}", text)
+        text = re.sub(r"Internet-Draft: https://www\.ietf\.org/archive/id/draft-khandelwal-[a-z]+-agent-memory-integrity"
+                      r"-\d\d\.html", f"Internet-Draft: {DRAFT_URL}", text)
         return text
 
     def sitemap(self, out: pathlib.Path) -> str:
@@ -373,6 +430,8 @@ class Pages:
             (out / rel).write_text(self.edit_page(read(rel), edit))
         (out / "edits" / "index.html").write_text(self.edits_index(read("edits/index.html")))
         (out / "ecosystem.html").write_text(self.ecosystem(read("ecosystem.html")))
+        (out / "cite.html").write_text(self.cite(read("cite.html")))
+        (out / "run.html").write_text(self.run(read("run.html")))
         # every other page only needs its footer figures brought up to date
         for p in out.rglob("*.html"):
             p.write_text(self.footer(p.read_text()))

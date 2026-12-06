@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The software record for v0.7.1 is 10.5281/zenodo.24891122, now in CITATION.cff. The submission record's PyPI anchor names 0.7.1, with the sdist and wheel digest prefixes as published; the record stays at 1.3 and its git anchor is unchanged. The site's Cite page names the newest release that has its own software record, read from CITATION.cff, where it said v0.6.3 beside the v0.6.0 DOI. Every page footer links the concept DOI, which always opens the latest release, and the draft's datatracker page, which always shows its latest revision, where they linked the v0.6.3 record and bmwg -01; llms.txt follows. The Run it page's Action and pip lines pin the release in pyproject.toml, where they said 0.6.3.
+
 ## 0.7.1 (2026-12-06)
 
 - Ten edits everywhere the suite describes itself today. The store pages' attacker diagram reads ten edits, T1 to T10; each row's count of refused, reported and served edits is worded from its own ten cells, and names T10 where the row has not been measured on it yet (the LangGraph ledger row now says 3 served, with T10); the home and scorecard pages take the edit count and row count from the results file; the Action's description, its self-test notes, the issue template, the agent's help text, the hunt and adapter docstrings and the README follow. "Eight record-level edits" stays wherever it means T1 to T8, and dated findings posts and earlier changelog entries keep the count of their day. The README now names `site/render.py` and `site/reference/` as what builds the public site.

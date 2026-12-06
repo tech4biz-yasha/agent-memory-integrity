@@ -95,5 +95,5 @@
 - [Architecture](https://agentmemoryintegrity.org/architecture.html)
 - [Ecosystem](https://agentmemoryintegrity.org/ecosystem.html)
 - [Cite](https://agentmemoryintegrity.org/cite.html)
-- Internet-Draft: https://www.ietf.org/archive/id/draft-khandelwal-bmwg-agent-memory-integrity-01.html
-- Code: https://github.com/tech4biz-yasha/agmi · PyPI: agent-memory-integrity · DOI: 10.5281/zenodo.23193233
+- Internet-Draft: https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/
+- Code: https://github.com/tech4biz-yasha/agmi · PyPI: agent-memory-integrity · DOI: 10.5281/zenodo.22860886
