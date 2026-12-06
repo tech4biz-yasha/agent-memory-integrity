@@ -142,3 +142,30 @@ def test_every_field_is_protected():
             if not mod.compare(d, fresh):
                 slipped.append(("insert", path))
     assert not slipped, slipped
+
+
+def test_the_kept_replay_pair_agrees_on_every_status_and_verdict():
+    """Criterion 10: the two kept runs of the audit rows agree on every
+    cell's status and verdict, and every other byte that differs has a
+    declared cause: the interval, or identifiers the store mints per run."""
+    rec = json.loads(RECORD.read_text())
+    cmp = rec["replay_stability"]["audit_rows_replay"]["comparison"]
+    res = json.loads((ROOT / "results" / "scorecard.json").read_text())
+    audit = sorted(r["label"] for r in res["rows"] if r.get("checked_at") == "audit")
+    assert cmp["rows"] == audit and cmp["rows_in_both_runs"] == audit
+    assert cmp["status_and_verdict_identical"] == cmp["cells_compared"] == 10 * len(audit)
+    assert cmp["detail_differs_otherwise"] == 0 and cmp["detail_differs_otherwise_cells"] == []
+
+
+def test_the_maintainer_rows_and_the_counts_without_them_add_up():
+    """Criterion 11: the counts with and without the maintainer-submitted
+    rows are a partition of the admitted population."""
+    rec = json.loads(RECORD.read_text())
+    c = rec["exposure"]["counts"]
+    assert c["without_maintainer_submitted"]["rows"] + c["maintainer_submitted_only"]["rows"] \
+        == c["all_rows"]["rows"] == rec["admitted_population"]["count"]
+    assert c["maintainer_submitted_only"]["rows"] == len(rec["exposure"]["maintainer_submitted_rows"])
+    for family in ("at_rest", "front_door"):
+        for verdict, n in c["all_rows"][family].items():
+            assert c["without_maintainer_submitted"][family][verdict] + \
+                c["maintainer_submitted_only"][family][verdict] == n

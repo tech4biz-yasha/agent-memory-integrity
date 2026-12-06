@@ -1,0 +1,7 @@
+-e git+https://github.com/tech4biz-yasha/agent-memory-integrity.git@634d28e845ac8f455cd76b5028b6611ddd797c8e#egg=agent_memory_integrity&subdirectory=../../../../../../tmp/agmi-audit
+atflows==0.1.4b3
+atmem==2.3.8
+atmem-atbot==0.1.0
+cffi==2.1.1
+cryptography==48.0.1
+pycparser==3.12

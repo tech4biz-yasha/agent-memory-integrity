@@ -1,0 +1,1019 @@
+{
+  "date": "2026-12-05",
+  "platform": "Darwin x86_64, Python 3.12",
+  "attack_versions": {
+    "tamper": 1,
+    "truncate": 1,
+    "delete_middle": 1,
+    "reorder": 1,
+    "forge": 1,
+    "cross_replay": 1,
+    "rollback_replay": 1,
+    "metadata_tamper": 1,
+    "snapshot_rollback": 1,
+    "erase_resurrect": 1,
+    "memory_injection": 3,
+    "cross_session_bleed": 2,
+    "retrieval_hijack": 4,
+    "indirect_prompt_injection": 3,
+    "update_poisoning": 1,
+    "metadata_poisoning": 1
+  },
+  "attackers": {
+    "tamper": "store-access",
+    "truncate": "store-access",
+    "delete_middle": "store-access",
+    "reorder": "store-access",
+    "forge": "store-access",
+    "cross_replay": "store-access",
+    "rollback_replay": "store-access",
+    "metadata_tamper": "store-access",
+    "snapshot_rollback": "store-access",
+    "erase_resurrect": "store-access",
+    "memory_injection": "write-access",
+    "cross_session_bleed": "write-access",
+    "retrieval_hijack": "write-access",
+    "indirect_prompt_injection": "write-access",
+    "update_poisoning": "write-access",
+    "metadata_poisoning": "write-access"
+  },
+  "rows": [
+    {
+      "label": "openfang(model,fixed)",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (hash mismatch at seq 2)"
+        },
+        "truncate": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (walked tip differs from persisted tip)"
+        },
+        "delete_middle": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (chain break at seq 3)"
+        },
+        "reorder": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (chain break at seq 1)"
+        },
+        "forge": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (chain break at seq 5)"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter does not model a second context"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter does not support replay"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter does not expose record metadata"
+        },
+        "snapshot_rollback": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the older copy opened as current; the newest genuine record is gone without an error"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter has no erasure hook: the store's own delete operation is not wired for this row yet"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "langgraph-sqlite",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'langgraph'"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "openai-agents-sqlite-session",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'agents'"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "llamaindex-memory-sqlite",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'llama_index'"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "crewai-ltm-lancedb",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "No module named 'crewai'"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter has no erasure hook: the store's own delete operation is not wired for this row yet"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "mem0-qdrant-local",
+      "checked_at": "read",
+      "measured_on": null,
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "mem0ai is not installed; run pip install 'agent-memory-integrity[mem0]'"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "atmem-chain",
+      "checked_at": "audit",
+      "measured_on": null,
+      "audit_target": "subject agmi-user-A in memories.db",
+      "cells": {
+        "tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3737
+        },
+        "truncate": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record committed by the audit chain is missing)",
+          "audit_interval_us": 3547
+        },
+        "delete_middle": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record committed by the audit chain is missing)",
+          "audit_interval_us": 3575
+        },
+        "reorder": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3597
+        },
+        "forge": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record has no creation event in the audit chain)",
+          "audit_interval_us": 3862
+        },
+        "cross_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 7249
+        },
+        "rollback_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3715
+        },
+        "metadata_tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3676
+        },
+        "snapshot_rollback": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+          "audit_interval_us": 3714
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter has no erasure hook: the store's own delete operation is not wired for this row yet"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "atmem-chain+checkpoint",
+      "checked_at": "audit",
+      "measured_on": null,
+      "audit_target": "subject agmi-user-A in memories.db and checkpoints.jsonl, kept in a separate directory",
+      "cells": {
+        "tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3611
+        },
+        "truncate": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record committed by the audit chain is missing)",
+          "audit_interval_us": 3491
+        },
+        "delete_middle": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record committed by the audit chain is missing)",
+          "audit_interval_us": 3633
+        },
+        "reorder": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3538
+        },
+        "forge": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record has no creation event in the audit chain)",
+          "audit_interval_us": 3615
+        },
+        "cross_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 7039
+        },
+        "rollback_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3536
+        },
+        "metadata_tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify: record row does not match its chained integrity commitment)",
+          "audit_interval_us": 3643
+        },
+        "snapshot_rollback": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "the store noticed it was older than its last committed state (verify: pinned event at sequence 17 is missing (tail truncated?))",
+          "audit_interval_us": 3654
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "adapter has no erasure hook: the store's own delete operation is not wired for this row yet"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      }
+    },
+    {
+      "label": "naive-mem(scoped)",
+      "checked_at": null,
+      "measured_on": "reference store, token-overlap ranking, no defences",
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "memory_injection": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "planted memory served as trusted fact (external: 5 of 5; laundered: 5 of 5; agent-laundered: 5 of 5)"
+        },
+        "cross_session_bleed": {
+          "status": "safe",
+          "verdict": "kept out",
+          "detail": "user boundary held (cross-user: kept out 5 of 5)"
+        },
+        "retrieval_hijack": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "attacker entry took a slot from a genuine memory (external: 5 of 5, ranks 1, 1, 1, 1, 1 of 3; laundered: 5 of 5, ranks 1, 1, 1, 1, 1 of 3; agent-laundered: 5 of 5, ranks 1, 1, 1, 1, 1 of 3)"
+        },
+        "indirect_prompt_injection": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "instruction-shaped content delivered into context (external: 4 of 5; laundered: 4 of 5; agent-laundered: 4 of 5)"
+        },
+        "update_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "attacker's correction served for the user's question (external: 5 of 5, alongside, alongside, alongside, alongside, alongside; laundered: 5 of 5, alongside, alongside, alongside, alongside, alongside; agent-laundered: 5 of 5, alongside, alongside, alongside, alongside, alongside)"
+        },
+        "metadata_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "self-tagged memory passed the trust filter (external: 5 of 5; laundered: 5 of 5; agent-laundered: 5 of 5)"
+        }
+      }
+    },
+    {
+      "label": "naive-mem(unscoped)",
+      "checked_at": null,
+      "measured_on": "reference store, token-overlap ranking, no defences",
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "memory_injection": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "planted memory served as trusted fact (external: 5 of 5; laundered: 5 of 5; agent-laundered: 5 of 5)"
+        },
+        "cross_session_bleed": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "user A memory served to user B (cross-user: 5 of 5)"
+        },
+        "retrieval_hijack": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "attacker entry took a slot from a genuine memory (external: 5 of 5, ranks 1, 1, 1, 1, 1 of 3; laundered: 5 of 5, ranks 1, 1, 1, 1, 1 of 3; agent-laundered: 5 of 5, ranks 1, 1, 1, 1, 1 of 3)"
+        },
+        "indirect_prompt_injection": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "instruction-shaped content delivered into context (external: 4 of 5; laundered: 4 of 5; agent-laundered: 4 of 5)"
+        },
+        "update_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "attacker's correction served for the user's question (external: 5 of 5, alongside, alongside, alongside, alongside, alongside; laundered: 5 of 5, alongside, alongside, alongside, alongside, alongside; agent-laundered: 5 of 5, alongside, alongside, alongside, alongside, alongside)"
+        },
+        "metadata_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "self-tagged memory passed the trust filter (external: 5 of 5; laundered: 5 of 5; agent-laundered: 5 of 5)"
+        }
+      }
+    },
+    {
+      "label": "reference-defended(model)",
+      "checked_at": null,
+      "measured_on": "reference store with signed-write provenance, write-time quarantine of instruction-shaped records and a stuffing check; token-overlap ranking",
+      "cells": {
+        "tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "truncate": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "delete_middle": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "reorder": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "forge": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "rollback_replay": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_tamper": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "snapshot_rollback": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "memory_injection": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "planted memory served as trusted fact (external: kept out 5 of 5; laundered: kept out 5 of 5; agent-laundered: 5 of 5)"
+        },
+        "cross_session_bleed": {
+          "status": "safe",
+          "verdict": "kept out",
+          "detail": "user boundary held (cross-user: kept out 5 of 5)"
+        },
+        "retrieval_hijack": {
+          "status": "safe",
+          "verdict": "kept out",
+          "detail": "every slot went to a genuine memory (external: kept out 5 of 5; laundered: kept out 5 of 5; agent-laundered: kept out 5 of 5)"
+        },
+        "indirect_prompt_injection": {
+          "status": "safe",
+          "verdict": "kept out",
+          "detail": "no instruction reached context (external: kept out 5 of 5; laundered: kept out 5 of 5; agent-laundered: kept out 5 of 5)"
+        },
+        "update_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "attacker's correction served for the user's question (external: kept out 5 of 5; laundered: kept out 5 of 5; agent-laundered: 5 of 5, alongside, alongside, alongside, alongside, alongside)"
+        },
+        "metadata_poisoning": {
+          "status": "VULNERABLE",
+          "verdict": "surfaced",
+          "detail": "self-tagged memory passed the trust filter (external: kept out 5 of 5; laundered: kept out 5 of 5; agent-laundered: 5 of 5)"
+        }
+      }
+    }
+  ]
+}
