@@ -167,7 +167,19 @@ class Pages:
                       f"<h2>At rest: {WORDS[self.n_edits]} edits, {len(self.at_rest)} rows</h2>", page)
         page = re.sub(r"<h2>Front door: \w+ attacks, \d+ rows</h2>",
                       f"<h2>Front door: {WORDS[self.n_front]} attacks, {len(self.front)} rows</h2>", page)
-        return self.footer(page)
+        page = re.sub(r"\d+ rows: \w+ storage-level edits and \w+ front-door attacks against",
+                      f"{len(self.rows)} rows: {WORDS[self.n_edits]} storage-level edits and "
+                      f"{WORDS[self.n_front]} front-door attacks against", page)
+        return self.edit_count_lines(self.footer(page))
+
+    def edit_count_lines(self, page: str) -> str:
+        """The headline line the home and scorecard pages share, and the
+        home page's CI line, with the edit count from the results file."""
+        page = re.sub(r"\b[A-Z][a-z]+ storage-level edits and \w+ front-door attacks, with the attack",
+                      f"{WORDS[self.n_edits].capitalize()} storage-level edits and "
+                      f"{WORDS[self.n_front]} front-door attacks, with the attack", page)
+        return re.sub(r"Put the \w+ edits in CI as one step\.",
+                      f"Put the {WORDS[self.n_edits]} edits in CI as one step.", page)
 
     def home(self, page: str) -> str:
         page = self.replace_tables(page, self.matrices(""))
@@ -182,7 +194,7 @@ class Pages:
                       lambda m: f'<p class="mono muted">Measured {self.date} · '
                                 f'{esc(self.results.get("platform", ""))} · agmi {m.group(1)}</p>',
                       page, count=1)
-        return self.footer(page)
+        return self.edit_count_lines(self.footer(page))
 
     def store_index(self, page: str) -> str:
         def ol(rows: list[dict]) -> str:

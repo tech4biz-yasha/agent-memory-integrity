@@ -10,7 +10,7 @@ on:
 jobs:
   langgraph:
     # The action must run end to end and must fail on a store that accepts
-    # edits. LangGraph's SqliteSaver accepts all eight, so the run is
+    # edits. LangGraph's SqliteSaver accepts all ten, so the run is
     # expected to fail; continue-on-error turns that into the passing case.
     runs-on: ubuntu-latest
     steps:
@@ -28,7 +28,7 @@ jobs:
           exit 1
 
   reference-atrest:
-    # The self-validating reference store catches all eight edits by
+    # The self-validating reference store catches all ten edits by
     # construction, so the action must pass here. This is the positive case:
     # it proves the action can report a clean store as clean.
     runs-on: ubuntu-latest

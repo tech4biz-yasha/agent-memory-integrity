@@ -33,8 +33,8 @@ became the trusted state. Reported privately to the maintainer on
 PR #31): `baseline()` now takes the ledger's last write for each watched
 file as the trusted state, and a file the ledger has never seen is
 recorded once so a cold start is distinguishable from a mismatch. On
-0.1.1 both rows report all eight. The ledger itself is never edited by
-the suite; the eight edits target the memory store.
+0.1.1 both rows report all eight record-level edits. The ledger itself is never edited by
+the suite; the edits target the memory store.
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 # agmi: Agent Memory Integrity test suite
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
 # SPDX-License-Identifier: MIT
-"""The storage-side hunt: run the nine at-rest edits against one target and
+"""The storage-side hunt: run the ten at-rest edits against one target and
 report what the tool served, with a reproduction for each finding.
 
 The front-door hunt (``agmi.agent.hunter``) poisons through the tool's API.
@@ -81,7 +81,7 @@ def hunt_at_rest(adapter: MemoryAdapter, *, target: str = "library",
 
 
 # The at-rest targets the hunt can reach: in-process library stores that carry
-# the nine edits. Keyed by the same names the scorecard uses.
+# the ten edits. Keyed by the same names the scorecard uses.
 def at_rest_target(name: str) -> MemoryAdapter:
     if name == "reference":
         from agmi.adapters.reference_atrest import ReferenceAtRestAdapter

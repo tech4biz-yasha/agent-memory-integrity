@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
 # SPDX-License-Identifier: MIT
 """Pins the measured at-rest scorecard for the Agent Memory reference
-runtime, plus two measurements the eight edits do not make.
+runtime, plus two limits beside the eight record-level edits: the whole-state
+rollback, which T9 also measures on the scorecard row, and unkeyed digests.
 
 Install the measured revision (not on PyPI):
     pip install "git+https://github.com/MythologIQ-Labs-LLC/agent-memory@f2aef57293b516e065cad5d0afea26ac7e3c28a9"
@@ -80,7 +81,8 @@ def test_rollback_of_database_alone_is_refused():
 
 
 def test_rollback_of_whole_state_dir_is_served():
-    """The limit the eight edits do not reach: database and sidecar rolled
+    """The limit the eight record-level edits do not reach (T9 on the
+    scorecard row): database and sidecar rolled
     back together. The generation anchor lives beside the store, so the
     older state opens as current and the newest memory is gone without an
     error. The stale-snapshot case in the Agent Memory maintainers' own
@@ -108,7 +110,7 @@ def test_digests_are_unkeyed():
     """The row digests are SHA-256 over the row with no key, so an
     attacker who recomputes them after an edit defeats the digest check.
     Recorded as a limit; recomputing the store's digests is not one of the
-    eight edits."""
+    ten edits."""
     import inspect
     from agentmem_ref.state import sqlite_substrate
     src = inspect.getsource(sqlite_substrate)

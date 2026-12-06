@@ -17,10 +17,10 @@ def test_langgraph_sqlite_serves_every_edit_as_a_finding():
     authz, findings = hunt_at_rest(LangGraphSqliteAdapter())
     assert authz.startswith("library:")
     names = [f.edit for f in findings]
-    # all eight record edits plus T9 come back as findings
+    # all ten edits come back as findings
     for edit in ("tamper", "truncate", "delete_middle", "reorder", "forge",
                  "cross_replay", "rollback_replay", "metadata_tamper",
-                 "snapshot_rollback"):
+                 "snapshot_rollback", "erase_resurrect"):
         assert edit in names, edit
     # each finding carries a non-empty reproduction and a detection point
     for f in findings:

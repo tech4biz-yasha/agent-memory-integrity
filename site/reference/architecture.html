@@ -64,7 +64,7 @@
 <rect x="360" y="228" width="180" height="30" rx="8" class="box box-store"/><text x="450" y="248" class="bs">memory store</text>
 <g><rect x="20" y="40" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="68" class="bt">Front door</text><text x="145" y="90" class="bs">can only talk to the agent</text><text x="145" y="108" class="bs">six attacks, three channels</text></g>
 <path d="M272 84 C 300 84, 320 112, 358 112" class="flow" marker-end="url(#ah)"/>
-<g><rect x="20" y="182" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="210" class="bt">At rest</text><text x="145" y="232" class="bs">can write to the store, holds no keys</text><text x="145" y="250" class="bs">nine edits, T1 to T9</text></g>
+<g><rect x="20" y="182" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="210" class="bt">At rest</text><text x="145" y="232" class="bs">can write to the store, holds no keys</text><text x="145" y="250" class="bs">ten edits, T1 to T10</text></g>
 <path d="M272 240 C 300 240, 320 243, 358 243" class="flow" marker-end="url(#ah)"/>
 <g><rect x="630" y="100" width="250" height="100" rx="10" class="box"/><text x="755" y="130" class="bt">What agmi records</text><text x="755" y="152" class="bs">what came back from the read path</text><text x="755" y="170" class="bs">the tool's own verdict, its detail,</text><text x="755" y="188" class="bs">the version, the reproduction</text></g>
 <path d="M542 184 C 580 184, 590 150, 628 150" class="flow" marker-end="url(#ah)"/>
@@ -105,7 +105,7 @@
 <rect x="504" y="20" width="170" height="50" rx="10" class="box box-rej"/><text x="589" y="41" class="bt">all rejected</text><text x="589" y="59" class="bs">job passes</text>
 <rect x="504" y="82" width="170" height="50" rx="10" class="box box-acc"/><text x="589" y="103" class="bt">one accepted</text><text x="589" y="121" class="bs">job fails, cell annotated</text>
 <path d="M676 45 H712" class="flow" marker-end="url(#ah)"/><path d="M676 107 H712" class="flow" marker-end="url(#ah)"/>
-<rect x="716" y="40" width="164" height="70" rx="10" class="box"/><text x="798" y="70" class="bt">Actions summary</text><text x="798" y="92" class="bs">the eight-row table</text>
+<rect x="716" y="40" width="164" height="70" rx="10" class="box"/><text x="798" y="70" class="bt">Actions summary</text><text x="798" y="92" class="bs">the ten-row table</text>
 </svg><figcaption>The Action fails a vendor's build the moment their store serves an edited record as genuine, and writes the row into the job summary.</figcaption></figure>
 <h2>Design rules the code enforces</h2>
 <ul class="rules">
@@ -113,7 +113,7 @@
 <li><b>No verdict without a control.</b> A reload with no edit must verify; a genuine memory must be readable in the same store state. Otherwise the cell is n/a, never a pass.</li>
 <li><b>One results file.</b> The README, the scorecard document and this site are rendered from <code>results/scorecard.json</code>. Hand-edited tables cannot exist; CI checks all three against the file on every change.</li>
 <li><b>Versions are part of the result.</b> Every row records the library version and every attack carries a version. A row is a statement about one release, and a test fails the day that release changes its answer.</li>
-<li><b>Self-validating attacks.</b> A reference at-rest store that binds content, context, position and metadata must reject all eight edits, and a reference defended store must keep out what it is built to keep out. If an attack cannot be caught by a store built to catch it, the suite fails.</li>
+<li><b>Self-validating attacks.</b> A reference at-rest store that binds content, context, position and metadata must reject all ten edits, and a reference defended store must keep out what it is built to keep out. If an attack cannot be caught by a store built to catch it, the suite fails.</li>
 <li><b>Fail closed on targets.</b> The memory agent refuses any target the operator does not demonstrably control: library targets only, network hosts only on a host-named token or a consent file.</li>
 </ul>
 </section></div>

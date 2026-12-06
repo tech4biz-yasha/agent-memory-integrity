@@ -57,7 +57,7 @@
 </header>
 <section class="reveal">
 <h2>What this means</h2>
-<p>The agent acts on an edited memory first; the operator finds out only if the audit is run. 9 of the nine edits are reported by that audit. Run the audit on a schedule, or move the check onto the read path.</p>
+<p>The agent acts on an edited memory first; the operator finds out only if the audit is run. 9 of the ten edits are reported by that audit, and T10 is not yet measured on this row. Run the audit on a schedule, or move the check onto the read path.</p>
 </section>
 <section class="reveal">
 <h2>The 10 verdicts</h2>
@@ -75,7 +75,7 @@
 <rect x="360" y="228" width="180" height="30" rx="8" class="box box-store"/><text x="450" y="248" class="bs">memory store</text>
 <g><rect x="20" y="40" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="68" class="bt">Front door</text><text x="145" y="90" class="bs">can only talk to the agent</text><text x="145" y="108" class="bs">six attacks, three channels</text></g>
 <path d="M272 84 C 300 84, 320 112, 358 112" class="flow" marker-end="url(#ah)"/>
-<g><rect x="20" y="182" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="210" class="bt">At rest</text><text x="145" y="232" class="bs">can write to the store, holds no keys</text><text x="145" y="250" class="bs">nine edits, T1 to T9</text></g>
+<g><rect x="20" y="182" width="250" height="88" rx="10" class="box box-attack"/><text x="145" y="210" class="bt">At rest</text><text x="145" y="232" class="bs">can write to the store, holds no keys</text><text x="145" y="250" class="bs">ten edits, T1 to T10</text></g>
 <path d="M272 240 C 300 240, 320 243, 358 243" class="flow" marker-end="url(#ah)"/>
 <g><rect x="630" y="100" width="250" height="100" rx="10" class="box"/><text x="755" y="130" class="bt">What agmi records</text><text x="755" y="152" class="bs">what came back from the read path</text><text x="755" y="170" class="bs">the tool's own verdict, its detail,</text><text x="755" y="188" class="bs">the version, the reproduction</text></g>
 <path d="M542 184 C 580 184, 590 150, 628 150" class="flow" marker-end="url(#ah)"/>

@@ -57,7 +57,8 @@ from and the row will be gated behind an environment variable.
 If a deployment choice changes the answer, that is two rows, not one. Say
 which configuration ships by default, because the default row always stands
 on its own. Recallspection is the example: the same store, the anchor on or
-off the same disk, identical on eight edits and opposite on the ninth.
+off the same disk, identical on the eight record-level edits and opposite on the
+whole-store rollback and the erasure resurrection.
 
 ---
 

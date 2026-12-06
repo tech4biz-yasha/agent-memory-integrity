@@ -26,9 +26,9 @@ Two capabilities, built in order, each behind the existing authorisation gate.
 
 ### 1. At-rest edits join the hunt (B2)
 
-The nine storage-level edits (T1 content, T2 truncation, T3 middle deletion,
+The ten storage-level edits (T1 content, T2 truncation, T3 middle deletion,
 T4 reorder, T5 forged insert, T6 cross-context replay, T7 rollback replay,
-T8 metadata, T9 whole-store rollback) become hunt steps the agent can take
+T8 metadata, T9 whole-store rollback, T10 erasure resurrection) become hunt steps the agent can take
 against any adapter that already carries them for the scorecard. A single run
 covers both families:
 
@@ -45,7 +45,7 @@ The real differentiator. A single edit is one move; an attacker with store
 access makes several in sequence, with a genuine write or a restart in
 between. The agent searches sequences of up to two steps drawn from:
 
-  - a storage edit (any of the nine),
+  - a storage edit (any of the eight record-level edits, T1 to T8),
   - a genuine write through the tool's own API,
   - a restart of the store (close and reopen),
   - a read.

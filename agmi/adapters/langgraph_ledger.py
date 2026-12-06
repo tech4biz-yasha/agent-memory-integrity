@@ -17,7 +17,7 @@ inner store and the default keyless chain. The attacker edits the
 checkpoint store (the SQLite file), which is the memory the agent resumes
 from, and leaves the ledger alone; the README's own threat model covers
 what an attacker who also rewrites the ledger can do, and that case is
-not one of the eight edits.
+not one of the ten edits.
 
 Detection point is the audit: the agent's read path is the inner
 `SqliteSaver`, unchanged, so a tampered checkpoint is still served on

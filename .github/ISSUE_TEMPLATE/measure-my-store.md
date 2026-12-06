@@ -14,7 +14,7 @@ The thing that holds the memories: the file, the table, the directory, the
 API surface. Not the product, the store.
 
 **2. What is one record?**
-The unit the nine edits apply to. If a container holds many records, say
+The unit the ten edits apply to. If a container holds many records, say
 whether a record is the container or the thing inside it.
 
 **3. Where does the attacker stand?**
@@ -37,7 +37,7 @@ two rows, and the default row always stands on its own.
 ---
 
 **Have you measured it yourself?**
-If so, paste the nine-line print and the commands you ran. The row is still
+If so, paste the ten-line print and the commands you ran. The row is still
 reproduced independently before it lands, and it will be marked as submitted
 by the tool's maintainer.
 

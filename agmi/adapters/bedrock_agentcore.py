@@ -16,7 +16,7 @@ are the long-term items a strategy extracts from them. This row measures the
 event plane. The record plane is a separate row, because its API is
 different and so are its answers.
 
-What the API allows, mapped to the nine edits:
+What the API allows, mapped to the ten edits:
 
   T1 tamper          not applicable: there is no UpdateEvent. An event's
                      content cannot be changed in place, and delete plus
@@ -38,6 +38,7 @@ What the API allows, mapped to the nine edits:
                      way to change them
   T9 snapshot_rb     not applicable: a managed store exposes no snapshot or
                      restore of its own state
+  T10 erase_resurrect not applicable for the same reason as T9
 
 The shape of that list is the result. AgentCore's event plane is
 append-and-delete: an attacker with the data-plane role can remove any turn

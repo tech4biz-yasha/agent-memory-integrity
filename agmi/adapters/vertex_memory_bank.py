@@ -15,7 +15,7 @@ path is memories.retrieve for its scope. The position is the same one the
 Postgres and Redis rows measure: someone with write access to the store that
 is not the agent.
 
-What the API allows, mapped to the nine edits:
+What the API allows, mapped to the ten edits:
 
   T1 tamper          patch the memory's fact                       applies
   T2 truncate        delete the newest two memories                applies
@@ -28,6 +28,7 @@ What the API allows, mapped to the nine edits:
   T8 metadata_tamper patch the memory's metadata                   applies
   T9 snapshot_rb     not applicable: a managed store exposes no snapshot
                      or restore of its own state
+  T10 erase_resurrect not measured on this row yet
 
 Memory Bank keeps a revision per change to a memory's fact (the
 memoryRevisions sub-resource). The read path does not consult it and the

@@ -6,7 +6,7 @@
 
     python -m agmi.anchored_chain <case-dir>/case.json --json
 
-The corpus applies the nine storage-level edits of this suite (T1 to T9) to a
+The corpus applies nine of this suite's storage-level edits (T1 to T9) to a
 signed record chain whose head is anchored by a key the store does not hold,
 and asks a verifier for a decision and a reason. This module is agmi's own
 reading of that contract, written from the corpus README and not from the

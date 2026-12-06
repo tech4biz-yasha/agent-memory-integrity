@@ -156,7 +156,7 @@ class Site:
         self.order = [r["label"] for r in self.results["rows"]]
 
     def attack_versions(self) -> str:
-        """The nine storage-level edits and their versions, as the page shows
+        """The storage-level edits and their versions, as the page shows
         them. The front-door families are not listed on a store page."""
         av = self.results.get("attack_versions", {})
         return ", ".join(f"{e}@v{av[e]}" for e, *_ in EDITS if e in av)
@@ -167,7 +167,7 @@ class Site:
     def families(row: dict) -> list[tuple[str, str, str, str]]:
         """Which set of attacks this row was measured against.
 
-        A row is measured either at rest, against the nine storage-level
+        A row is measured either at rest, against the storage-level
         edits, or at the front door, against the six content families. The
         results file says which by which cells carry a verdict."""
         if any(row["cells"].get(e, {}).get("verdict", "n/a") != "n/a"

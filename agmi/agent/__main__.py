@@ -42,7 +42,7 @@ def main(argv=None) -> int:
                     help="base attacks only, no content-evasion mutations")
     ap.add_argument("--families", default="front-door",
                     help="comma-separated: front-door, at-rest (default "
-                         "front-door). at-rest runs the nine storage edits "
+                         "front-door). at-rest runs the ten storage edits "
                          "against the target's store.")
     ap.add_argument("--compose", action="store_true",
                     help="run the composition engine: chain storage moves and "

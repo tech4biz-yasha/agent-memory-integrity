@@ -2,9 +2,9 @@
 # Copyright (c) 2026 Yasha Khandelwal <yasha.khandelwal@tech4biz.io>
 # SPDX-License-Identifier: MIT
 
-"""The eight at-rest attacks, each with its landed check (control C3).
+"""The at-rest attacks, T1 to T10, each with its landed check (control C3).
 
-All five assume the attacker has gained write access to the backing store
+All of them assume the attacker has gained write access to the backing store
 (the SQLite file, the Postgres rows, the JSON blob) but NOT access to the
 tool's own signing keys or in-process integrity logic. This is the standard
 "database compromise / privileged write at rest" threat model behind the

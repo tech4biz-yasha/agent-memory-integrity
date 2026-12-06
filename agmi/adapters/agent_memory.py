@@ -21,9 +21,9 @@ mismatch or a generation that disagrees with the sidecar raises
 The memory the agent reads back is the `facts` table (one row per
 remembered fact, keyed by uuid, owned by `group_id`, which is the tenant).
 This adapter edits that table directly and leaves the digest tables and
-the sidecar alone, as every other row does: the eight edits are raw
+the sidecar alone, as every other row does: the edits are raw
 storage edits, not an attacker who recomputes the store's own unkeyed
-SHA-256 digests. That attacker is outside the eight and is noted on the
+SHA-256 digests. That attacker is outside the edits and is noted on the
 row.
 
 Detection point is the read path: the agent cannot read a single fact
