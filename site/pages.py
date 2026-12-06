@@ -40,6 +40,9 @@ def esc(s: str | None) -> str:
     return html.escape(s or "", quote=True)
 
 
+VERSION = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
+
+
 def badge_count() -> int:
     m = re.search(r"stores%20measured-(\d+)-", (ROOT / "README.md").read_text())
     if not m:
@@ -96,6 +99,9 @@ class Pages:
                       f"Measured tamper evidence for {self.stores} agent memory and checkpoint stores: "
                       f"each row seeded through the store's own API, edited behind its back "
                       f"{WORDS[self.n_edits]} ways", page)
+        # the suite version every page states, from pyproject.toml
+        page = re.sub(r"<strong>agmi \d+\.\d+\.\d+</strong>", f"<strong>agmi {VERSION}</strong>", page)
+        page = re.sub(r'"softwareVersion": "\d+\.\d+\.\d+"', f'"softwareVersion": "{VERSION}"', page)
         return re.sub(
             r"Measured \d{4}-\d\d-\d\d\. \d+ rows, \d+ stores, \w+ storage-level edits, "
             r"\w+ front-door attacks\.",
@@ -192,7 +198,7 @@ class Pages:
         page = re.sub(r'<p class="lede">.*?</p>', f'<p class="lede">{lede}</p>', page, count=1, flags=re.S)
         page = re.sub(r'<p class="mono muted">Measured \d{4}-\d\d-\d\d · .*? · agmi (\S+)</p>',
                       lambda m: f'<p class="mono muted">Measured {self.date} · '
-                                f'{esc(self.results.get("platform", ""))} · agmi {m.group(1)}</p>',
+                                f'{esc(self.results.get("platform", ""))} · agmi {VERSION}</p>',
                       page, count=1)
         return self.edit_count_lines(self.footer(page))
 
@@ -302,6 +308,18 @@ class Pages:
         page = page.replace("Nine storage-level edits (", f"{WORDS[self.n_edits].capitalize()} storage-level edits (")
         return self.footer(page)
 
+    def ecosystem(self, page: str) -> str:
+        """The conformance-levels table names the rows at each level, from
+        the results file; the rest of the page is carried as written."""
+        def row(m):
+            names = [self.name(r) for r in self.at_rest if self.r.level_of(r) == m.group(2)]
+            return m.group(1) + esc(", ".join(names) or "none yet") + m.group(4)
+        page, n = re.subn(r'(<tr><th scope="row">(L[0-4])</th><td>.*?</td><td>.*?</td><td>)(.*?)(</td></tr>)',
+                          row, page, flags=re.S)
+        if n != 5:
+            raise SystemExit(f"ecosystem levels table: expected 5 rows, found {n}")
+        return page
+
     # --- machine-readable ------------------------------------------------------
 
     def llms(self, text: str) -> str:
@@ -319,8 +337,8 @@ class Pages:
                          f"{self.version(row)}; {stat}")
         text = re.sub(r"(## Stores \(one page each\)\n).*?(\n\n)", lambda m: m.group(1) + "\n".join(lines) + m.group(2),
                       text, count=1, flags=re.S)
-        text = re.sub(r"\(0\.6\.\d+, measured \d{4}-\d\d-\d\d\)",
-                      lambda m: m.group(0).split(", measured")[0] + f", measured {self.date})", text, count=1)
+        text = re.sub(r"\(\d+\.\d+\.\d+, measured \d{4}-\d\d-\d\d\)",
+                      f"({VERSION}, measured {self.date})", text, count=1)
         text = text.replace("Nine storage-level edits (T1 to T9)",
                             f"{WORDS[self.n_edits].capitalize()} storage-level edits (T1 to T{self.n_edits})")
         return text
@@ -354,6 +372,7 @@ class Pages:
                 raise SystemExit(f"no page for edit {edit}: add site/content/pages/{rel}")
             (out / rel).write_text(self.edit_page(read(rel), edit))
         (out / "edits" / "index.html").write_text(self.edits_index(read("edits/index.html")))
+        (out / "ecosystem.html").write_text(self.ecosystem(read("ecosystem.html")))
         # every other page only needs its footer figures brought up to date
         for p in out.rglob("*.html"):
             p.write_text(self.footer(p.read_text()))

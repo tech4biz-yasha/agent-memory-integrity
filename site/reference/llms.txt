@@ -1,4 +1,4 @@
-# agmi, Agent Memory Integrity (0.6.3, measured 2026-10-19)
+# agmi, Agent Memory Integrity (0.7.1, measured 2026-10-19)
 
 > A conformance test suite and public scorecard that measures whether AI agent memory and checkpoint stores notice when they are tampered with. Ten storage-level edits (T1 to T10) with an attacker who holds the store, six front-door attacks through the tool's own API. Every number comes from results/scorecard.json.
 
