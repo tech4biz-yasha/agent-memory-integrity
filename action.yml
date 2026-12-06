@@ -1,5 +1,5 @@
 name: "agmi: Agent Memory Integrity check"
-description: Fails your CI job if your agent memory store serves tampered memory as genuine. Ten storage-level edits, IETF BMWG 5.4.7 verdicts.
+description: Fails your CI job if your agent memory store serves tampered memory as genuine. Ten edits, IETF BMWG 5.4.7 verdicts.
 author: "Yasha Khandelwal"
 branding:
   icon: "shield"
