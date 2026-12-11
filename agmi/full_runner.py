@@ -278,6 +278,12 @@ def full_scorecard() -> str:
     except ImportError:
         netops_rows = []
     try:
+        import mops_lite  # noqa: F401
+        from agmi.adapters.mops_lite import MopsLiteAdapter
+        mops_rows = [("mops-lite", MopsLiteAdapter(), None)]
+    except ImportError:
+        mops_rows = []
+    try:
         import agentmem_ref  # noqa: F401
         from agmi.adapters.agent_memory import AgentMemoryAdapter
         agent_memory_row = ("agent-memory", AgentMemoryAdapter(), None)
@@ -358,6 +364,7 @@ def full_scorecard() -> str:
         *atelya_rows,
         *continuum_rows,
         *netops_rows,
+        *mops_rows,
         *atmem_rows,
         *surgical_devops_rows,
         *recallspection_rows,
