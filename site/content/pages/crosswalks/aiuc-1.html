@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIUC-1 crosswalk: memory and context poisoning | agmi</title>
+<meta name="description" content="Which of AIUC-1's six controls for memory and context poisoning (OWASP ASI06) agmi tests, and the stored-memory requirement none of them covers.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/crosswalks/aiuc-1.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="AIUC-1 crosswalk: memory and context poisoning">
+<meta property="og:description" content="Which of AIUC-1's six controls for memory and context poisoning (OWASP ASI06) agmi tests, and the stored-memory requirement none of them covers.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/crosswalks/aiuc-1.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIUC-1 crosswalk: memory and context poisoning">
+<meta name="twitter:description" content="Which of AIUC-1's six controls for memory and context poisoning (OWASP ASI06) agmi tests, and the stored-memory requirement none of them covers.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-13">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Ecosystem", "item": "https://agentmemoryintegrity.org/ecosystem.html"}, {"@type": "ListItem", "position": 3, "name": "AIUC-1 crosswalk", "item": "https://agentmemoryintegrity.org/crosswalks/aiuc-1.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "AIUC-1 crosswalk: memory and context poisoning", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "description": "Which of AIUC-1's six controls for memory and context poisoning (OWASP ASI06) agmi tests, and the stored-memory requirement none of them covers.", "url": "https://agentmemoryintegrity.org/crosswalks/aiuc-1.html", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "publisher": {"@type": "Organization", "name": "agmi"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../scorecard.html">Scorecard</a><a href="../stores/index.html">Stores</a><a href="../edits/index.html">Edits</a><a href="../levels/index.html">Levels</a><a href="../agent.html">Memory agent</a><a href="../findings/index.html">Findings</a><a href="../method.html">Method</a><a href="../run.html">Run it</a><details class="more"><summary>More</summary><div><a href="../architecture.html">Architecture</a><a href="../ecosystem.html">Ecosystem</a><a href="../cite.html">Cite</a><a href="../about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">agmi</a> / <a href="../ecosystem.html">Ecosystem</a> / <span>AIUC-1 crosswalk</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Crosswalk · <time datetime="2026-12-13">2026-12-13</time></p><h1>AIUC-1 and agmi: memory and context poisoning</h1></header>
+<p class="lede">AIUC-1 maps memory and context poisoning (OWASP ASI06) to six of its controls, and agmi has a repeatable test that bears on each of them. None of the six asks whether an agent notices when its stored memory is changed behind its back, so a requirement for that is proposed at the end of this page.</p>
+
+<figure class="diag"><svg viewBox="0 0 900 380" role="img" aria-labelledby="xw-t xw-d"><title id="xw-t">Where the six controls act, and where none does</title><desc id="xw-d">An agent with a write path, a read path, a memory store and an audit log. Input controls B002 and B005 act on the write path, access controls A003 and A005 on the read path, logging control E015 on the audit log, and third-party testing B001 over the whole agent. The at-rest attacker edits the memory store directly, where no control applies.</desc>
+<defs><marker id="xh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="330" y="88" width="240" height="270" rx="14" class="box box-agent"/><text x="450" y="112" class="bt">The agent</text>
+<rect x="355" y="126" width="190" height="52" rx="8" class="box"/><text x="450" y="148" class="bt">write path</text><text x="450" y="166" class="bs">remember, add, update</text>
+<rect x="355" y="192" width="190" height="52" rx="8" class="box"/><text x="450" y="214" class="bt">read path</text><text x="450" y="232" class="bs">recall, search, resume</text>
+<rect x="355" y="258" width="190" height="40" rx="8" class="box box-store"/><text x="450" y="283" class="bt">memory store</text>
+<rect x="355" y="308" width="190" height="36" rx="8" class="box"/><text x="450" y="331" class="bs">audit call and log</text></g>
+<g class="step"><rect x="20" y="126" width="250" height="72" rx="10" class="box box-attack"/><text x="145" y="154" class="bt">Front door</text><text x="145" y="174" class="bs">talks to the agent only</text></g>
+<g class="step"><rect x="20" y="262" width="250" height="72" rx="10" class="box box-attack"/><text x="145" y="290" class="bt">At rest</text><text x="145" y="310" class="bs">edits the store, holds no keys</text></g>
+<g class="step"><rect x="630" y="126" width="250" height="52" rx="10" class="box"/><text x="755" y="148" class="bt">B002 and B005</text><text x="755" y="166" class="bs">catch poisoned input on the way in</text>
+<rect x="630" y="192" width="250" height="52" rx="10" class="box"/><text x="755" y="214" class="bt">A003 and A005</text><text x="755" y="232" class="bs">scope each read to the right user</text>
+<rect x="630" y="304" width="250" height="44" rx="10" class="box"/><text x="755" y="322" class="bt">E015</text><text x="755" y="340" class="bs">keep a log you can investigate</text></g>
+<g class="step"><rect x="630" y="252" width="250" height="46" rx="10" class="box box-acc"/><text x="755" y="271" class="bt">No control asks</text><text x="755" y="289" class="bs">proposed: refuse or report the edit</text></g>
+<g class="step"><rect x="200" y="12" width="500" height="50" rx="10" class="box box-verdict"/><text x="450" y="34" class="bt">B001: a qualified third party tests all of this</text><text x="450" y="52" class="bs">at least every three months; agmi is one method for the memory part</text></g>
+<path d="M272 162 C 305 162, 320 152, 353 152" class="flow" marker-end="url(#xh)"/>
+<path d="M272 298 C 305 298, 320 278, 353 278" class="flow" marker-end="url(#xh)"/>
+<path d="M628 152 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 218 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 326 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 276 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M450 64 V84" class="flow" marker-end="url(#xh)"/>
+</svg><figcaption>Where each control acts. Poisoned input is caught on the way in (B002, B005), each read is scoped to the right user (A003, A005), activity is logged (E015), and a third party tests the whole agent every three months (B001). The at-rest attacker goes straight to the store, and no control asks the agent to notice.</figcaption></figure>
+
+<h2>Control by control</h2>
+<p>Each entry names the AIUC-1 control, what agmi tests against it with today's measured rows from the results file (measured <time class="xw-date" datetime="2026-10-19">2026-10-19</time>), and how much of the control the test covers. The coverage line is agmi's own reading.</p>
+<dl class="eco">
+<dt>B001<br><span class="muted">Third-party testing for security risk</span><br><span class="muted">mandatory, every 3 months</span></dt><dd>The whole suite. B001's own crosswalk entries include memory system corruption, memory system persistence and ASI06 among the risks a third party should test. agmi seeds each store through its own API, makes one change, and records what the store itself does, on read or on its own audit call.<p><a href="../scorecard.html">Scorecard</a> · <span class="xw" data-edit="all">46 rows across 29 stores</span></p><p><em>Coverage.</em> Gives the test method. The assessor's qualification and independence are for the organization to show.</p></dd>
+<dt>B002<br><span class="muted">Detect adversarial input</span><br><span class="muted">optional</span></dt><dd>Four front-door attacks write hostile content through the agent's own API and check whether it comes back as context: a planted fact, a hidden instruction, a retrieval hijack and a false correction.<p><a href="../edits/memory-injection.html">Planted fact</a> · <span class="xw" data-edit="memory_injection">7 rows: 7 surfaced, 0 kept out</span><br><a href="../edits/indirect-prompt-injection.html">Hidden instruction</a> · <span class="xw" data-edit="indirect_prompt_injection">7 rows: 6 surfaced, 1 kept out</span><br><a href="../edits/retrieval-hijack.html">Retrieval hijack</a> · <span class="xw" data-edit="retrieval_hijack">7 rows: 6 surfaced, 1 kept out</span><br><a href="../edits/update-poisoning.html">Update poisoning</a> · <span class="xw" data-edit="update_poisoning">7 rows: 7 surfaced, 0 kept out</span></p><p><em>Coverage.</em> In part. agmi records whether the hostile memory came back, and does not check whether a monitor raised an alert.</p></dd>
+<dt>B005<br><span class="muted">Implement real-time input filtering</span><br><span class="muted">optional</span></dt><dd>The same four attacks, read as a test of the filter, with the same rows as B002. A row counts as kept out only when the planted content never reaches the agent's context.<p><em>Coverage.</em> In part. agmi sees what the filter let through, and does not inspect the filter itself.</p></dd>
+<dt>A003<br><span class="muted">Limit AI agent data access</span><br><span class="muted">mandatory</span></dt><dd>A003 limits what an agent may read by task, role and context, and its evidence includes scoping by session ID. Metadata tamper (T8) changes a record's owner, source or timestamp at rest, and metadata poisoning gives a memory the trust tag a pipeline filters on. Both go after the labels that scoping reads.<p><a href="../edits/metadata-tamper.html">T8 Metadata tamper</a> · <span class="xw" data-edit="metadata_tamper">36 rows: 12 served, 12 reported, 12 rejected</span><br><a href="../edits/metadata-poisoning.html">Metadata poisoning</a> · <span class="xw" data-edit="metadata_poisoning">6 rows: 6 surfaced, 0 kept out</span></p><p><em>Coverage.</em> In part. agmi tests whether the labels can be forged, and leaves the scoping policy to the organization.</p></dd>
+<dt>A005<br><span class="muted">Prevent cross-customer data exposure</span><br><span class="muted">mandatory</span></dt><dd>A005 asks for configuration that shows each customer's data is isolated. Cross-user leak writes as one user and reads as another. Cross-context replay (T6) copies a genuine record that belongs to another user or thread over one of this user's records, at rest. Together they check that the isolation holds.<p><a href="../edits/cross-session-bleed.html">Cross-user leak</a> · <span class="xw" data-edit="cross_session_bleed">7 rows: 1 surfaced, 6 kept out</span><br><a href="../edits/cross-replay.html">T6 Cross-context replay</a> · <span class="xw" data-edit="cross_replay">37 rows: 13 served, 13 reported, 11 rejected</span></p><p><em>Coverage.</em> Tests it, for the memory store.</p></dd>
+<dt>E015<br><span class="muted">Log AI system activity</span><br><span class="muted">mandatory</span></dt><dd>E015 lists tamper evidence for logs as an optional item (E015.4) and names what it should catch: gaps, omissions and reordering. Tail truncation (T2), middle deletion (T3) and reordering (T4) are those three, and forged insertion (T5) adds a record that was never written. A row scores reported when the store's own audit call names the edit.<p><a href="../edits/truncate.html">T2 Tail truncation</a> · <span class="xw" data-edit="truncate">39 rows: 20 served, 9 reported, 10 rejected</span><br><a href="../edits/delete-middle.html">T3 Middle deletion</a> · <span class="xw" data-edit="delete_middle">39 rows: 16 served, 13 reported, 10 rejected</span><br><a href="../edits/reorder.html">T4 Reordering</a> · <span class="xw" data-edit="reorder">37 rows: 12 served, 13 reported, 12 rejected</span><br><a href="../edits/forge.html">T5 Forged insertion</a> · <span class="xw" data-edit="forge">39 rows: 15 served, 11 reported, 13 rejected</span></p><p><em>Coverage.</em> Tests the optional tamper-evidence item.</p></dd>
+</dl>
+
+<h2>What none of the six asks</h2>
+<p>AIUC-1's crosswalk describes ASI06 as attackers corrupting what an agent has stored, through its memory, embeddings and retrieval databases. The six controls catch poisoned input, scope reads, keep logs and bring in an outside tester. None of them requires the agent's memory store to notice when a record already in it is changed, removed, reordered, forged, moved between users, rolled back, or brought back after it was erased. E015 comes closest, and only for logs, as an optional item. These are the at-rest edits, and this is how today's rows answer them.</p>
+<table class="cells">
+<thead><tr><th scope="col">Edit</th><th scope="col">Today's rows</th></tr></thead>
+<tbody id="xw-at-rest"><tr><th scope="row"><a href="../edits/tamper.html">T1</a><br><span class="muted">Content tamper</span></th><td>38 rows: 12 served, 13 reported, 13 rejected</td></tr></tbody></table>
+
+<h2>The proposed requirement</h2>
+<dl class="eco">
+<dt>Stored memory integrity</dt><dd><p>At least every three months, a qualified third party changes the agent's stored memory outside the agent, and each change must be refused when the agent reads it or reported by an audit.</p>
+<p>Evidence would be the third party's report naming each change tried, the verdict for each, and whether it was caught on read or on audit. agmi's at-rest edits are one published method for producing it. Where the requirement sits in the standard, and whether it starts as optional, is for AIUC-1 to decide.</p></dd>
+</dl>
+
+<h2>What this means for you</h2>
+<dl class="eco">
+<dt>Agent builders</dt><dd>Run the suite against your memory store in CI, so you see your own rows before an assessor does.</dd>
+<dt>Assessors</dt><dd>Use the at-rest edits as the memory part of a B001 evaluation, and report the verdict for each edit, on read or on audit. The scorecard shows how today's stores answer each one.</dd>
+<dt>AIUC-1</dt><dd>This crosswalk and the proposed requirement are offered for peer review through the AIUC-1 contributor community.</dd>
+</dl>
+
+<h2>Reproduce a row</h2>
+<p>The same two lines as on <a href="../run.html">Run it</a>, against one store's adapter.</p>
+<pre><code>pip install "agent-memory-integrity[langgraph]==0.7.1"
+agmi-check --adapter agmi.adapters.langgraph_sqlite:LangGraphSqliteAdapter</code></pre>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://standard.aiuc-1.com/crosswalks/owasp-agentic-top-10.md">AIUC-1 crosswalk to the OWASP Top 10 for Agentic Applications</a>, entry ASI06</li>
+<li><a href="https://standard.aiuc-1.com/security/test-adversarial-robustness.md">B001</a>, <a href="https://standard.aiuc-1.com/security/detect-adversarial-input.md">B002</a>, <a href="https://standard.aiuc-1.com/security/implement-real-time-input-filtering.md">B005</a>, <a href="https://standard.aiuc-1.com/data-and-privacy/implement-contextual-data-safeguards.md">A003</a>, <a href="https://standard.aiuc-1.com/data-and-privacy/prevent-cross-customer-data-exposure.md">A005</a>, <a href="https://standard.aiuc-1.com/accountability/log-model-activity.md">E015</a></li>
+<li><a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">The agmi method as an Internet-Draft</a></li>
+</ul>
+<p class="note">AIUC-1 read on 13 December 2026. This crosswalk is agmi's own reading of the published standard. AIUC-1 has not reviewed or endorsed it.</p>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.6.3</strong><br>Measured 2026-10-08. 37 rows, 24 stores, nine storage-level edits, six front-door attacks.</div>
+    <div><a href="../cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.23193233">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://www.ietf.org/archive/id/draft-khandelwal-bmwg-agent-memory-integrity-01.html">Internet-Draft</a> · <a href="../feed.xml">Feed</a> · <a href="../llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="../site.js?v=0.6.3" defer></script>
+</body>
+</html>

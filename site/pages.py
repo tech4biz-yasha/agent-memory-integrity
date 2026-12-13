@@ -362,6 +362,49 @@ class Pages:
         page = page.replace("Nine storage-level edits (", f"{WORDS[self.n_edits].capitalize()} storage-level edits (")
         return self.footer(page)
 
+    # --- crosswalk pages ------------------------------------------------------
+
+    CROSSWALKS = ("crosswalks/aiuc-1.html",)
+
+    def xw_count(self, edit: str) -> str:
+        """One edit's or attack's measured rows in the site's verdict words,
+        counted the way the edit pages count them; "all" is the whole board."""
+        if edit == "all":
+            return f"{len(self.rows)} rows across {self.stores} stores"
+        if edit not in {e for e, *_ in self.r.EDITS + self.r.FRONT_DOOR}:
+            raise SystemExit(f"crosswalk: no edit or attack called {edit!r}")
+        rows = self._rows_for(edit)
+        vs = [v for v in (row["cells"].get(edit, {}).get("verdict", "n/a") for row in rows) if v != "n/a"]
+        words = ([("accepted", "served"), ("reported", "reported"), ("rejected", "rejected")]
+                 if rows is self.at_rest else [("surfaced", "surfaced"), ("kept out", "kept out")])
+        parts = [f"{vs.count(v)} {w}" for v, w in words]
+        known = {v for v, _w in words}
+        if other := len([v for v in vs if v not in known]):
+            parts.append(f"{other} error")
+        return f"{len(vs)} {'row' if len(vs) == 1 else 'rows'}: " + ", ".join(parts)
+
+    def xw_at_rest(self) -> str:
+        return "".join(f'<tr><th scope="row"><a href="../edits/{slug}.html">{tn}</a><br>'
+                       f'<span class="muted">{esc(label)}</span></th>'
+                       f'<td>{esc(self.xw_count(edit))}</td></tr>'
+                       for edit, tn, label, slug in self.r.EDITS)
+
+    def crosswalk(self, page: str) -> str:
+        """The counts on a crosswalk page, the at-rest table, the measured
+        date and the pinned release, from the results file and pyproject."""
+        page, n = re.subn(r'(<span class="xw" data-edit="([a-z_]+)">).*?(</span>)',
+                          lambda m: m.group(1) + esc(self.xw_count(m.group(2))) + m.group(3), page)
+        page, k = re.subn(r'(<tbody id="xw-at-rest">).*?(</tbody>)',
+                          lambda m: m.group(1) + self.xw_at_rest() + m.group(2), page, flags=re.S)
+        page, d = re.subn(r'<time class="xw-date" datetime="[^"]*">[^<]*</time>',
+                          f'<time class="xw-date" datetime="{self.date}">{self.date}</time>', page)
+        page, j = re.subn(r'(pip install "agent-memory-integrity\[[a-z,-]+\]==)\d+\.\d+\.\d+',
+                          rf"\g<1>{VERSION}", page)
+        if not n or (k, d, j) != (1, 1, 1):
+            raise SystemExit(f"crosswalk page: expected count spans and one each of the at-rest table, "
+                             f"measured date and pip line; found {n}, {k}, {d} and {j}")
+        return page
+
     def ecosystem(self, page: str) -> str:
         """The conformance-levels table names the rows at each level, from
         the results file; the rest of the page is carried as written."""
@@ -432,6 +475,8 @@ class Pages:
         (out / "ecosystem.html").write_text(self.ecosystem(read("ecosystem.html")))
         (out / "cite.html").write_text(self.cite(read("cite.html")))
         (out / "run.html").write_text(self.run(read("run.html")))
+        for rel in self.CROSSWALKS:
+            (out / rel).write_text(self.crosswalk(read(rel)))
         # every other page only needs its footer figures brought up to date
         for p in out.rglob("*.html"):
             p.write_text(self.footer(p.read_text()))
