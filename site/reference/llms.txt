@@ -95,6 +95,7 @@
 - [Architecture](https://agentmemoryintegrity.org/architecture.html)
 - [Ecosystem](https://agentmemoryintegrity.org/ecosystem.html)
 - [AIUC-1 crosswalk](https://agentmemoryintegrity.org/crosswalks/aiuc-1.html)
+- [CSA AI Controls Matrix crosswalk](https://agentmemoryintegrity.org/crosswalks/csa-aicm.html)
 - [Cite](https://agentmemoryintegrity.org/cite.html)
 - Internet-Draft: https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/
 - Code: https://github.com/tech4biz-yasha/agmi · PyPI: agent-memory-integrity · DOI: 10.5281/zenodo.22860886

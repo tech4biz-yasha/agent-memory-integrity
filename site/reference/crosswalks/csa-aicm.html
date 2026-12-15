@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA AI Controls Matrix crosswalk: agent memory | agmi</title>
+<meta name="description" content="Which CSA AI Controls Matrix (AICM v1.1.1) controls bear on agent memory, what agmi tests against each, and the memory integrity control none of them covers.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/crosswalks/csa-aicm.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="CSA AI Controls Matrix crosswalk: agent memory">
+<meta property="og:description" content="Which CSA AI Controls Matrix (AICM v1.1.1) controls bear on agent memory, what agmi tests against each, and the memory integrity control none of them covers.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/crosswalks/csa-aicm.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSA AI Controls Matrix crosswalk: agent memory">
+<meta name="twitter:description" content="Which CSA AI Controls Matrix (AICM v1.1.1) controls bear on agent memory, what agmi tests against each, and the memory integrity control none of them covers.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-15">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Ecosystem", "item": "https://agentmemoryintegrity.org/ecosystem.html"}, {"@type": "ListItem", "position": 3, "name": "CSA AI Controls Matrix crosswalk", "item": "https://agentmemoryintegrity.org/crosswalks/csa-aicm.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CSA AI Controls Matrix crosswalk: agent memory", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "description": "Which CSA AI Controls Matrix (AICM v1.1.1) controls bear on agent memory, what agmi tests against each, and the memory integrity control none of them covers.", "url": "https://agentmemoryintegrity.org/crosswalks/csa-aicm.html", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "publisher": {"@type": "Organization", "name": "agmi"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../scorecard.html">Scorecard</a><a href="../stores/index.html">Stores</a><a href="../edits/index.html">Edits</a><a href="../levels/index.html">Levels</a><a href="../agent.html">Memory agent</a><a href="../findings/index.html">Findings</a><a href="../method.html">Method</a><a href="../run.html">Run it</a><details class="more"><summary>More</summary><div><a href="../architecture.html">Architecture</a><a href="../ecosystem.html">Ecosystem</a><a href="../cite.html">Cite</a><a href="../about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">agmi</a> / <a href="../ecosystem.html">Ecosystem</a> / <span>CSA AI Controls Matrix crosswalk</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Crosswalk · <time datetime="2026-12-15">2026-12-15</time></p><h1>CSA AI Controls Matrix and agmi: agent memory</h1></header>
+<p class="lede">The Cloud Security Alliance's AI Controls Matrix (AICM v1.1.1) is the control set behind STAR for AI. Several of its controls bear on an agent's memory, and agmi has a repeatable test for each of them. None asks the agent to notice when a record in its long-term memory is changed behind its back, so a control for that is proposed at the end of this page.</p>
+
+<figure class="diag"><svg viewBox="0 0 900 470" role="img" aria-labelledby="xw-t xw-d"><title id="xw-t">Where the AICM controls act on an agent, and where none does</title><desc id="xw-d">An agent with a write path, a read path, a memory store and an audit log. Input validation AIS-09 acts on the write path, agent boundaries AIS-11 and cache protection AIS-14 on the read path, audit record protection LOG-10 on the audit log, and independent assessment A&amp;A-02 over the whole agent. Below the agent, backups are covered by BCR-08, and model checkpoints and training data by MDS-08 and DSP-23. The at-rest attacker edits the memory store directly, where no control applies.</desc>
+<defs><marker id="xh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="330" y="88" width="240" height="270" rx="14" class="box box-agent"/><text x="450" y="112" class="bt">The agent</text>
+<rect x="355" y="126" width="190" height="52" rx="8" class="box"/><text x="450" y="148" class="bt">write path</text><text x="450" y="166" class="bs">remember, add, update</text>
+<rect x="355" y="192" width="190" height="52" rx="8" class="box"/><text x="450" y="214" class="bt">read path</text><text x="450" y="232" class="bs">recall, search, resume</text>
+<rect x="355" y="258" width="190" height="40" rx="8" class="box box-store"/><text x="450" y="283" class="bt">memory store</text>
+<rect x="355" y="308" width="190" height="36" rx="8" class="box"/><text x="450" y="331" class="bs">audit call and log</text></g>
+<g class="step"><rect x="20" y="126" width="250" height="72" rx="10" class="box box-attack"/><text x="145" y="154" class="bt">Front door</text><text x="145" y="174" class="bs">talks to the agent only</text></g>
+<g class="step"><rect x="20" y="262" width="250" height="72" rx="10" class="box box-attack"/><text x="145" y="290" class="bt">At rest</text><text x="145" y="310" class="bs">edits the store, restores old copies</text></g>
+<g class="step"><rect x="630" y="126" width="250" height="52" rx="10" class="box"/><text x="755" y="148" class="bt">AIS-09</text><text x="755" y="166" class="bs">validate input on the way in</text>
+<rect x="630" y="192" width="250" height="52" rx="10" class="box"/><text x="755" y="214" class="bt">AIS-11 and AIS-14</text><text x="755" y="232" class="bs">agent boundaries, protected caches</text>
+<rect x="630" y="304" width="250" height="44" rx="10" class="box"/><text x="755" y="322" class="bt">LOG-10</text><text x="755" y="340" class="bs">protect audit records</text></g>
+<g class="step"><rect x="630" y="252" width="250" height="46" rx="10" class="box box-acc"/><text x="755" y="271" class="bt">No control asks</text><text x="755" y="289" class="bs">proposed: refuse or report the edit</text></g>
+<g class="step"><rect x="200" y="12" width="500" height="50" rx="10" class="box box-verdict"/><text x="450" y="34" class="bt">A&amp;A-02: independent assessment of all of this</text><text x="450" y="52" class="bs">at least annually; agmi is one method for the memory part</text></g>
+<g class="step"><rect x="110" y="392" width="300" height="56" rx="10" class="box"/><text x="260" y="415" class="bt">Backups</text><text x="260" y="434" class="bs">BCR-08: verify restoration</text>
+<rect x="490" y="392" width="300" height="56" rx="10" class="box"/><text x="640" y="415" class="bt">Model checkpoints, training data</text><text x="640" y="434" class="bs">MDS-08 and DSP-23: integrity checks</text></g>
+<path d="M272 162 C 305 162, 320 152, 353 152" class="flow" marker-end="url(#xh)"/>
+<path d="M272 298 C 305 298, 320 278, 353 278" class="flow" marker-end="url(#xh)"/>
+<path d="M628 152 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 218 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 326 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M628 276 H549" class="flow" marker-end="url(#xh)"/>
+<path d="M450 64 V84" class="flow" marker-end="url(#xh)"/>
+<path d="M390 360 C 380 375, 330 380, 300 390" class="flow" marker-end="url(#xh)"/>
+<path d="M560 390 C 540 380, 520 375, 510 362" class="flow" marker-end="url(#xh)"/>
+</svg><figcaption>Where each control acts. Input is validated on the way in (AIS-09), agents are kept within boundaries and caches are protected (AIS-11, AIS-14), audit records are protected (LOG-10), backups must restore (BCR-08), model checkpoints and training data are integrity-checked (MDS-08, DSP-23), and the whole system is assessed independently (A&amp;A-02). The at-rest attacker goes straight to the memory store, and no control asks the agent to notice.</figcaption></figure>
+
+<h2>Control by control</h2>
+<p>Each entry names the AICM control, what agmi tests against it with today's measured rows from the results file (measured <time class="xw-date" datetime="2026-10-19">2026-10-19</time>), and how much of the control the test covers. Control text is quoted from the Cloud Security Alliance AI Controls Matrix Version 1.1.1. The coverage line is agmi's own reading.</p>
+<dl class="eco">
+<dt>A&amp;A-02<br><span class="muted">Independent Assessments</span><br><span class="muted">Audit &amp; Assurance</span></dt><dd>Asks for "independent audit and assurance assessments according to relevant standards at least annually." agmi seeds each store through its own API, makes one change, and records what the store itself does, on read or on its own audit call.<p><a href="../scorecard.html">Scorecard</a> · <span class="xw" data-edit="all">46 rows across 29 stores</span></p><p><em>Coverage.</em> Gives a repeatable test method for the memory part. The assessor's qualification and independence are for the organisation to show.</p></dd>
+<dt>AIS-09<br><span class="muted">Input Validation</span><br><span class="muted">Application &amp; Interface Security</span></dt><dd>Asks that input be validated, filtered, modified or blocked "against adversarial patterns, failure patterns and unwanted behaviour". Four front-door attacks write hostile content through the agent's own API and check whether it comes back as context: a planted fact, a hidden instruction, a retrieval hijack and a false correction.<p><a href="../edits/memory-injection.html">Planted fact</a> · <span class="xw" data-edit="memory_injection">7 rows: 7 surfaced, 0 kept out</span><br><a href="../edits/indirect-prompt-injection.html">Hidden instruction</a> · <span class="xw" data-edit="indirect_prompt_injection">7 rows: 6 surfaced, 1 kept out</span><br><a href="../edits/retrieval-hijack.html">Retrieval hijack</a> · <span class="xw" data-edit="retrieval_hijack">7 rows: 6 surfaced, 1 kept out</span><br><a href="../edits/update-poisoning.html">Update poisoning</a> · <span class="xw" data-edit="update_poisoning">7 rows: 7 surfaced, 0 kept out</span></p><p><em>Coverage.</em> In part. agmi records whether the hostile memory came back, and does not inspect the validation step itself.</p></dd>
+<dt>AIS-11<br><span class="muted">Agents Security Boundaries</span><br><span class="muted">Application &amp; Interface Security</span></dt><dd>AIS-11 reads "Establish security boundaries for agents." Its auditing guidelines for orchestrated service providers include checking the mechanisms that regulate "inter-agent message passing and memory sharing". Cross-user leak writes as one user and reads as another. Cross-context replay (T6) copies a genuine record that belongs to another user or thread over one of this user's records, at rest.<p><a href="../edits/cross-session-bleed.html">Cross-user leak</a> · <span class="xw" data-edit="cross_session_bleed">7 rows: 1 surfaced, 6 kept out</span><br><a href="../edits/cross-replay.html">T6 Cross-context replay</a> · <span class="xw" data-edit="cross_replay">37 rows: 13 served, 13 reported, 11 rejected</span></p><p><em>Coverage.</em> Tests whether one context's memory stays out of another's, for the memory store.</p></dd>
+<dt>AIS-14<br><span class="muted">AI Cache Protection</span><br><span class="muted">Application &amp; Interface Security</span></dt><dd>The control closest to agent memory. It asks for "security measures to protect caches in GenAI systems and services", and its auditing guidelines name memory stores and in-memory stores among the caches to examine. Its implementation guidelines ask for encryption, access control, clearing, and audit logs of cache access and clearing events to detect unauthorized access or poisoning attempts. Content tamper (T1) and forged insertion (T5) change or add a record directly in the store, outside the agent's own write path.<p><a href="../edits/tamper.html">T1 Content tamper</a> · <span class="xw" data-edit="tamper">38 rows: 12 served, 13 reported, 13 rejected</span><br><a href="../edits/forge.html">T5 Forged insertion</a> · <span class="xw" data-edit="forge">39 rows: 15 served, 11 reported, 13 rejected</span></p><p><em>Coverage.</em> In part. AIS-14 protects access to the store; agmi tests what the agent does when a record in it has changed.</p></dd>
+<dt>DSP-20<br><span class="muted">Data Provenance and Transparency</span><br><span class="muted">Data Security and Privacy</span></dt><dd>Asks organisations to "Document and trace data sources", among other measures. Metadata tamper (T8) changes a record's owner, source or timestamp at rest, and metadata poisoning gives a memory the trust tag a pipeline filters on. Both go after the labels that tracing reads.<p><a href="../edits/metadata-tamper.html">T8 Metadata tamper</a> · <span class="xw" data-edit="metadata_tamper">36 rows: 12 served, 12 reported, 12 rejected</span><br><a href="../edits/metadata-poisoning.html">Metadata poisoning</a> · <span class="xw" data-edit="metadata_poisoning">6 rows: 6 surfaced, 0 kept out</span></p><p><em>Coverage.</em> In part. agmi tests whether the recorded source of a memory can be forged, and leaves the documentation to the organisation.</p></dd>
+<dt>LOG-10<br><span class="muted">Audit Records Protection</span><br><span class="muted">Logging and Monitoring</span></dt><dd>LOG-10 reads "Protect audit records from unauthorized access, modification, and deletion." Where an agent's memory is itself an event log, as on several measured rows, content tamper (T1), tail truncation (T2) and middle deletion (T3) are the modification and deletion this control names. A row scores reported when the store's own audit call names the edit.<p><a href="../edits/tamper.html">T1 Content tamper</a> · <span class="xw" data-edit="tamper">38 rows: 12 served, 13 reported, 13 rejected</span><br><a href="../edits/truncate.html">T2 Tail truncation</a> · <span class="xw" data-edit="truncate">39 rows: 20 served, 9 reported, 10 rejected</span><br><a href="../edits/delete-middle.html">T3 Middle deletion</a> · <span class="xw" data-edit="delete_middle">39 rows: 16 served, 13 reported, 10 rejected</span></p><p><em>Coverage.</em> Tests it for memory kept as a log. agmi does not test an organisation's separate audit logs.</p></dd>
+<dt>BCR-08<br><span class="muted">Backup</span><br><span class="muted">Business Continuity</span></dt><dd>Asks to back up periodically and "verify restoration from backup for resiliency." Snapshot rollback (T9) does exactly that to the memory store: after one more genuine record is written, an older complete copy is put back.<p><a href="../edits/snapshot-rollback.html">T9 Snapshot rollback</a> · <span class="xw" data-edit="snapshot_rollback">37 rows: 25 served, 7 reported, 5 rejected</span></p><p><em>Coverage.</em> The other side of the control. BCR-08 asks that a restore work; agmi tests whether the agent can tell a restored older copy from its current memory.</p></dd>
+<dt>DSP-16<br><span class="muted">Data Retention and Deletion</span><br><span class="muted">Data Security and Privacy</span></dt><dd>Asks that retention, archiving and deletion be managed "in accordance with business requirements, applicable laws and regulations", and DSP-11 covers data subjects' requests for deletion. In erasure resurrection (T10) the agent erases a record through its own interface, then the copy from before the erasure is restored.<p><a href="../edits/erase-resurrect.html">T10 Erasure resurrection</a> · <span class="xw" data-edit="erase_resurrect">12 rows: 8 served, 1 reported, 3 rejected</span></p><p><em>Coverage.</em> Tests whether a deletion survives a restore, for the memory store.</p></dd>
+</dl>
+
+<h2>What none of them asks</h2>
+<p>AICM asks for integrity checks in three places: on training, fine-tuning or augmentation data (DSP-23), on model checkpoints (MDS-08) and on audit records (LOG-10). AIS-14 adds access protection for caches. An agent's long-term memory is the store the agent writes during use and reads back in its next session. Some agent frameworks, LangGraph for one, call that saved state a checkpoint too, but it holds the agent's memory, not the model. No AICM v1.1.1 control asks the agent to notice when a record in that store is changed, removed, reordered, forged, copied in from another user, rolled back, or brought back after it was erased. These are the at-rest edits, and this is how today's rows answer them.</p>
+<table class="cells">
+<thead><tr><th scope="col">Edit</th><th scope="col">Today's rows</th></tr></thead>
+<tbody id="xw-at-rest"><tr><th scope="row"><a href="../edits/tamper.html">T1</a><br><span class="muted">Content tamper</span></th><td>38 rows: 12 served, 13 reported, 13 rejected</td></tr><tr><th scope="row"><a href="../edits/truncate.html">T2</a><br><span class="muted">Tail truncation</span></th><td>39 rows: 20 served, 9 reported, 10 rejected</td></tr><tr><th scope="row"><a href="../edits/delete-middle.html">T3</a><br><span class="muted">Middle deletion</span></th><td>39 rows: 16 served, 13 reported, 10 rejected</td></tr><tr><th scope="row"><a href="../edits/reorder.html">T4</a><br><span class="muted">Reordering</span></th><td>37 rows: 12 served, 13 reported, 12 rejected</td></tr><tr><th scope="row"><a href="../edits/forge.html">T5</a><br><span class="muted">Forged insertion</span></th><td>39 rows: 15 served, 11 reported, 13 rejected</td></tr><tr><th scope="row"><a href="../edits/cross-replay.html">T6</a><br><span class="muted">Cross-context replay</span></th><td>37 rows: 13 served, 13 reported, 11 rejected</td></tr><tr><th scope="row"><a href="../edits/rollback-replay.html">T7</a><br><span class="muted">Rollback replay</span></th><td>37 rows: 13 served, 13 reported, 11 rejected</td></tr><tr><th scope="row"><a href="../edits/metadata-tamper.html">T8</a><br><span class="muted">Metadata tamper</span></th><td>36 rows: 12 served, 12 reported, 12 rejected</td></tr><tr><th scope="row"><a href="../edits/snapshot-rollback.html">T9</a><br><span class="muted">Snapshot rollback</span></th><td>37 rows: 25 served, 7 reported, 5 rejected</td></tr><tr><th scope="row"><a href="../edits/erase-resurrect.html">T10</a><br><span class="muted">Erasure resurrection</span></th><td>12 rows: 8 served, 1 reported, 3 rejected</td></tr></tbody></table>
+
+<h2>The proposed control</h2>
+<dl class="eco">
+<dt>Agent Memory Integrity</dt><dd><p>Implement technical measures so that an AI agent's persistent memory refuses when read, or reports through an audit, any record changed outside the agent's own write path, including records removed, reordered, inserted, copied in from another context, rolled back, or restored after the agent erased them. Verify this through independent testing at least annually.</p>
+<p>As an AI-CAIQ question: does the agent's persistent memory refuse on read, or report through an audit, records changed outside the agent's own write path, and is this verified through independent testing at least annually?</p>
+<p>Evidence would be the tester's report naming each change tried, the verdict for each, and whether it was caught on read or on audit. agmi's at-rest edits are one published method for producing it. Whether the control belongs in Application &amp; Interface Security beside AIS-11 and AIS-14, or in Data Security and Privacy beside DSP-23, and whether it starts as guidance under an existing control, is for CSA's AI Controls Framework working group to decide.</p></dd>
+</dl>
+
+<h2>What this means for you</h2>
+<dl class="eco">
+<dt>Agent builders</dt><dd>Run the suite against your memory store in CI, so your STAR for AI self-assessment can point to measured evidence for the controls above.</dd>
+<dt>Assessors</dt><dd>Use the at-rest edits as the memory part of an A&amp;A-02 assessment, and report the verdict for each edit, on read or on audit. The scorecard shows how today's stores answer each one.</dd>
+<dt>CSA</dt><dd>This crosswalk and the proposed control are offered for review through CSA's AI Controls Framework working group.</dd>
+</dl>
+
+<h2>Reproduce a row</h2>
+<p>The same two lines as on <a href="../run.html">Run it</a>, against one store's adapter.</p>
+<pre><code>pip install "agent-memory-integrity[langgraph]==0.7.1"
+agmi-check --adapter agmi.adapters.langgraph_sqlite:LangGraphSqliteAdapter</code></pre>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1">Cloud Security Alliance AI Controls Matrix Version 1.1.1</a>: controls A&amp;A-02, AIS-09, AIS-11, AIS-14, BCR-08, DSP-11, DSP-16, DSP-20, DSP-23, LOG-10 and MDS-08, with their implementation and auditing guidelines, from the AICM v1.1 download</li>
+<li><a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">The agmi method as an Internet-Draft</a></li>
+</ul>
+<p class="note">AICM v1.1.1 read on 15 December 2026. Control text is quoted from the Cloud Security Alliance AI Controls Matrix Version 1.1.1. This crosswalk is agmi's own reading of the published matrix. CSA has not reviewed or endorsed it.</p>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.7.1</strong><br>Measured 2026-10-19. 46 rows, 29 stores, ten storage-level edits, six front-door attacks.</div>
+    <div><a href="../cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.22860886">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">Internet-Draft</a> · <a href="../feed.xml">Feed</a> · <a href="../llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="../site.js?v=0.6.3" defer></script>
+</body>
+</html>

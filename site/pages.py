@@ -364,7 +364,7 @@ class Pages:
 
     # --- crosswalk pages ------------------------------------------------------
 
-    CROSSWALKS = ("crosswalks/aiuc-1.html",)
+    CROSSWALKS = ("crosswalks/aiuc-1.html", "crosswalks/csa-aicm.html")
 
     def xw_count(self, edit: str) -> str:
         """One edit's or attack's measured rows in the site's verdict words,
