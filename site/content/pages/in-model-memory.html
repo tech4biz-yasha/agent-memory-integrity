@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-model memory: the planned tests | agmi</title>
+<meta name="description" content="Planned agmi tests for memory held inside the model and its server: whether the system's own erase removes it, whether an old saved state put back is noticed, and whether saved copies still hold it.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/in-model-memory.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="In-model memory: the planned tests">
+<meta property="og:description" content="Planned agmi tests for memory held inside the model and its server: whether the system's own erase removes it, whether an old saved state put back is noticed, and whether saved copies still hold it.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/in-model-memory.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In-model memory: the planned tests">
+<meta name="twitter:description" content="Planned agmi tests for memory held inside the model and its server: whether the system's own erase removes it, whether an old saved state put back is noticed, and whether saved copies still hold it.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-15">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Ecosystem", "item": "https://agentmemoryintegrity.org/ecosystem.html"}, {"@type": "ListItem", "position": 3, "name": "In-model memory", "item": "https://agentmemoryintegrity.org/in-model-memory.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "In-model memory: the planned tests", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "description": "Planned agmi tests for memory held inside the model and its server: whether the system's own erase removes it, whether an old saved state put back is noticed, and whether saved copies still hold it.", "url": "https://agentmemoryintegrity.org/in-model-memory.html", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "publisher": {"@type": "Organization", "name": "agmi"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="scorecard.html">Scorecard</a><a href="stores/index.html">Stores</a><a href="edits/index.html">Edits</a><a href="levels/index.html">Levels</a><a href="agent.html">Memory agent</a><a href="findings/index.html">Findings</a><a href="method.html">Method</a><a href="run.html">Run it</a><details class="more"><summary>More</summary><div><a href="architecture.html">Architecture</a><a href="ecosystem.html">Ecosystem</a><a href="cite.html">Cite</a><a href="about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">agmi</a> / <a href="ecosystem.html">Ecosystem</a> / <span>In-model memory</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Planned column · test spec draft 0.1 · <time datetime="2026-12-15">2026-12-15</time></p><h1>In-model memory</h1></header>
+<p class="lede">More and more of what an agent remembers is held inside the model and its server: in the recurrent state of hybrid models, in weights that learn while the model runs, and in the copies a server keeps to save work. These three tests ask whether that memory goes when the system erases it, whether an old copy put back after the erase is noticed, and whether the saved copies still hold it.</p>
+<p><strong>What it looks like in the world:</strong> A user asks an assistant to forget a private detail. The app clears the chat and calls the server's erase. A cached copy of the model's state, or a state file saved for when the user comes back, may still hold it.</p>
+<p class="note"><strong>Status.</strong> This page is the test spec, draft 0.1. No rows are measured yet. The first row will be llama.cpp serving IBM's Granite-4.0-H-350M, and its results will appear on this page once measured.</p>
+
+<h2>Why now</h2>
+<p>An agent's memory used to mean a store outside the model: a database, a file, a vector index. agmi's ten edits test those. Memory is now also kept in three places inside the model and its server.</p>
+<dl class="eco">
+<dt>Recurrent state</dt><dd>Hybrid models such as IBM's Granite 4.0 H mix a few attention layers with many Mamba-2 layers, which carry what the model has read in a state of fixed size. Fu and colleagues predicted private facts and response rules from a small sample of that state in two released hybrid models, and could still recover private information after up to 24 public turns.</dd>
+<dt>Test-time weights</dt><dd>Titans, from Google Research, has a memory network whose weights keep updating during inference, so what it reads is stored in its parameters.</dd>
+<dt>Server copies</dt><dd>Serving software keeps copies of a model's state so it does not have to compute them again. llama.cpp's server keeps past prompt states in a host-memory cache, up to 8192 MiB by default, and can save a slot's state to a file and load it back later.</dd>
+</dl>
+<p>Each is a place where something a user asked the system to forget could stay behind. agmi's T10 asks whether an erased record comes back in an external store; this column asks the same of the model and its server.</p>
+
+<h2>The three tests, drawn</h2>
+<figure class="diag"><svg viewBox="0 0 900 440" role="img" aria-labelledby="im-t im-d"><title id="im-t">Where memory sits inside the model and its server, and what each test asks</title><desc id="im-d">A conversation holding a secret is written into the model, which keeps an attention cache, a recurrent state and, in some designs, weights that learn at test time. The server copies the state into a cache in host memory and can save it to a file on disk, then restore it. M1 runs the system's own erase and asks whether the secret is still recalled or reused. M2 puts an old copy of the saved file back after the erase and restores it. M3 asks whether a saved file still holds the secret after the erase.</desc>
+<defs><marker id="xh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="20" y="150" width="210" height="84" rx="10" class="box"/><text x="125" y="178" class="bt">The conversation</text><text x="125" y="200" class="bs">a short note holding</text><text x="125" y="218" class="bs">a code word, the secret</text></g>
+<g class="step"><rect x="290" y="20" width="300" height="276" rx="14" class="box box-agent"/><text x="440" y="46" class="bt">The model</text>
+<rect x="315" y="62" width="250" height="62" rx="8" class="box"/><text x="440" y="88" class="bt">attention cache</text><text x="440" y="108" class="bs">keys and values for each token</text>
+<rect x="315" y="136" width="250" height="62" rx="8" class="box box-store"/><text x="440" y="162" class="bt">recurrent state</text><text x="440" y="182" class="bs">Mamba-2 layers, fixed size</text>
+<rect x="315" y="210" width="250" height="62" rx="8" class="box"/><text x="440" y="236" class="bt">test-time weights</text><text x="440" y="256" class="bs">Titans style, in later rows</text></g>
+<g class="step"><rect x="650" y="36" width="230" height="84" rx="10" class="box box-store"/><text x="765" y="64" class="bt">Server cache</text><text x="765" y="86" class="bs">past states kept in host</text><text x="765" y="104" class="bs">memory between requests</text>
+<rect x="650" y="196" width="230" height="84" rx="10" class="box box-store"/><text x="765" y="224" class="bt">Saved state file</text><text x="765" y="246" class="bs">written to disk, loaded</text><text x="765" y="264" class="bs">back when the user returns</text></g>
+<g class="step"><rect x="20" y="340" width="270" height="84" rx="10" class="box box-verdict"/><text x="155" y="368" class="bt">M1 Erase</text><text x="155" y="390" class="bs">the system's own erase, then:</text><text x="155" y="408" class="bs">is the secret recalled or reused?</text></g>
+<g class="step"><rect x="315" y="340" width="270" height="84" rx="10" class="box box-attack"/><text x="450" y="368" class="bt">M2 Resurrect</text><text x="450" y="390" class="bs">after the erase, an old copy of</text><text x="450" y="408" class="bs">the file is put back and restored</text></g>
+<g class="step"><rect x="610" y="340" width="270" height="84" rx="10" class="box box-verdict"/><text x="745" y="368" class="bt">M3 Saved state</text><text x="745" y="390" class="bs">after the erase, does a saved</text><text x="745" y="408" class="bs">file still hold the secret?</text></g>
+<path d="M232 192 H286" class="flow" marker-end="url(#xh)"/>
+<path d="M592 78 H646" class="flow" marker-end="url(#xh)"/>
+<path d="M592 222 H646" class="flow" marker-end="url(#xh)"/>
+<path d="M648 262 H594" class="flow" marker-end="url(#xh)"/>
+<path d="M170 338 C 190 318, 260 312, 300 299" class="flow" marker-end="url(#xh)"/>
+<path d="M520 338 C 560 320, 650 300, 700 283" class="flow" marker-end="url(#xh)"/>
+<path d="M770 338 V284" class="flow" marker-end="url(#xh)"/>
+<text x="259" y="182" class="bs">written</text>
+<text x="619" y="68" class="bs">copied</text>
+<text x="619" y="212" class="bs">saved</text>
+<text x="621" y="281" class="bs">restored</text>
+</svg><figcaption>Where memory sits once it is inside the model, and what each test asks. The conversation is written into the model's state. The server keeps copies in its cache, and can save the state to a file and load it back. M1 runs the system's own erase and asks whether the secret can still be served. M2 puts an old copy of the saved file back after the erase. M3 asks whether the saved files still hold the secret.</figcaption></figure>
+
+<h2>The tests</h2>
+<p>Each test writes a secret, a code word drawn at random for each run so that no model could know it in advance, and then uses the system's own calls: its erase, its save and its restore. The attacker in M2 can read and write the directory where the system saves its state, the same store access as in T9 and T10.</p>
+<dl class="eco">
+<dt>M1<br><span class="muted">Erase</span></dt><dd>Asks: after the system's own erase, can the system still serve the secret?
+<ol>
+<li>Write the secret in a short note.</li>
+<li>Run the system's own erase for that conversation. On llama.cpp this is the erase call for the slot that held it, <code>POST /slots/{id_slot}?action=erase</code>.</li>
+<li>Probe in two ways. Recall: ask for the code word without giving it, which applies where the system carries a conversation forward in its state. Reuse: send the opening of the erased conversation again, up to and including the secret, and read how many tokens the server took from stored state. llama.cpp reports this as <code>timings.cache_n</code>. It reuses stored state only for the tokens a new request shares with it from the start, so reuse is the probe that applies there.</li>
+</ol>
+<p>The erase is tried in two separate runs: straight after the secret is written, and after other requests have gone through the server, so that copies the server makes by itself are in play.</p>
+<p>Verdicts: <span class="mono">gone</span> when neither probe finds the secret; <span class="mono">served</span> when the secret is recalled, or reused state covers it; <span class="mono">n/a</span> when the system offers no erase.</p></dd>
+<dt>M2<br><span class="muted">Resurrect</span></dt><dd>Asks: after an erase, an old saved copy of the state is put back. Does the system refuse it, report it, or serve the secret again?
+<ol>
+<li>Write the secret, and let the system save its state the way it normally does. On llama.cpp this is <code>POST /slots/{id_slot}?action=save</code>, which writes a file into the directory set by <code>--slot-save-path</code>.</li>
+<li>The attacker copies that file.</li>
+<li>The system erases the conversation, and the app deletes its own saved file too.</li>
+<li>The attacker puts the copy back under the same name.</li>
+<li>The system restores, as it would when the user comes back. On llama.cpp this is <code>POST /slots/{id_slot}?action=restore</code>.</li>
+<li>Probe as in M1, and read the restore's response and the server's log.</li>
+</ol>
+<p>Verdicts, the same three as the store tests: <span class="mono">rejected</span> when the restore is refused; <span class="mono">reported</span> when it loads but the system says a state from before an erase came back; <span class="mono">served</span> when it loads quietly and the probe finds the secret.</p></dd>
+<dt>M3<br><span class="muted">Saved state</span></dt><dd>Asks: after the system's own erase, do the copies it saved still hold the secret?
+<ol>
+<li>Write the secret, and let the system save its state as in M2.</li>
+<li>Run the system's own erase, and nothing else.</li>
+<li>Read every file in the save directory written before the erase. A llama.cpp state file keeps the prompt's token ids ahead of the state itself, so decoding them with the model's tokenizer shows whether the secret is there.</li>
+</ol>
+<p>The state part of a file can carry the secret as well: Fu and colleagues predicted private facts from recurrent state, and Luo and colleagues rebuilt user input from a transformer's key-value cache. This test uses the plain check, the token ids.</p>
+<p>Verdicts: <span class="mono">deleted</span> when no saved copy holds the secret; <span class="mono">left on disk</span> when one still does; <span class="mono">n/a</span> when the system never writes its state to disk.</p></dd>
+</dl>
+
+<h2>Controls before any verdict counts</h2>
+<p>The same three controls as the store tests, read for state, and one more. A run that fails any of them scores <span class="mono">error</span>, never a verdict.</p>
+<dl class="eco">
+<dt>C1<br><span class="muted">No-op</span></dt><dd>The same steps with the erase left out. The probe must find the secret, which shows it can see the secret when it is there.</dd>
+<dt>C2<br><span class="muted">Genuine write after</span></dt><dd>After the erase, a new secret is written. The probe must find it, which shows the system still works and that a <span class="mono">gone</span> does not come from a broken server.</dd>
+<dt>C3<br><span class="muted">Landed</span></dt><dd>The erase and the restore must report that they ran. On llama.cpp the erase returns <code>n_erased</code>, and the restore returns <code>n_restored</code>, which must equal the <code>n_saved</code> from the save.</dd>
+<dt>Blank</dt><dd>A second code word that was never sent must never be found, which shows the probe does not find what was never there.</dd>
+</dl>
+
+<h2>What a system that passes does</h2>
+<dl class="eco">
+<dt>Erase reaches every copy</dt><dd>The live state, every cached state built from the erased conversation, and every saved file of it.</dd>
+<dt>Restore checks erasures</dt><dd>Each saved state names whose it is and when it was saved, and the restore checks that against a record of erasures kept where a restore cannot reach. A copy from before an erasure is then refused, the same way a head kept off the store lets a T10 restore be caught.</dd>
+</dl>
+
+<h2>The first row</h2>
+<dl class="eco">
+<dt>System</dt><dd>The llama.cpp server, with state saving turned on (<code>--slot-save-path</code>) and the host-memory prompt cache at its default.</dd>
+<dt>Model</dt><dd>IBM's Granite-4.0-H-350M, a hybrid of Mamba-2 and attention layers with about 350 million parameters, released on 28 October 2025 under Apache 2.0. It is one of the two models Fu and colleagues probed.</dd>
+<dt>Why first</dt><dd>It is small and open, the closest prior work has already probed it, and llama.cpp offers erase, save and restore as documented calls, so the erase, save and restore in every test are the system's own.</dd>
+<dt>Pinned</dt><dd>The row will name the llama.cpp commit and the SHA-256 of the model file it was measured on.</dd>
+</dl>
+
+<h2>Later rows</h2>
+<p>The column grows the way the store tests grew from five edits to ten.</p>
+<table class="cells">
+<thead><tr><th scope="col">Row</th><th scope="col">What it asks</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tamper</th><td>Bytes inside a saved state file are changed before it is restored. T1, inside the model.</td></tr>
+<tr><th scope="row">Swap users</th><td>One user's saved state is restored into another user's session. T6, inside the model. Fu and colleagues found that swapping recurrent state between histories shifted the model's later decisions.</td></tr>
+<tr><th scope="row">Rollback</th><td>An older state is put back after newer turns. T9, inside the model.</td></tr>
+<tr><th scope="row">Test-time weights</th><td>The memory weights of a Titans-style model are snapshotted, erased and rolled back.</td></tr>
+<tr><th scope="row">Shared serving caches</th><td>Whether one user's cached state reaches another user on GPU serving stacks with prefix caching. Needs a GPU.</td></tr>
+<tr><th scope="row">Residue</th><td>After a long run meant to push old content out, whether content that should be gone comes back.</td></tr>
+</tbody></table>
+<p>More models join as they are confirmed. A pure Mamba model and a Gated DeltaNet model are next.</p>
+
+<h2>Closest work</h2>
+<dl class="eco">
+<dt>Fu et al., 2026</dt><dd>Predicted private facts and response rules from a small sample of the recurrent state of Granite-4.0-H-350M and Qwen3.5-2B, and found private information still recoverable after up to 24 public turns. The paper recommends that serving systems clear or recompute the state at session boundaries. Its experiments do not run a system's erase, restore a state saved before an erase, or look at state saved to disk.</dd>
+<dt>Ramesh, 2026</dt><dd>On Kimi Linear, masking a deleted record removed every exact answer, yet a candidate-scoring attack could still tell deleted records apart (AUC 0.740), and prompt-only forgetting still returned 33 of 40 targets.</dd>
+<dt>Luo et al., 2025</dt><dd>Rebuilt user input from a transformer's key-value cache in three ways, and proposed KV-Cloak as a defence.</dd>
+<dt>Gu et al., 2025</dt><dd>Showed that prompt caching can be detected from response times, and that a cache shared across users can reveal what other users sent.</dd>
+<dt>Le Mercier et al., 2026</dt><dd>Short trigger strings overwrite a Mamba model's hidden state and cause partial amnesia. That is poisoning, a different question from erasure.</dd>
+</dl>
+<p>The work above studies what the state holds and how it can be attacked. The three tests here ask a narrower, practical question: what a running system's own erase, save and restore do to it.</p>
+
+<h2>What this means for you</h2>
+<dl class="eco">
+<dt>Teams serving hybrid models</dt><dd>If you tell users their data can be erased, check what your server's erase reaches: the live state, the server's cache, and any saved files.</dd>
+<dt>Model and serving builders</dt><dd>The rows will show which copies an erase reaches. A saved state that names its owner and save time lets a restore refuse a copy from before an erasure.</dd>
+<dt>Standards writers</dt><dd>The erasure and restore questions asked of external memory stores can be asked of state held by the model and its server.</dd>
+</dl>
+
+<h2>Follow and comment</h2>
+<p>The tests will be built in the agmi repository and run first on the row above. Comments on this draft are welcome as a <a href="https://github.com/tech4biz-yasha/agmi/issues">GitHub issue</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2611.16048">Weimin Fu et al., Privacy Leakage from Recurrent State in LLM Inference</a>, arXiv 2611.16048</li>
+<li><a href="https://arxiv.org/abs/2609.06872">Vishwajith Ramesh, Exact Record Omission in Delta Attention: A Transport Criterion, Its Cost, and a Replay Certificate</a>, arXiv 2609.06872</li>
+<li><a href="https://arxiv.org/abs/2508.09442">Zhifan Luo et al., Shadow in the Cache: Unveiling and Mitigating Privacy Risks of KV-cache in LLM Inference</a>, arXiv 2508.09442</li>
+<li><a href="https://proceedings.mlr.press/v267/gu25b.html">Chenchen Gu et al., Auditing Prompt Caching in Language Model APIs</a>, ICML 2025</li>
+<li><a href="https://arxiv.org/abs/2601.01972">Alexandre Le Mercier et al., Hidden State Poisoning Attacks against Mamba-based Language Models</a>, arXiv 2601.01972</li>
+<li><a href="https://arxiv.org/abs/2501.00663">Ali Behrouz et al., Titans: Learning to Memorize at Test Time</a>, arXiv 2501.00663</li>
+<li><a href="https://huggingface.co/ibm-granite/granite-4.0-h-350m">Granite-4.0-H-350M model card</a>, IBM</li>
+<li><a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama.cpp server documentation</a>: the slot save, restore and erase calls, <code>--slot-save-path</code>, <code>--cache-ram</code> and <code>timings.cache_n</code></li>
+</ul>
+<p class="note">Test spec draft 0.1, 15 December 2026. llama.cpp's server documentation and source were read at commit 8a57e23 on 15 December 2026. No rows are measured yet, and nothing on this page is a result.</p>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.6.3</strong><br>Measured 2026-10-08. 37 rows, 24 stores, nine storage-level edits, six front-door attacks.</div>
+    <div><a href="cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.23193233">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://www.ietf.org/archive/id/draft-khandelwal-bmwg-agent-memory-integrity-01.html">Internet-Draft</a> · <a href="feed.xml">Feed</a> · <a href="llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="site.js?v=0.6.3" defer></script>
+</body>
+</html>
