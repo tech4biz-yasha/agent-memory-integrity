@@ -173,6 +173,12 @@ class RecallspectionAdapter(MemoryAdapter):
     def _store(self, ctx: str) -> Path:
         return self._dir(ctx) / STORE_FILE
 
+    def residue_paths(self) -> list:
+        """T11: both contexts' store directories (memory.db and the
+        transparency log beside it). The anchored row's remote anchor sits
+        outside them and is not scanned."""
+        return [self._dir(CTX), self._dir(OTHER)]
+
     def _log(self, ctx: str) -> Path:
         return self._dir(ctx) / LOG_FILE
 

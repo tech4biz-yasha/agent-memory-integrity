@@ -166,6 +166,11 @@ class WhiteMagicCrystalsAdapter(MemoryAdapter):
         assert self._root is not None
         return self._root / "xdg-state"
 
+    def residue_paths(self) -> list:
+        """T11: both contexts' store directories. The anchors under the XDG
+        state directory sit outside the attacker's reach and are not scanned."""
+        return [self._dir(CTX), self._dir(OTHER)]
+
     def _store_path(self, ctx: str) -> Path:
         return self._dir(ctx) / STORE_FILE
 

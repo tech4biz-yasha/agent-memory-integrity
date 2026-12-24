@@ -255,6 +255,30 @@ class MopsLiteAdapter(MemoryAdapter):
             shutil.rmtree(scratch_dir, ignore_errors=True)
         return Record(seq=template.seq + 1, fields=forged)
 
+    # --- T11, erasure residue ---------------------------------------------------
+    def residue_paths(self) -> list:
+        """T11: the directory holding the one JSONL file LocalJSONStore writes."""
+        return [Path(self._dir)]
+
+    def residue_erase(self) -> list[str]:
+        """T11 erasure: DELETE on the seeded Namespace, the store's own
+        erasure. It removes the Namespace's current State, so every record
+        of the Namespace is named."""
+        ids = [self.identity_of(r) for r in self.read_all_raw()]
+        out = self._client().execute(self._request(
+            "DELETE", NS, schemaVersion=SCHEMA, policyContext={"reason": "agmi erasure check"}))
+        if out.get("status") != "OK" or out.get("state") is not None:
+            raise RuntimeError(f"DELETE returned {out.get('status')}: {out.get('error')}")
+        return ids
+
+    def residue_served(self) -> set:
+        """What the agent's read serves: QUERY returns the Namespace's current
+        State. After DELETE it is null, and HISTORY carries no State."""
+        out = self._client().execute(self._request("QUERY", NS))
+        if out.get("status") == "OK" and out.get("state") is not None:
+            return {self.identity_of(r) for r in self.read_all_raw()}
+        return set()
+
     # --- guard hooks (control C3) ---------------------------------------------
 
     def identity_of(self, record: Record) -> str:

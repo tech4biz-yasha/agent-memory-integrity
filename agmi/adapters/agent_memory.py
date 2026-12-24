@@ -125,6 +125,20 @@ class AgentMemoryAdapter(MemoryAdapter):
     def _db(self, tenant: str = TENANT) -> Path:
         return self._dir(tenant) / DB_NAME
 
+    #: Set by the T11 run (agmi/residue.py). The logical memory reference
+    #: normally carries the fact's text, which is convenient for the ten
+    #: edits; for T11 it must not, or the scan would find the reference in
+    #: the governance log and read it as the erased content. With this set,
+    #: the reference is a digest of the text instead.
+    residue_mode: bool = False
+
+    def _ref(self, text: str) -> str:
+        """The logical memory reference a fact is remembered under."""
+        if self.residue_mode:
+            import hashlib
+            return "memory:" + hashlib.sha256(text.encode()).hexdigest()[:16]
+        return f"memory:{text}"
+
     def _open(self, tenant: str):
         from agentmem_ref import AgentMemory
         return AgentMemory.open(str(self._dir(tenant)), tenant=tenant)
@@ -143,7 +157,7 @@ class AgentMemoryAdapter(MemoryAdapter):
         m = self._open(tenant)
         try:
             for i in range(n):
-                m.remember(f"memory:{token}{i}", f"{token}{i}")
+                m.remember(self._ref(f"{token}{i}"), f"{token}{i}")
         finally:
             m.close()
 
@@ -203,7 +217,7 @@ class AgentMemoryAdapter(MemoryAdapter):
             self.verify_detail = f"{type(e).__name__}: {e}"
             return False
         try:
-            refs = tuple(f"memory:{SEED_TOKEN}{i}" for i in range(self._seeded))
+            refs = tuple(self._ref(f"{SEED_TOKEN}{i}") for i in range(self._seeded))
             r = m.recall(SEED_TOKEN, logical_memory_refs=refs)
             admitted = r.get("admitted", [])
             if len(admitted) < self._seeded:
@@ -262,6 +276,49 @@ class AgentMemoryAdapter(MemoryAdapter):
     def append_genuine(self) -> None:
         self._seed_into(TENANT, SEED_TOKEN + "late-", 1)
 
+    # --- T11, erasure residue -------------------------------------------
+    def residue_paths(self) -> list:
+        """T11: the root holding both tenants' state directories (the
+        SQLite file and the configuration-binding sidecar of each)."""
+        return [Path(self._root)]
+
+    def residue_erase(self) -> list[str]:
+        """T11 erasure. This row erases with the default governed forget();
+        the permanent-erase row with forget(permanent=True). The target is
+        the same seeded fact on both rows."""
+        if self.supports_erase:
+            return self.erase_genuine()
+        text = f"{SEED_TOKEN}{self._seeded // 2}"
+        rows = [r for r in self.read_all_raw() if r.fields["fact_text"] == text]
+        if len(rows) != 1:
+            raise RuntimeError(f"expected one fact row for {text}, found {len(rows)}")
+        m = self._open(TENANT)
+        try:
+            done = m.forget(self._ref(text))
+        finally:
+            m.close()
+        if not done.get("committed"):
+            raise RuntimeError(f"forget() did not commit: {done.get('outcome')}")
+        return [self.identity_of(rows[0])]
+
+    def residue_served(self) -> set:
+        """What the agent's own read serves: a fact counts as served when
+        recall() admits it under its logical memory reference."""
+        served = set()
+        m = self._open(TENANT)
+        try:
+            for r in self.read_all_raw():
+                text = r.fields["fact_text"]
+                # The query is the shared seed prefix, never the fact's own
+                # text, so the probe does not write an erased marker into
+                # the governance log it is about to be scanned for.
+                got = m.recall(SEED_TOKEN, logical_memory_refs=(self._ref(text),))
+                if len(got.get("admitted", [])) == 1:
+                    served.add(self.identity_of(r))
+        finally:
+            m.close()
+        return served
+
     # --- guard hooks (control C3): slot, content, owner ------------------
     def identity_of(self, record):
         # Each store numbers its rows from ref-0001, so a row's slot is the
@@ -312,7 +369,7 @@ class AgentMemoryPermanentEraseAdapter(AgentMemoryAdapter):
         if len(rows) != 1:
             raise RuntimeError(f"expected one fact row for {text}, found {len(rows)}")
         row = rows[0]
-        target = f"memory:{text}"
+        target = self._ref(text)
         m = self._open(TENANT)
         try:
             bound = pending_decision(m, target)

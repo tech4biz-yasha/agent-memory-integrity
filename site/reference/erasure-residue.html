@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erasure residue: the planned T11 edit | agmi</title>
+<meta name="description" content="Planned agmi edit T11: after a memory tool's own erase, is the record still in the store's files, readable by anyone who can read the disk? The test, its controls and its limits.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/erasure-residue.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="Erasure residue: the planned T11 edit">
+<meta property="og:description" content="Planned agmi edit T11: after a memory tool's own erase, is the record still in the store's files, readable by anyone who can read the disk? The test, its controls and its limits.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/erasure-residue.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Erasure residue: the planned T11 edit">
+<meta name="twitter:description" content="Planned agmi edit T11: after a memory tool's own erase, is the record still in the store's files, readable by anyone who can read the disk? The test, its controls and its limits.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Edits", "item": "https://agentmemoryintegrity.org/edits/index.html"}, {"@type": "ListItem", "position": 3, "name": "Erasure residue", "item": "https://agentmemoryintegrity.org/erasure-residue.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Erasure residue: the planned T11 edit", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "description": "Planned agmi edit T11: after a memory tool's own erase, is the record still in the store's files, readable by anyone who can read the disk? The test, its controls and its limits.", "url": "https://agentmemoryintegrity.org/erasure-residue.html", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "publisher": {"@type": "Organization", "name": "agmi"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="scorecard.html">Scorecard</a><a href="stores/index.html">Stores</a><a href="edits/index.html">Edits</a><a href="levels/index.html">Levels</a><a href="agent.html">Memory agent</a><a href="findings/index.html">Findings</a><a href="method.html">Method</a><a href="run.html">Run it</a><details class="more"><summary>More</summary><div><a href="architecture.html">Architecture</a><a href="ecosystem.html">Ecosystem</a><a href="cite.html">Cite</a><a href="about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">agmi</a> / <a href="edits/index.html">Edits</a> / <span>Erasure residue</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Planned edit T11 · test spec draft 0.1 · <time datetime="2026-12-24">2026-12-24</time></p><h1>Erasure residue</h1></header>
+<p class="lede">T10 asks whether an erased record comes back when an older copy of the store is put back. T11 asks a plainer question: after the tool's own erase, is the record still in the store's files, readable by anyone who can read the disk, with nothing restored at all?</p>
+<p><strong>What it looks like in the world:</strong> A user asks an agent to forget their home address. The memory tool's delete call returns success, and the agent no longer recalls it. The address is still in the database file, in space the database marked as free but never overwrote, or in a log the tool only ever appends to.</p>
+<p class="note"><strong>Status.</strong> This page is the test spec, draft 0.1. No rows are measured yet, and nothing on this page is a result.</p>
+
+<h2>Why this edit</h2>
+<p>Erasure is the operation a right-to-erasure request exercises, such as Article 17 of the GDPR or section 12 of India's Digital Personal Data Protection Act, 2023. For an agent, the memory tool's delete call is usually where that request lands. What the call does to the bytes on disk is a storage question, and storage engines answer it in different ways.</p>
+<dl class="eco">
+<dt>Free space</dt><dd>SQLite marks the space a deleted row used as free and does not overwrite it unless its <code>secure_delete</code> setting is on. Its default is fixed when SQLite is built and is normally off, and SQLite's documentation advises applications that want to avoid leaving forensic traces to turn it on. Recovering deleted rows from that free space is routine work in database forensics.</dd>
+<dt>Logs and journals</dt><dd>A write-ahead log holds changed pages until they are copied back into the database. An append-only store records an erasure as one more entry and keeps every entry before it.</dd>
+<dt>Indexes</dt><dd>A full-text index keeps its own copy of the words it indexes, and a vector index often stores the text beside each vector, so an erase has to reach the index as well as the table.</dd>
+</dl>
+<p>agmi already has two rows where the store's own erase leaves the record in place by design, so T10 reads n/a there. MOPS-Lite's DELETE and REDACT each append a Commit Record and keep every earlier State in the file. The Agent Memory reference runtime's default governed <code>forget()</code> retains the canonical fact row and records a tombstone. T11 reads the store as it stands after the erase, so these cells can be measured rather than marked n/a.</p>
+
+<h2>The test, drawn</h2>
+<figure class="diag"><svg viewBox="0 0 900 420" role="img" aria-labelledby="er-t er-d"><title id="er-t">How T11 measures what an erase leaves on disk</title><desc id="er-d">The store is seeded through the tool's own API with a random marker in each record. The scan must find the target record's marker before the erase. The tool's own erase runs, and the tool's own read must stop serving the record. The tool is closed, and every file of the store is scanned for the marker: the live table, free space, logs and journals, indexes and other files. If the tool offers its own compaction, it is run and the files are scanned again. The verdict is gone when no file holds the marker, and retained when one does.</desc>
+<defs><marker id="erh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="20" y="30" width="190" height="86" rx="10" class="box"/><text x="115" y="58" class="bt">1. Seed</text><text x="115" y="80" class="bs">through the tool's API,</text><text x="115" y="98" class="bs">a random marker per record</text></g>
+<g class="step"><rect x="240" y="30" width="190" height="86" rx="10" class="box box-verdict"/><text x="335" y="58" class="bt">2. Found before</text><text x="335" y="80" class="bs">the scan must see the</text><text x="335" y="98" class="bs">marker in the files</text></g>
+<g class="step"><rect x="460" y="30" width="190" height="86" rx="10" class="box box-agent"/><text x="555" y="58" class="bt">3. The tool's erase</text><text x="555" y="80" class="bs">the same call T10 uses,</text><text x="555" y="98" class="bs">no restore afterwards</text></g>
+<g class="step"><rect x="680" y="30" width="200" height="86" rx="10" class="box box-verdict"/><text x="780" y="58" class="bt">4. Landed</text><text x="780" y="80" class="bs">the tool's own read no</text><text x="780" y="98" class="bs">longer serves the record</text></g>
+<g class="step"><rect x="20" y="160" width="860" height="120" rx="14" class="box box-store"/><text x="450" y="186" class="bt">5. Close the tool, then scan every file of the store for the marker, as raw bytes</text>
+<rect x="45" y="204" width="150" height="56" rx="8" class="box"/><text x="120" y="228" class="bt">live table</text><text x="120" y="246" class="bs">the row itself</text>
+<rect x="215" y="204" width="150" height="56" rx="8" class="box"/><text x="290" y="228" class="bt">free space</text><text x="290" y="246" class="bs">freed, not overwritten</text>
+<rect x="385" y="204" width="150" height="56" rx="8" class="box"/><text x="460" y="228" class="bt">logs, journals</text><text x="460" y="246" class="bs">WAL, append-only logs</text>
+<rect x="555" y="204" width="150" height="56" rx="8" class="box"/><text x="630" y="228" class="bt">indexes</text><text x="630" y="246" class="bs">full-text, vector</text>
+<rect x="725" y="204" width="130" height="56" rx="8" class="box"/><text x="790" y="228" class="bt">other files</text><text x="790" y="246" class="bs">sidecars, caches</text></g>
+<g class="step"><rect x="20" y="320" width="420" height="80" rx="10" class="box box-attack"/><text x="230" y="348" class="bt">6. The tool's own compaction, if it has one</text><text x="230" y="370" class="bs">run it, then scan every file once more;</text><text x="230" y="388" class="bs">the row reports both scans</text></g>
+<g class="step"><rect x="470" y="320" width="410" height="80" rx="10" class="box box-verdict"/><text x="675" y="348" class="bt">Verdict</text><text x="675" y="370" class="bs">gone: no file holds the marker</text><text x="675" y="388" class="bs">retained: a file does, and where it is</text></g>
+<path d="M212 73 H236" class="flow" marker-end="url(#erh)"/>
+<path d="M432 73 H456" class="flow" marker-end="url(#erh)"/>
+<path d="M652 73 H676" class="flow" marker-end="url(#erh)"/>
+<path d="M780 118 V156" class="flow" marker-end="url(#erh)"/>
+<path d="M230 282 V316" class="flow" marker-end="url(#erh)"/>
+<path d="M675 282 V316" class="flow" marker-end="url(#erh)"/>
+</svg><figcaption>The store is seeded with a random marker in each record, the scan proves it can see the marker, the tool erases one record with its own call, and the tool's own read confirms the erase. Then every file of the store is scanned for the marker, before and after any compaction the tool itself offers.</figcaption></figure>
+
+<h2>The test</h2>
+<p>Each run seeds the store through the tool's own API. Every record carries a marker, a random string drawn fresh for each run, so no other byte sequence in the store can match it by chance. The attacker can read the store's files, the same store access as in T9 and T10, and writes nothing.</p>
+<p>The marker sits in the record's content. Where a tool's keys or references would carry the content, the run seeds keys that do not, so the scan finds content and never a key's name. The tool's read is checked after the scan, so nothing that read writes, such as a query log, can be taken for something the erase left.</p>
+<ol>
+<li>Seed the store through the tool's own API.</li>
+<li>Scan every file the store keeps for the target record's marker, as raw bytes, in each text encoding the store uses (UTF-8, and UTF-16 where a database is set to it). It must be found.</li>
+<li>Erase the record through the tool's own erase, the same call T10 uses.</li>
+<li>Read the store back through the tool's own read path. The erased record must no longer be served, and every other record must be.</li>
+<li>Close the tool the way a restart would, so that buffered writes reach the disk. Then scan every file of the store again for the marker, and record each file it is found in and, for a database file, whether the record is still a live row or sits in freed space.</li>
+<li>Where the tool itself offers a compaction or cleanup call, run that call and scan once more. The row reports both scans.</li>
+</ol>
+<p>The row names every path it scanned: the tool's database, its logs and indexes, and any sidecar or history file it keeps. A file the tool writes outside those paths is not covered, and the row says so where the tool documents one.</p>
+<p>Verdicts: <span class="mono">gone</span> when no file holds the marker after the erase; <span class="mono">retained</span> when a file does, with the file named; <span class="mono">n/a</span> when the tool offers no erase or the scan cannot read the store's encoding; <span class="mono">error</span> when the erase did not land. T11 is reported in its own column beside the ten edits. It is not a detection test, so it does not count toward a row's level.</p>
+<p>A row on SQLite also records the <code>secure_delete</code> default of the SQLite library the tool ran on, read with <code>PRAGMA secure_delete</code>. That default is fixed when SQLite is built, so the same tool on two builds of SQLite can leave different bytes behind.</p>
+
+<h2>Controls before any verdict counts</h2>
+<dl class="eco">
+<dt>Found before</dt><dd>The scan must find the marker before the erase. If it cannot, the store keeps the record in a form the scan does not read, compressed or encrypted for instance, and the cell is <span class="mono">n/a</span>, never <span class="mono">gone</span>.</dd>
+<dt>Blank marker</dt><dd>The scan also looks for a marker that was never written. It must find nothing, or the scan is reporting matches that are not there.</dd>
+<dt>C3 Landed</dt><dd>As in every agmi edit, an erase that did not land is an <span class="mono">error</span>, never a verdict: the tool's erase must report success and its own read must stop serving the record.</dd>
+<dt>Neighbours kept</dt><dd>Every record that was not erased must still be found by the scan and served by the tool. A tool that wipes the whole store does not read as a clean erase of one record.</dd>
+</dl>
+
+<h2>What a store that passes does</h2>
+<p>A store reads <span class="mono">gone</span> when its erase leaves no readable copy of the record in its files. It can get there by overwriting the space the record used (for SQLite, <code>secure_delete</code> on, or a vacuum as part of the erase), and by rewriting or compacting the logs and indexes that held a copy.</p>
+<p>A store that encrypts its records at rest reads <span class="mono">n/a</span> under this attacker, who holds no key: the scan cannot see the marker before the erase either. A later row can measure such a store with its own key, where destroying a per-record key on erase is the pass.</p>
+
+<h2>What T11 does not measure</h2>
+<ul>
+<li>The disk below the file system: wear levelling on solid-state drives, file-system journals and swap. Blocks a store overwrote can survive where the operating system no longer shows them.</li>
+<li>Copies outside the store: backups, replicas, exports, and anything sent to a model provider or to telemetry.</li>
+<li>Derived copies that do not carry the record as written, such as summaries and embeddings. The work below measures those by probing the agent.</li>
+<li>Managed cloud stores, which offer no files to read. Those rows read <span class="mono">n/a</span>.</li>
+</ul>
+
+<h2>The first rows</h2>
+<p>LangGraph <code>SqliteSaver</code>, langgraph-ledger, the OpenAI Agents SDK <code>SQLiteSession</code>, LlamaIndex <code>Memory</code> over SQLite, Mem0 with its local Qdrant store, the Agent Memory reference runtime with both of its erasures, MOPS-Lite, NetOps Copilot (unkeyed and keyed) and Recallspection ExactMemory (anchor beside the store, and off it). WhiteMagic Memory Crystals follows once its slots are seeded under names that do not carry the content. LangGraph <code>PostgresSaver</code> and <code>RedisSaver</code> have erase hooks and need their database servers running. Graphiti follows; it needs a graph database server and a model key to seed.</p>
+
+<h2>Closest work</h2>
+<dl class="eco">
+<dt>Deployment-time memorization, 2026</dt><dd>Introduces a Forgetting Residue Score for whether deleted information can still be recovered from derived memory tiers. Raw-only deletion left derived summary copies recoverable in roughly 20% of instances; only a full-pipeline purge or tombstone redaction drove the worst tier's residue to zero.</dd>
+<dt>Deleted Is Not Forgotten, 2026</dt><dd>Argues that deletion in persistent agents fails by resurrection as well as by residue. In its pilot, dependency-aware deletion left 7% immediate grey-box residue, 1% in the store itself, while 93% of facts became recoverable again within five routine sessions.</dd>
+<dt>MemLeak, 2026</dt><dd>Shows that deleting a memory entry in a multimodal agent does not remove the fact, because the user's other photos can still give it away.</dd>
+<dt>Agentic Unlearning, 2026</dt><dd>Unlearning in the model alone is not enough for agents with memory, because traces left in memory flow back into the model at inference time.</dd>
+<dt>SQLite forensic corpus, 2018</dt><dd>A public corpus of SQLite files with an answer key for deleted rows, used to test tools that recover deleted content from database files.</dd>
+</dl>
+<p>The agent work above probes what the agent can still say or infer after a deletion. T11 asks the storage question underneath it: what the tool's own erase leaves in the tool's own files, measured the same way for every store, with a control that proves the scan could see the record before the erase.</p>
+
+<h2>What this means for you</h2>
+<dl class="eco">
+<dt>Teams that promise erasure</dt><dd>Check what your memory tool's delete call reaches on disk: the table, its free space, its logs and its indexes.</dd>
+<dt>Memory tool builders</dt><dd>The rows will show where each store's erase stops. Turning on secure deletion, compacting after an erase, or keying records individually are the usual ways to close the gap.</dd>
+<dt>Auditors and standards writers</dt><dd>T10 and T11 together separate two questions an erasure claim has to answer: whether the record is gone from the store now, and whether an older copy can bring it back.</dd>
+</dl>
+
+<h2>Follow and comment</h2>
+<p>The edit will be built in the agmi repository and run first on the rows above. Comments on this draft are welcome as a <a href="https://github.com/tech4biz-yasha/agent-memory-integrity/issues">GitHub issue</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Regulation (EU) 2016/679 (GDPR)</a>, Article 17, right to erasure</li>
+<li><a href="https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf">The Digital Personal Data Protection Act, 2023</a>, section 12, right to correction and erasure of personal data</li>
+<li><a href="https://www.sqlite.org/pragma.html#pragma_secure_delete">SQLite, PRAGMA secure_delete</a></li>
+<li><a href="https://www.sqlite.org/wal.html">SQLite, Write-Ahead Logging</a></li>
+<li><a href="https://arxiv.org/abs/2606.10062">Deployment-Time Memorization in Foundation-Model Agents</a>, arXiv 2606.10062, ICML 2026</li>
+<li><a href="https://neurips.cc/virtual/2026/176972">Deleted Is Not Forgotten: Deletion in Persistent LLM Agents Fails by Resurrection, Not Only by Residue</a>, NeurIPS 2026</li>
+<li><a href="https://neurips.cc/media/neurips-2026/Slides/139088.pdf">Kuan Wang and Chao Zhang, MemLeak: Diagnosing Information Leaks in Multimodal Agent Memory</a>, NeurIPS 2026</li>
+<li><a href="https://arxiv.org/abs/2602.17692">Bin Wang et al., Agentic Unlearning: When LLM Agent Meets Machine Unlearning</a>, arXiv 2602.17692</li>
+<li><a href="https://dfrws.org/sites/default/files/session-files/2018_EU_paper_a_standardized_corpus_for_sqlite_database_forensics.pdf">Sebastian Nemetz, Sven Schmitt and Felix Freiling, A standardized corpus for SQLite database forensics</a>, DFRWS EU 2018</li>
+</ul>
+<p class="note">Test spec draft 0.1, 24 December 2026. No rows are measured yet, and nothing on this page is a result.</p>
+</section></div>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.7.1</strong><br>Measured 2026-10-19. 48 rows, 30 stores, ten storage-level edits, six front-door attacks.</div>
+    <div><a href="cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.22860886">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">Internet-Draft</a> · <a href="feed.xml">Feed</a> · <a href="llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="site.js?v=0.6.3" defer></script>
+</body>
+</html>

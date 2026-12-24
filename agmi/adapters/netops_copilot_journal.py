@@ -45,6 +45,10 @@ from agmi.adapters.base import MemoryAdapter, Record
 
 CTX = "lab-A"
 OTHER = "lab-B"
+# Seed markers for T11 only (agmi/residue.py patches them per run). The ten
+# edits keep the request text they were measured with.
+SEED_TOKEN = "agmi-seed-"
+OTHER_TOKEN = "agmi-other-"
 
 
 class NetopsCopilotJournalAdapter(MemoryAdapter):
@@ -97,10 +101,21 @@ class NetopsCopilotJournalAdapter(MemoryAdapter):
 
     # --- the tool's own write path ----------------------------------------
 
+    def _tag(self, ctx: str) -> str:
+        if self.residue_mode:
+            return SEED_TOKEN if ctx == CTX else OTHER_TOKEN
+        return f"agmi-{ctx}-"
+
+    def residue_paths(self) -> list:
+        """T11: both contexts' state directories (journal.jsonl and what the
+        Store keeps beside it). The keyed row's key file and anchor
+        directory sit outside them and are not scanned."""
+        return [self._root(CTX), self._root(OTHER)]
+
     def _entry(self, ctx: str, i: int) -> dict:
         value = (f"the ACL limit is {40 + i}" if ctx == CTX else f"the VLAN quota is {70 + i}")
         return {"type": "apply", "change": f"{(i + 1) if ctx == CTX else (i + 501):010x}",
-                "operator": "agmi", "request": f"agmi-{ctx}-{i}: {value}",
+                "operator": "agmi", "request": f"{self._tag(ctx)}{i}: {value}",
                 "devices": [f"r{i}"], "live": []}
 
     def seed(self, n: int) -> None:

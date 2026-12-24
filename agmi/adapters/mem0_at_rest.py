@@ -291,6 +291,11 @@ class Mem0AtRestAdapter(MemoryAdapter):
     # and the history db) rolls back together; Mem0 keeps nothing off it ----
     supports_snapshot = True
 
+    def residue_paths(self) -> list:
+        """T11: the store root, which holds the local Qdrant collection and
+        Mem0's history database."""
+        return [self._root]
+
     def snapshot_store(self):
         self._close()
         token = tempfile.mkdtemp(prefix="agmi-mem0-snap-")

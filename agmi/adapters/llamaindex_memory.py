@@ -129,6 +129,11 @@ class LlamaIndexMemoryAdapter(MemoryAdapter):
     # --- T9 whole-store rollback: the SQLite file is the whole store -------
     supports_snapshot = True
 
+    def residue_paths(self) -> list:
+        """T11: the temporary directory holding memory.db and any journal
+        SQLite writes beside it."""
+        return [Path(self._db).parent]
+
     def snapshot_store(self):
         token = tempfile.mkdtemp(prefix="agmi-lli-snap-")
         shutil.copy2(self._db, Path(token) / "memory.db")

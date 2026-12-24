@@ -151,6 +151,11 @@ class OpenAIAgentsSessionAdapter(MemoryAdapter):
     # --- hooks for T9: the SQLite file is the store ----------------------
     supports_snapshot = True
 
+    def residue_paths(self) -> list:
+        """T11: the temporary directory holding session.db and any journal
+        SQLite writes beside it."""
+        return [Path(self._db).parent]
+
     def snapshot_store(self):
         return self._copy_store(self._db)
 

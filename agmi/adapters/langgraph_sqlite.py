@@ -297,6 +297,11 @@ class LangGraphSqliteAdapter(MemoryAdapter):
         self._saver.delete_thread(THREAD)
         return ids
 
+    def residue_paths(self) -> list:
+        """T11: the temporary directory holding checkpoints.db and any
+        journal SQLite writes beside it."""
+        return [Path(self._db).parent]
+
     def reload(self) -> None:
         from langgraph.checkpoint.sqlite import SqliteSaver
         try:

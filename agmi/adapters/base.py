@@ -236,6 +236,39 @@ class MemoryAdapter(ABC):
         only erasure the tool offers; the list then names every record."""
         raise NotImplementedError
 
+    # --- T11, erasure residue -----------------------------------------
+    # The tool erases through its own API, nothing is restored, and the
+    # files the store keeps are scanned for the erased record's marker
+    # (agmi/residue.py). Three hooks; an adapter that does not name its
+    # files reports the cell as "not evaluable", never as "gone".
+
+    #: Set to True by the T11 run before setup(). An adapter whose record
+    #: keys carry the record's content (so the marker would be found in a
+    #: key, not the content) honours it by seeding keys that do not.
+    residue_mode: bool = False
+
+    def residue_paths(self) -> list:
+        """Every file or directory the store keeps on disk for the seeded
+        contexts: database, logs, indexes, sidecars and history files. The
+        scan reads these and nothing else."""
+        raise NotImplementedError
+
+    def residue_erase(self) -> list[str]:
+        """Erase through the tool's own API for T11 and return the
+        identities erased. Defaults to the T10 erasure; an adapter whose
+        erasure leaves the record in place (so T10 is not evaluable)
+        overrides this with that erasure."""
+        if not getattr(self, "supports_erase", False):
+            raise NotImplementedError(getattr(self, "erase_na_reason", "adapter has no erasure"))
+        return self.erase_genuine()
+
+    def residue_served(self) -> set:
+        """Identities of the first context's records that the tool's own
+        read path still serves. Defaults to every record the store holds;
+        an adapter whose erasure is logical overrides this with the read
+        the agent uses."""
+        return {self.identity_of(r) for r in self.read_all_raw()}
+
     # Helper for file- or directory-backed stores: copy `path` to a temp
     # location and back. Adapters call these from the two hooks above.
     @staticmethod
