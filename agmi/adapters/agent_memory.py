@@ -56,7 +56,8 @@ maintainers in issue #855 on the Agent Memory repo):
 - `agent-memory+permanent-erase` erases with `forget(permanent=True)`,
   which removes the targeted canonical fact row when the governed deletion
   commits with an `ExternalVerification` bound to the specific deletion
-  proposal. The adapter builds that attestation itself under a separate
+  proposal. Canonical row removal should not be read as secure physical
+  media erasure or deletion from every backup. The adapter builds that attestation itself under a separate
   verifier principal, as a test fixture: it exercises the facade's policy
   path (binding to the proposal, a verifier who is not the actor, a risk
   ceiling) and is not an authenticated external authority.
