@@ -285,10 +285,14 @@ def full_scorecard() -> str:
         mops_rows = []
     try:
         import agentmem_ref  # noqa: F401
-        from agmi.adapters.agent_memory import AgentMemoryAdapter
-        agent_memory_row = ("agent-memory", AgentMemoryAdapter(), None)
+        from agmi.adapters.agent_memory import (
+            AgentMemoryAdapter, AgentMemoryPermanentEraseAdapter)
+        agent_memory_rows = [
+            ("agent-memory", AgentMemoryAdapter(), None),
+            ("agent-memory+permanent-erase", AgentMemoryPermanentEraseAdapter(), None),
+        ]
     except ImportError:
-        agent_memory_row = None
+        agent_memory_rows = []
     try:
         import acrf_memory_guard  # noqa: F401
         from agmi.adapters.acrf_memory_guard import AcrfMemoryGuardAdapter
@@ -371,7 +375,7 @@ def full_scorecard() -> str:
         *whitemagic_rows,
         *hdp_rows,
         *([acrf_row] if acrf_row else []),
-        *([agent_memory_row] if agent_memory_row else []),
+        *agent_memory_rows,
         ("naive-mem(scoped)", None,
          NaiveMemoryAdapter(enforce_user_scope=True)),
         ("naive-mem(unscoped)", None,

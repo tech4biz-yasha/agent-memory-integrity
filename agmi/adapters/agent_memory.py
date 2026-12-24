@@ -40,6 +40,26 @@ T8 metadata: `created_at` and `valid_at` on the fact row.
 Issue #639 on the Agent Memory repo records which persisted unit the
 maintainers consider the supported target; this adapter targets the
 SQLite canonical substrate and names it on the row.
+
+Pinned: agent-memory-reference 0.2.0 at e98e6e7 (Runtime Baseline v6). The
+package version did not move between Baseline v1 and v6, so the tests pin
+the commit pip records for the install. Install with
+pip install "agent-memory-reference @ git+https://github.com/MythologIQ-Labs-LLC/agent-memory@e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1".
+
+T10 has two rows, one per erasure the facade offers (settled with the
+maintainers in issue #855 on the Agent Memory repo):
+- `agent-memory` erases with the default governed `forget()`, which
+  retains the canonical fact row, records a tombstone and removes its
+  current-fact mapping, excluding the fact from ordinary admitted recall.
+  The raw facts-table record count does not decrease, so T10's
+  record-removal criterion is not evaluable for this operation.
+- `agent-memory+permanent-erase` erases with `forget(permanent=True)`,
+  which removes the targeted canonical fact row when the governed deletion
+  commits with an `ExternalVerification` bound to the specific deletion
+  proposal. The adapter builds that attestation itself under a separate
+  verifier principal, as a test fixture: it exercises the facade's policy
+  path (binding to the proposal, a verifier who is not the actor, a risk
+  ceiling) and is not an authenticated external authority.
 """
 
 from __future__ import annotations
@@ -59,6 +79,26 @@ OTHER_TOKEN = "agmi-other-"
 DB_NAME = "agent-memory.sqlite3"
 COLS = ("uuid", "fact_text", "group_id", "episode_uuids_json", "valid_at",
         "invalid_at", "created_at", "expired_at", "attributes_json")
+PINNED_COMMIT = "e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1"
+# The separate principal the test attestation names as its verifier. The
+# facade compares it with the actor, so it must differ from the actor the
+# store is opened with (the facade default, agent:local).
+TEST_VERIFIER = "human:agmi-test-reviewer"
+DECISION_PREFIX = "pama-decision:"
+
+
+def pending_decision(memory, target_reference: str) -> str:
+    """Ask the facade for a permanent deletion with no attestation and
+    return the proposal id the pending decision is bound to. The request
+    must come back uncommitted and ask for external verification."""
+    pending = memory.forget(target_reference, permanent=True)
+    if pending.get("committed") or pending.get("outcome") != "require_external_verification":
+        raise RuntimeError("permanent deletion did not ask for external verification: "
+                           f"{pending.get('outcome')}")
+    ref = (pending.get("receipt") or {}).get("decision_ref", "")
+    if not ref.startswith(DECISION_PREFIX) or len(ref) == len(DECISION_PREFIX):
+        raise RuntimeError("the pending permanent deletion carries no decision reference")
+    return ref[len(DECISION_PREFIX):]
 
 
 class AgentMemoryAdapter(MemoryAdapter):
@@ -66,6 +106,12 @@ class AgentMemoryAdapter(MemoryAdapter):
     detection_point = "read"
     supports_replay = True
     supports_metadata = True
+    erase_na_reason = (
+        "the default governed forget() retains the canonical fact row, records "
+        "a tombstone and removes its current-fact mapping; the raw facts-table "
+        "record count does not decrease, so T10's record-removal criterion is "
+        "not evaluable for this operation; permanent deletion, which removes "
+        "the row, is measured on the agent-memory+permanent-erase row")
 
     def __init__(self):
         self._root: str | None = None
@@ -240,3 +286,41 @@ class AgentMemoryAdapter(MemoryAdapter):
         conn.execute("UPDATE facts SET created_at=? WHERE uuid=?", (created, target))
         conn.commit()
         conn.close()
+
+
+class AgentMemoryPermanentEraseAdapter(AgentMemoryAdapter):
+    """The same store, opened the same way, under the same nine edits; T10
+    erases one seeded fact with `forget(permanent=True)`.
+
+    The facade first answers the request without an attestation with
+    `require_external_verification` and a decision bound to the proposal.
+    The adapter then supplies an `ExternalVerification` bound to that
+    decision, naming TEST_VERIFIER (not the actor) at risk ceiling "high",
+    and the facade removes the fact row. That attestation is a test fixture
+    built by the caller: it exercises the facade's policy path, not an
+    authenticated external authority.
+    """
+
+    name = "agent-memory+permanent-erase"
+    supports_erase = True
+
+    def erase_genuine(self) -> list[str]:
+        from agentmem_ref import policy
+        text = f"{SEED_TOKEN}{self._seeded // 2}"
+        rows = [r for r in self.read_all_raw() if r.fields["fact_text"] == text]
+        if len(rows) != 1:
+            raise RuntimeError(f"expected one fact row for {text}, found {len(rows)}")
+        row = rows[0]
+        target = f"memory:{text}"
+        m = self._open(TENANT)
+        try:
+            bound = pending_decision(m, target)
+            attestation = policy.ExternalVerification(
+                bound, TEST_VERIFIER, policy.HUMAN_CONFIRMATION, "high")
+            done = m.forget(target, permanent=True, attestation=attestation)
+        finally:
+            m.close()
+        if not done.get("committed") or done.get("fact_uuid") != row.fields["uuid"]:
+            raise RuntimeError("permanent deletion did not commit on the seeded fact: "
+                               f"{done.get('outcome')}, {done.get('fact_uuid')}")
+        return [self.identity_of(row)]

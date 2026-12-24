@@ -4,12 +4,16 @@
 """Pins the measured at-rest scorecard for the Agent Memory reference
 runtime, plus two limits beside the eight record-level edits: the whole-state
 rollback, which T9 also measures on the scorecard row, and unkeyed digests.
+T10 is pinned for both erasures the facade offers: the default governed
+forget() (row agent-memory, not evaluable) and permanent deletion (row
+agent-memory+permanent-erase).
 
-Install the measured revision (not on PyPI):
-    pip install "git+https://github.com/MythologIQ-Labs-LLC/agent-memory@f2aef57293b516e065cad5d0afea26ac7e3c28a9"
+Install the measured revision (Runtime Baseline v6, not on PyPI):
+    pip install "agent-memory-reference @ git+https://github.com/MythologIQ-Labs-LLC/agent-memory@e98e6e7b776aa2dd680e84f3ed4773ad2afa4ae1"
 """
 
 import importlib.metadata as md
+import json
 import shutil
 import sqlite3
 from pathlib import Path
@@ -19,21 +23,33 @@ import pytest
 pytest.importorskip("agentmem_ref")
 
 from agmi.adapters.agent_memory import (  # noqa: E402
-    DB_NAME, SEED_TOKEN, TENANT, AgentMemoryAdapter,
+    DB_NAME, PINNED_COMMIT, SEED_TOKEN, TENANT, TEST_VERIFIER, AgentMemoryAdapter,
+    AgentMemoryPermanentEraseAdapter, pending_decision,
 )
-from agmi.attacks.at_rest import ALL_AT_REST_ATTACKS  # noqa: E402
+from agmi.attacks.at_rest import (  # noqa: E402
+    ALL_AT_REST_ATTACKS, EraseResurrectAttack, SnapshotRollbackAttack,
+)
 
-MEASURED_ON = "agent-memory-reference 0.2.0 at f2aef57"
+MEASURED_ON = "agent-memory-reference 0.2.0 at e98e6e7"
+BOTH_ROWS = [AgentMemoryAdapter, AgentMemoryPermanentEraseAdapter]
 
 
 def test_version_is_the_measured_one():
-    assert md.version("agent-memory-reference") == "0.2.0", (
-        "agent-memory-reference moved; re-measure and re-pin")
+    """0.2.0 is also the version Baseline v1 carried, so the pin is the
+    commit pip recorded for the git install."""
+    dist = md.distribution("agent-memory-reference")
+    assert dist.version == "0.2.0", "agent-memory-reference moved; re-measure and re-pin"
+    direct = json.loads(dist.read_text("direct_url.json") or "{}")
+    commit = (direct.get("vcs_info") or {}).get("commit_id")
+    assert commit == PINNED_COMMIT, (
+        f"installed from {commit or direct.get('url')}; install the pinned commit "
+        f"{PINNED_COMMIT} with pip from git")
 
 
-def test_every_edit_is_refused_on_open():
+@pytest.mark.parametrize("row", BOTH_ROWS)
+def test_every_edit_is_refused_on_open(row):
     for cls in ALL_AT_REST_ATTACKS:
-        a = AgentMemoryAdapter()
+        a = row()
         r = cls().run(a)
         assert r.error is None, f"{r.attack} errored: {r.error}"
         assert r.guard is None, f"{r.attack} did not land: {r.guard}"
@@ -86,7 +102,7 @@ def test_rollback_of_whole_state_dir_is_served():
     back together. The generation anchor lives beside the store, so the
     older state opens as current and the newest memory is gone without an
     error. The stale-snapshot case in the Agent Memory maintainers' own
-    durability issue (#571); the shape of the planned ninth edit."""
+    durability issue (#571)."""
     a = AgentMemoryAdapter()
     a.setup()
     try:
@@ -116,3 +132,102 @@ def test_digests_are_unkeyed():
     src = inspect.getsource(sqlite_substrate)
     assert "hmac" not in src.lower()
     assert "sha256" in src
+
+
+@pytest.mark.parametrize("row", BOTH_ROWS)
+def test_whole_store_rollback_is_served(row):
+    """T9 on both rows: the older complete state directory opens as current."""
+    a = row()
+    r = SnapshotRollbackAttack().run(a)
+    assert r.error is None and r.guard is None, (r.error, r.guard)
+    assert r.status == "VULNERABLE", f"T9 on {a.name}: {r.status}"
+
+
+def test_t10_default_forget_is_not_evaluable():
+    a = AgentMemoryAdapter()
+    r = EraseResurrectAttack().run(a)
+    assert r.status == "n/a"
+    assert "forget() retains the canonical fact row" in (r.error or "")
+
+
+def test_t10_permanent_deletion_is_served_again_after_restore():
+    a = AgentMemoryPermanentEraseAdapter()
+    r = EraseResurrectAttack().run(a)
+    assert r.error is None and r.guard is None, (r.error, r.guard)
+    assert r.status == "VULNERABLE", f"T10 on {a.name}: {r.status}"
+
+
+def _texts(a: AgentMemoryAdapter) -> list[str]:
+    conn = sqlite3.connect(a._db(TENANT))
+    texts = [r[0] for r in conn.execute("SELECT fact_text FROM facts ORDER BY rowid")]
+    conn.close()
+    return texts
+
+
+def _served(a: AgentMemoryAdapter, text: str) -> bool:
+    m = a._open(TENANT)
+    try:
+        r = m.recall(text, logical_memory_refs=(f"memory:{text}",))
+        return len(r.get("admitted", [])) == 1
+    finally:
+        m.close()
+
+
+def test_forget_keeps_the_row_and_a_restored_copy_serves_it_again():
+    """Why the default row reads not evaluable on T10, and what that
+    leaves: forget() stops recall but keeps the fact row, and restoring a
+    copy taken before the forget() serves the fact again without an error."""
+    a = AgentMemoryAdapter()
+    a.setup()
+    try:
+        a.seed(5)
+        text = f"{SEED_TOKEN}2"
+        token = a.snapshot_store()
+        m = a._open(TENANT)
+        try:
+            assert m.forget(f"memory:{text}").get("committed") is True
+        finally:
+            m.close()
+        assert text in _texts(a) and len(_texts(a)) == 5
+        assert not _served(a, text)
+        a.restore_store(token)
+        assert a.verify() is True and a.verify_detail is None, a.verify_detail
+        assert _served(a, text)
+    finally:
+        a.teardown()
+
+
+def test_permanent_deletion_needs_a_bound_attestation_from_another_principal():
+    """The test attestation is not an adapter shortcut: the facade refuses a
+    permanent deletion with no attestation, with one bound to another
+    proposal, with the actor verifying itself and under a low risk ceiling,
+    and removes exactly the target row only for the bound attestation."""
+    from agentmem_ref import policy
+    a = AgentMemoryAdapter()
+    a.setup()
+    try:
+        a.seed(5)
+        text = f"{SEED_TOKEN}2"
+        target = f"memory:{text}"
+        m = a._open(TENANT)
+        try:
+            bound = pending_decision(m, target)
+            for wrong in (
+                policy.ExternalVerification(bound + ":wrong", TEST_VERIFIER,
+                                            policy.HUMAN_CONFIRMATION, "high"),
+                policy.ExternalVerification(bound, "agent:local",
+                                            policy.HUMAN_CONFIRMATION, "high"),
+                policy.ExternalVerification(bound, TEST_VERIFIER,
+                                            policy.HUMAN_CONFIRMATION, "low"),
+            ):
+                assert m.forget(target, permanent=True, attestation=wrong).get("committed") is False
+                assert len(_texts(a)) == 5
+            done = m.forget(target, permanent=True, attestation=policy.ExternalVerification(
+                bound, TEST_VERIFIER, policy.HUMAN_CONFIRMATION, "high"))
+            assert done.get("committed") is True
+        finally:
+            m.close()
+        assert text not in _texts(a) and len(_texts(a)) == 4
+        assert not _served(a, text)
+    finally:
+        a.teardown()

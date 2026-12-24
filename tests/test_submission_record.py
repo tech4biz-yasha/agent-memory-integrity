@@ -71,6 +71,46 @@ def test_edited_record_is_refused(tmp_path, name, mutate, refusal):
     assert refusal in out, (name, out)
 
 
+def _load_builder():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_record", ROOT / "submissions" / "build_record.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_one_changed_byte_in_the_results_file_is_refused(tmp_path):
+    """Negative control on the input the record pins: change one byte of
+    results/scorecard.json, a whitespace byte so the JSON still parses to
+    the same rows, and the record built from it must differ from the
+    stored record at the pinned digest. An untouched copy must not."""
+    mod = _load_builder()
+    stored = json.loads(RECORD.read_text())
+    original = (ROOT / "results" / "scorecard.json").read_bytes()
+    copy = tmp_path / "scorecard.json"
+    copy.write_bytes(original)
+    mod.RESULTS = copy
+    assert mod.compare(stored, mod.build()) == []
+    i = original.index(b'": ') + 2
+    assert original[i:i + 1] == b" "
+    copy.write_bytes(original[:i] + b"\t" + original[i + 1:])
+    assert json.loads(copy.read_bytes()) == json.loads(original)
+    problems = mod.compare(stored, mod.build())
+    assert any("/pinned_bytes/results_file/value" in p for p in problems), problems
+
+
+def test_the_record_does_not_depend_on_the_python_version():
+    """The three record fields taken from docstrings are cleaned the same
+    way on every Python: 3.13 strips docstring indentation at compile time
+    and earlier versions do not."""
+    mod = _load_builder()
+    fresh = mod.build()
+    for text in (fresh["replay_stability"]["audit_rows_replay"]["comparison"]["id_mask"],
+                 fresh["recount"]["decision_rule"],
+                 fresh["exposure"]["counts"]["rule"]):
+        assert "\n " not in text, text
+
+
 def test_unedited_copy_verifies(tmp_path):
     code, out = _verify(tmp_path, lambda d: None)
     assert code == 0, out

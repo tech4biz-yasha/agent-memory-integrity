@@ -95,6 +95,27 @@ jobs:
           python -m agmi.measure --target langgraph-store --embedder minilm 2>/dev/null
           python -m agmi.measure --target letta-archival --embedder minilm 2>/dev/null
 
+  submission-record-py313:
+    # Python 3.13 strips the indentation of docstrings when it compiles them,
+    # and the submission record takes three rule texts from docstrings. The
+    # record must build the same here as on 3.11 and 3.12.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: The submission record verifies on Python 3.13
+        env:
+          PYTHONPATH: .
+        run: |
+          python submissions/build_record.py verify
+          python -m pytest tests/test_submission_record.py -q -p no:warnings
+
   corpus-drift:
     # The vendored anchored-chain cases in tests/vectors are what the suite
     # asserts against, so the pinned test stands on its own. This job runs the

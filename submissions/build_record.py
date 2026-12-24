@@ -22,6 +22,7 @@ value to compare, never the result.
 from __future__ import annotations
 
 import hashlib
+import inspect
 import json
 import pathlib
 import re
@@ -158,7 +159,7 @@ def replay_pair() -> dict:
         "detail_differs_only_in_ids": detail_ids_only,
         "detail_differs_otherwise": detail_other,
         "detail_differs_otherwise_cells": beyond,
-        "id_mask": mask_ids.__doc__.strip(),
+        "id_mask": inspect.cleandoc(mask_ids.__doc__),
     }
 
 
@@ -214,7 +215,7 @@ def build() -> dict:
 
     record = {
         "record": "agmi submission to W3C Agent Conformance and Benchmarking CG",
-        "record_version": "1.3",
+        "record_version": "1.4",
         "changes": [
             "1.0: first record, built at e22196c",
             "1.1: verifier compares every derived field (af7669b); printed totals state "
@@ -226,6 +227,9 @@ def build() -> dict:
             "included; scope states what the record leaves open; replay stability keeps two raw "
             "runs of the audit rows and declares why their bytes differ; exposure lists every "
             "maintainer-submitted row and gives the counts with and without them",
+            "1.4: results file re-pinned with the MOPS-Lite 0.1.1 row and the Agent Memory "
+            "Runtime Baseline v6 rows; the three rule texts taken from docstrings are read with "
+            "inspect.cleandoc, so the record builds the same on Python 3.11, 3.12 and 3.13",
         ],
         "intake_criteria": "v2.1, the text attached to public-agent-conformance list message "
                            "0124 (October 2026); v2 was message 0067",
@@ -256,7 +260,7 @@ def build() -> dict:
 
         # criterion 4: independent recount with decision rule
         "recount": {
-            "decision_rule": verdict_counts.__doc__.strip(),
+            "decision_rule": inspect.cleandoc(verdict_counts.__doc__),
             "per_row": {m["id"]: m["verdicts"] for m in manifest},
             "printed_totals": {
                 "rows": {
@@ -366,7 +370,7 @@ def build() -> dict:
                 store: {"rows": labels, "how": how}
                 for store, (labels, how) in sorted(MAINTAINER_SUBMITTED.items())},
             "counts": {
-                "rule": exposure_counts.__doc__.strip(),
+                "rule": inspect.cleandoc(exposure_counts.__doc__),
                 "all_rows": exposure_counts(rows, set()),
                 "without_maintainer_submitted": exposure_counts(rows, set(maintainer_rows)),
                 "maintainer_submitted_only": exposure_counts(

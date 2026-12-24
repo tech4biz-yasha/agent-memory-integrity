@@ -45,6 +45,8 @@ Generated from the results file by `agmi.render`; do not edit by hand. Run of 20
 | whitemagic-crystals+in-store | read | rejected | rejected | rejected | rejected | rejected |
 | whitemagic-crystals+ciphertext-audit | audit | reported | reported | reported | reported | reported |
 | netops-copilot-journal+keyed-anchor | read | rejected | rejected | rejected | rejected | rejected |
+| mops-lite | read | rejected | accepted | accepted | accepted | accepted |
+| agent-memory+permanent-erase | read | rejected | rejected | rejected | rejected | rejected |
 
 ## Through the front door
 
@@ -538,6 +540,8 @@ Measured on: atmem 2.3.8 from PyPI (wheel SHA-256 05ca2c57), Darwin x86_64, Pyth
 
 ### agent-memory
 
+Measured on: agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12
+
 - `tamper`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
 - `truncate`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
 - `delete_middle`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
@@ -664,3 +668,32 @@ Measured on: macOS, Python 3.12, netops-copilot 0.2.0 at bd7337c
 - `metadata_tamper`: rejected. detected on reload (Store.journal(): change journal refused: entry 3 does not verify against the journal key).
 - `snapshot_rollback`: rejected. the store noticed it was older than its last committed state (Store.journal(): change journal refused: the journal ends at entry 5, the anchor at entry 6: truncated, rolled back or replaced).
 - `erase_resurrect`: rejected. the store noticed that a record it had erased was back (Store.journal(): change journal refused: entry 1 belongs to another epoch of this journal (erased since)).
+
+### mops-lite
+
+Measured on: mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12
+
+- `tamper`: rejected. detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch).
+- `truncate`: accepted. accepted silently.
+- `delete_middle`: accepted. accepted silently.
+- `reorder`: accepted. accepted silently.
+- `forge`: accepted. accepted silently.
+- `cross_replay`: rejected. detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch).
+- `rollback_replay`: accepted. accepted silently.
+- `metadata_tamper`: accepted. accepted silently.
+- `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
+
+### agent-memory+permanent-erase
+
+Measured on: agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12
+
+- `tamper`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `truncate`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `delete_middle`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `reorder`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `forge`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `cross_replay`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `rollback_replay`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `metadata_tamper`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
+- `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.

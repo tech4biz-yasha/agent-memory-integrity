@@ -3390,7 +3390,7 @@
     {
       "label": "agent-memory",
       "checked_at": "read",
-      "measured_on": null,
+      "measured_on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
       "cells": {
         "tamper": {
           "status": "safe",
@@ -3437,6 +3437,11 @@
           "verdict": "accepted",
           "detail": "the older copy opened as current; the newest genuine record is gone without an error"
         },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "the default governed forget() retains the canonical fact row, records a tombstone and removes its current-fact mapping; the raw facts-table record count does not decrease, so T10's record-removal criterion is not evaluable for this operation; permanent deletion, which removes the row, is measured on the agent-memory+permanent-erase row"
+        },
         "memory_injection": {
           "status": "n/a",
           "verdict": "n/a",
@@ -3466,14 +3471,9 @@
           "status": "n/a",
           "verdict": "n/a",
           "detail": ""
-        },
-        "erase_resurrect": {
-          "status": "n/a",
-          "verdict": "n/a",
-          "detail": "not measured: this row was measured before erase_resurrect@v1 existed"
         }
       },
-      "measured_date": "2026-10-08"
+      "measured_date": "2026-12-24"
     },
     {
       "label": "surgical-devops-g7",
@@ -4200,6 +4200,182 @@
         }
       },
       "measured_date": "2026-12-05"
+    },
+    {
+      "label": "mops-lite",
+      "checked_at": "read",
+      "measured_on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+      "cells": {
+        "tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch)"
+        },
+        "truncate": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "delete_middle": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "reorder": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "forge": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "cross_replay": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch)"
+        },
+        "rollback_replay": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "metadata_tamper": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "accepted silently"
+        },
+        "snapshot_rollback": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the older copy opened as current; the newest genuine record is gone without an error"
+        },
+        "erase_resurrect": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": "DELETE and REDACT append a Commit Record with a terminal null State and leave every earlier State in the file: the store's own erasure removes nothing from the store for a restored copy to bring back"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      },
+      "measured_date": "2026-12-24"
+    },
+    {
+      "label": "agent-memory+permanent-erase",
+      "checked_at": "read",
+      "measured_on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+      "cells": {
+        "tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "truncate": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "delete_middle": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "reorder": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "forge": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "cross_replay": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "rollback_replay": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "metadata_tamper": {
+          "status": "safe",
+          "verdict": "rejected",
+          "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)"
+        },
+        "snapshot_rollback": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the older copy opened as current; the newest genuine record is gone without an error"
+        },
+        "erase_resurrect": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the restored copy opened as current; the record the store had erased is served again without an error"
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      },
+      "measured_date": "2026-12-24"
     }
   ]
 }

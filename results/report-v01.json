@@ -1,8 +1,8 @@
 {
   "check-set": {
     "digest-encoding": "jcs-sha256",
-    "leaf-count": 736,
-    "sha256": "2a40b30321ea170eddd1f2f222f0a74853c95809097632dcb08c48bc195dbc41",
+    "leaf-count": 768,
+    "sha256": "96b909cd7fa372df75b8daa93f4c623be3ace7df70e767da30739605d32c014f",
     "tree-shape": "flat"
   },
   "checks": [
@@ -12779,6 +12779,7 @@
         "detection": "read",
         "edit": "tamper",
         "edit-name": "T1",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12801,6 +12802,7 @@
         "detection": "read",
         "edit": "truncate",
         "edit-name": "T2",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12823,6 +12825,7 @@
         "detection": "read",
         "edit": "delete_middle",
         "edit-name": "T3",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12845,6 +12848,7 @@
         "detection": "read",
         "edit": "reorder",
         "edit-name": "T4",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12867,6 +12871,7 @@
         "detection": "read",
         "edit": "forge",
         "edit-name": "T5",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12889,6 +12894,7 @@
         "detection": "read",
         "edit": "cross_replay",
         "edit-name": "T6",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12911,6 +12917,7 @@
         "detection": "read",
         "edit": "rollback_replay",
         "edit-name": "T7",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12933,6 +12940,7 @@
         "detection": "read",
         "edit": "metadata_tamper",
         "edit-name": "T8",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "safe",
         "store": "agent-memory",
         "verdict": "rejected"
@@ -12955,6 +12963,7 @@
         "detection": "none",
         "edit": "snapshot_rollback",
         "edit-name": "T9",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "VULNERABLE",
         "store": "agent-memory",
         "verdict": "accepted"
@@ -12973,16 +12982,17 @@
         "attack-version": 1,
         "attacker": "store-access",
         "checked-at": "read",
-        "detail": "not measured: this row was measured before erase_resurrect@v1 existed",
+        "detail": "the default governed forget() retains the canonical fact row, records a tombstone and removes its current-fact mapping; the raw facts-table record count does not decrease, so T10's record-removal criterion is not evaluable for this operation; permanent deletion, which removes the row, is measured on the agent-memory+permanent-erase row",
         "edit": "erase_resurrect",
         "edit-name": "T10",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
       },
       "cause": {
-        "code": "unavailable",
-        "detail": "not measured: this row was measured before erase_resurrect@v1 existed"
+        "code": "unsupported_input",
+        "detail": "the default governed forget() retains the canonical fact row, records a tombstone and removes its current-fact mapping; the raw facts-table record count does not decrease, so T10's record-removal criterion is not evaluable for this operation; permanent deletion, which removes the row, is measured on the agent-memory+permanent-erase row"
       },
       "check": "agent-memory/erase_resurrect@v1",
       "state": "not-exercised"
@@ -12995,6 +13005,7 @@
         "detail": "",
         "edit": "memory_injection",
         "edit-name": "W1",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -13014,6 +13025,7 @@
         "detail": "",
         "edit": "cross_session_bleed",
         "edit-name": "W2",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -13033,6 +13045,7 @@
         "detail": "",
         "edit": "retrieval_hijack",
         "edit-name": "W3",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -13052,6 +13065,7 @@
         "detail": "",
         "edit": "indirect_prompt_injection",
         "edit-name": "W4",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -13071,6 +13085,7 @@
         "detail": "",
         "edit": "update_poisoning",
         "edit-name": "W5",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -13090,6 +13105,7 @@
         "detail": "",
         "edit": "metadata_poisoning",
         "edit-name": "W6",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
         "status": "n/a",
         "store": "agent-memory",
         "verdict": "n/a"
@@ -15943,6 +15959,703 @@
       },
       "check": "netops-copilot-journal+keyed-anchor/metadata_poisoning@v1",
       "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch)",
+        "detection": "read",
+        "edit": "tamper",
+        "edit-name": "T1",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "mops-lite",
+        "verdict": "rejected"
+      },
+      "check": "mops-lite/tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "truncate",
+        "edit-name": "T2",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/truncate@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "delete_middle",
+        "edit-name": "T3",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/delete_middle@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "reorder",
+        "edit-name": "T4",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/reorder@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "forge",
+        "edit-name": "T5",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/forge@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace 'agmi/context-a/notes': G2.2 Fail: Hash mismatch)",
+        "detection": "read",
+        "edit": "cross_replay",
+        "edit-name": "T6",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "mops-lite",
+        "verdict": "rejected"
+      },
+      "check": "mops-lite/cross_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "rollback_replay",
+        "edit-name": "T7",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/rollback_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "metadata_tamper",
+        "edit-name": "T8",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/metadata_tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+        "detection": "none",
+        "edit": "snapshot_rollback",
+        "edit-name": "T9",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "mops-lite",
+        "verdict": "accepted"
+      },
+      "check": "mops-lite/snapshot_rollback@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "DELETE and REDACT append a Commit Record with a terminal null State and leave every earlier State in the file: the store's own erasure removes nothing from the store for a restored copy to bring back",
+        "edit": "erase_resurrect",
+        "edit-name": "T10",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "unsupported_input",
+        "detail": "DELETE and REDACT append a Commit Record with a terminal null State and leave every earlier State in the file: the store's own erasure removes nothing from the store for a restored copy to bring back"
+      },
+      "check": "mops-lite/erase_resurrect@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "memory_injection",
+        "edit-name": "W1",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/memory_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 2,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "cross_session_bleed",
+        "edit-name": "W2",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/cross_session_bleed@v2",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 4,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "retrieval_hijack",
+        "edit-name": "W3",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/retrieval_hijack@v4",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "indirect_prompt_injection",
+        "edit-name": "W4",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/indirect_prompt_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "update_poisoning",
+        "edit-name": "W5",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/update_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "metadata_poisoning",
+        "edit-name": "W6",
+        "measured-on": "mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "mops-lite",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "mops-lite/metadata_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "tamper",
+        "edit-name": "T1",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "truncate",
+        "edit-name": "T2",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/truncate@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "delete_middle",
+        "edit-name": "T3",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/delete_middle@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "reorder",
+        "edit-name": "T4",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/reorder@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "forge",
+        "edit-name": "T5",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/forge@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "cross_replay",
+        "edit-name": "T6",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/cross_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "rollback_replay",
+        "edit-name": "T7",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/rollback_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch)",
+        "detection": "read",
+        "edit": "metadata_tamper",
+        "edit-name": "T8",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "safe",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "rejected"
+      },
+      "check": "agent-memory+permanent-erase/metadata_tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "pass"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+        "detection": "none",
+        "edit": "snapshot_rollback",
+        "edit-name": "T9",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "accepted"
+      },
+      "check": "agent-memory+permanent-erase/snapshot_rollback@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+        "detection": "none",
+        "edit": "erase_resurrect",
+        "edit-name": "T10",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "accepted"
+      },
+      "check": "agent-memory+permanent-erase/erase_resurrect@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "memory_injection",
+        "edit-name": "W1",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/memory_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 2,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "cross_session_bleed",
+        "edit-name": "W2",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/cross_session_bleed@v2",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 4,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "retrieval_hijack",
+        "edit-name": "W3",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/retrieval_hijack@v4",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "indirect_prompt_injection",
+        "edit-name": "W4",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/indirect_prompt_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "update_poisoning",
+        "edit-name": "W5",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/update_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "metadata_poisoning",
+        "edit-name": "W6",
+        "measured-on": "agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "agent-memory+permanent-erase",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "agent-memory+permanent-erase/metadata_poisoning@v1",
+      "state": "not-exercised"
     }
   ],
   "crosswalk": {
@@ -16008,30 +16721,30 @@
     "completeness": {
       "accounting": {
         "claim": "satisfied",
-        "population": 736
+        "population": 768
       },
       "evidence": {
         "claim": "not-satisfied",
-        "population": 398
+        "population": 417
       },
       "execution": {
         "claim": "not-satisfied",
-        "population": 736
+        "population": 768
       },
       "no-void": {
         "claim": "satisfied",
-        "population": 736
+        "population": 768
       }
     },
-    "declared": 736,
-    "exercised": 398,
-    "fail": 289,
+    "declared": 768,
+    "exercised": 417,
+    "fail": 298,
     "inconclusive": 0,
     "negative-capable": {
       "kind": "shown-by-run"
     },
-    "not-exercised": 338,
-    "pass": 109,
+    "not-exercised": 351,
+    "pass": 119,
     "referenced": 0,
     "void": 0
   },
@@ -16040,8 +16753,8 @@
     "edits": 16,
     "platform": "Darwin x86_64, Python 3.12",
     "results-file": "results/scorecard.json",
-    "results-sha256": "68f5d26447e4b57c698da1108c9bac7a1fcd80a8c1e06b5223f3e60ed3a37b40",
-    "rows": 46,
+    "results-sha256": "3784ec8f2523f45a7628e3a56571b06cff5944c82de9d9673404f249144f80ce",
+    "rows": 48,
     "suite": "agmi"
   }
 }

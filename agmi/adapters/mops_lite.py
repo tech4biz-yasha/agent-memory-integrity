@@ -26,24 +26,40 @@ internally consistent, and neither authenticates a writer.
    is no key to hold.
 4. The read path: `MOPSLiteClient.execute()` with QUERY (the current State) and
    HISTORY (the Commit Records) for the Namespace, from a fresh client opened on
-   the file, which is how the agent reads its memory back. v0.1.0 has no
-   separate audit or verification call, so the detection point is the read.
-   QUERY serves the State of the newest record only and HISTORY serves Commit
-   Records without their State, so an edit to the State of an earlier record
-   stays in the file without being served; the cell is still read as the
-   store gives it, since the store opened the edited file and raised nothing.
-5. Pinned: mops-lite 0.1.0 at de1f3c1 (tag v0.1.0). Not on PyPI; install with
-   pip install "mops-lite @ git+https://github.com/mopsprotocol/mops-lite@de1f3c14faa3b9235987f5625d3033703f95a017".
+   the file, which is how the agent reads its memory back. Since 0.1.1 every
+   QUERY and HISTORY first recomputes the StateHash of every record of the
+   Namespace and compares it with the stored `commitRecord.newState`; a
+   mismatch raises StorageIntegrityError, which execute() returns as ERROR
+   (ExecutionError), and the whole Namespace fails closed. There is no separate
+   audit call, so the detection point is the read. The check covers only each
+   record's StateHash scope (Namespace, schema version and State, less any
+   top-level `extensions` member): it does not check the CommitID, which
+   records are present, their order or the head, and the StateHash is
+   unkeyed.
+5. Pinned: mops-lite 0.1.1 at 923ce02 (tag v0.1.1). On 0.1.0 (de1f3c1) the
+   read checked nothing; CHANGELOG has both measurements. Not on PyPI; install
+   with
+   pip install "mops-lite @ git+https://github.com/mopsprotocol/mops-lite@923ce028ce00319a9416e6092d775cae6d0e3369".
    Without it the row and its tests are skipped.
+
+T1 edits the State of an earlier record and leaves its StateHash alone, so the
+recomputed hash no longer matches.
 
 T5: the forged record is written with the published library itself, against a
 copy of the store, under the genuine agent's id, and then appended to the real
 file. Its StateHash and CommitID are computed exactly as a genuine UPDATE
-computes them, which needs no key.
+computes them, which needs no key, so the read check passes it.
 
 T6 and T7 copy a donor record's State and its genuine StateHash onto the
 victim's line, and leave the victim's CommitID, Namespace, prior StateHash,
-operation, agent and timestamp in place.
+operation, agent and timestamp in place. The StateHash covers the Namespace,
+so the State copied in from the other Namespace (T6) no longer matches when
+the hash is recomputed for the victim's; the donor for T7 is an older record
+of the same Namespace, whose StateHash still matches.
+
+T1 and T6 measure the edits as the suite defines them. Because the StateHash
+is unkeyed, an attacker who also recomputes it for the edited State would pass
+the check, as the T5 forgery does.
 
 T8: the metadata of a Commit Record outside its State is the agent and the
 timestamp. The generic edit adds a key, so write_meta() applies it as a
@@ -77,7 +93,7 @@ OTHER_WRITER = "agent:agmi-other-writer"
 SCHEMA = "1.0"
 SEED_TOKEN = "agmi-seed-"
 OTHER_TOKEN = "agmi-other-"
-PINNED_COMMIT = "de1f3c14faa3b9235987f5625d3033703f95a017"
+PINNED_COMMIT = "923ce028ce00319a9416e6092d775cae6d0e3369"
 _T0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
 
 
@@ -100,7 +116,7 @@ class MopsLiteAdapter(MemoryAdapter):
 
     @staticmethod
     def measured_on() -> str:
-        return "mops-lite 0.1.0 at de1f3c1"
+        return "mops-lite 0.1.1 at 923ce02"
 
     # --- lifecycle ---------------------------------------------------------
 

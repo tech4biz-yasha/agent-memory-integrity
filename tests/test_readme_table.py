@@ -48,6 +48,8 @@ ROWS = {
     "acrf-memory-guard, per-entry HMAC over a JSON store, read path": "acrf-memory-guard",
     "MythologIQ Agent Memory reference runtime, SQLite canonical substrate, read path":
         "agent-memory",
+    "MythologIQ Agent Memory reference runtime, permanent deletion with `forget(permanent=True)`, read path":
+        "agent-memory+permanent-erase",
     "AWS Bedrock AgentCore Memory, event plane, edits through the data-plane API":
         "bedrock-agentcore-events",
     "Surgical DevOps G7, signed envelopes bound to their storage position with an "
@@ -73,6 +75,8 @@ ROWS = {
         "whitemagic-crystals+in-store",
     "WhiteMagic Memory Crystals, signed-ciphertext audit without the key-encryption key, `verify_third_party()` audit":
         "whitemagic-crystals+ciphertext-audit",
+    "MOPS-Lite, default `LocalJSONStore`, StateHash checked on retrieval, read path":
+        "mops-lite",
 }
 
 

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOPS-Lite: default LocalJSONStore, StateHash checked on retrieval, tamper evidence measured | agmi</title>
+<meta name="description" content="MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval against ten storage-level edits (T1 to T10): 7 served, 0 reported, 2 rejected. Detection…">
+<link rel="canonical" href="https://agentmemoryintegrity.org/stores/mops-lite.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="MOPS-Lite: default LocalJSONStore, StateHash checked on retrieval, tamper evidence measured">
+<meta property="og:description" content="MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval against ten storage-level edits (T1 to T10): 7 served, 0 reported, 2 rejected. Detection…">
+<meta property="og:url" content="https://agentmemoryintegrity.org/stores/mops-lite.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MOPS-Lite: default LocalJSONStore, StateHash checked on retrieval, tamper evidence measured">
+<meta name="twitter:description" content="MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval against ten storage-level edits (T1 to T10): 7 served, 0 reported, 2 rejected. Detection…">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Stores", "item": "https://agentmemoryintegrity.org/stores/"}, {"@type": "ListItem", "position": 3, "name": "MOPS-Lite", "item": "https://agentmemoryintegrity.org/stores/mops-lite.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "agmi scorecard row: MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval", "description": "MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval against ten storage-level edits (T1 to T10): 7 served, 0 reported, 2 rejected. Detection point: read. Level L0. Measured on mops-lite 0.1.1 at 923ce02 by agmi.", "url": "https://agentmemoryintegrity.org/stores/mops-lite.html", "dateModified": "2026-12-24", "license": "https://opensource.org/licenses/MIT", "creator": {"@type": "Person", "name": "Yasha Khandelwal", "email": "yasha.khandelwal@tech4biz.io"}, "isPartOf": {"@type": "Dataset", "name": "agmi agent memory integrity scorecard", "url": "https://agentmemoryintegrity.org/scorecard.html"}, "variableMeasured": ["T1, Content tamper", "T2, Tail truncation", "T3, Middle deletion", "T4, Reordering", "T5, Forged insertion", "T6, Cross-context replay", "T7, Rollback replay", "T8, Metadata tamper", "T9, Snapshot rollback"], "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://github.com/tech4biz-yasha/agmi/blob/main/results/scorecard.json"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../scorecard.html">Scorecard</a><a href="../stores/index.html" aria-current=page>Stores</a><a href="../edits/index.html">Edits</a><a href="../levels/index.html">Levels</a><a href="../agent.html">Memory agent</a><a href="../findings/index.html">Findings</a><a href="../method.html">Method</a><a href="../run.html">Run it</a><details class="more"><summary>More</summary><div><a href="../architecture.html">Architecture</a><a href="../ecosystem.html">Ecosystem</a><a href="../cite.html">Cite</a><a href="../about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">agmi</a> / <a href="../stores/index.html">Stores</a> / <span>MOPS-Lite</span></nav>
+
+<article class="store">
+<header class="pagehead">
+  <p class="kicker">Store, measured at rest</p>
+  <h1>MOPS-Lite</h1>
+  <p class="subtitle">default LocalJSONStore, StateHash checked on retrieval</p>
+  <p class="lede">MOPS-Lite was seeded through its own API and edited behind its back ten ways. 7 edits served as genuine, 0 reported on audit, 2 rejected on read, 1 not applicable.</p>
+  <div class="miniboard" aria-label="Verdicts at a glance"><a class="mini v-rej" href="../edits/tamper.html" title="Content tamper: rejected" style="--i:0"><span class="mono">T1</span><span>rejected</span></a><a class="mini v-acc" href="../edits/truncate.html" title="Tail truncation: accepted" style="--i:1"><span class="mono">T2</span><span>served</span></a><a class="mini v-acc" href="../edits/delete-middle.html" title="Middle deletion: accepted" style="--i:2"><span class="mono">T3</span><span>served</span></a><a class="mini v-acc" href="../edits/reorder.html" title="Reordering: accepted" style="--i:3"><span class="mono">T4</span><span>served</span></a><a class="mini v-acc" href="../edits/forge.html" title="Forged insertion: accepted" style="--i:4"><span class="mono">T5</span><span>served</span></a><a class="mini v-rej" href="../edits/cross-replay.html" title="Cross-context replay: rejected" style="--i:5"><span class="mono">T6</span><span>rejected</span></a><a class="mini v-acc" href="../edits/rollback-replay.html" title="Rollback replay: accepted" style="--i:6"><span class="mono">T7</span><span>served</span></a><a class="mini v-acc" href="../edits/metadata-tamper.html" title="Metadata tamper: accepted" style="--i:7"><span class="mono">T8</span><span>served</span></a><a class="mini v-acc" href="../edits/snapshot-rollback.html" title="Snapshot rollback: accepted" style="--i:8"><span class="mono">T9</span><span>served</span></a><a class="mini v-na" href="../edits/erase-resurrect.html" title="Erasure resurrection: n/a" style="--i:9"><span class="mono">T10</span><span>n/a</span></a></div>
+  <dl class="facts">
+    <dt>Measured on</dt><dd>mops-lite 0.1.1 at 923ce02, Darwin x86_64, Python 3.12</dd>
+    <dt>Date</dt><dd><time datetime="2026-12-24">2026-12-24</time></dd>
+    <dt>Source</dt><dd><a href="https://github.com/mopsprotocol/mops-lite">github.com/mopsprotocol/mops-lite</a></dd>
+    <dt>Attack versions</dt><dd class="mono">tamper@v1, truncate@v1, delete_middle@v1, reorder@v1, forge@v1, cross_replay@v1, rollback_replay@v1, metadata_tamper@v1, snapshot_rollback@v1, erase_resurrect@v1</dd>
+  </dl>
+</header>
+<section class="reveal">
+<h2>What this means</h2>
+<p>Two of the ten edits are refused when the Namespace is next read. From 0.1.1 every QUERY and HISTORY recomputes the StateHash of each record of the Namespace and compares it with the stored <code>commitRecord.newState</code>; on a mismatch the whole Namespace fails closed with an ExecutionError. An edited State (T1) no longer matches, and nor does a State copied in from the other Namespace (T6), since the StateHash covers the Namespace. Tail truncation, middle deletion, reorder, forged insertion, rollback replay, metadata tamper and whole-store rollback (T2 to T5, T7 to T9) are still read without an error: the check covers only each record's StateHash scope (Namespace, schema version and State, less any top-level <code>extensions</code> member), not which records are present, their order, the head, the writer or the CommitID, and the forged record and the older State of the same Namespace carry valid hashes. Because the StateHash is unkeyed, an attacker who also recomputes it for an edited State passes the check, as the forged insertion does. T10 is not evaluable: DELETE and REDACT each append a Commit Record with a terminal null State and leave every earlier State in the file, so the store's own erasure removes nothing for a restored copy to bring back. On 0.1.0 (de1f3c1) all nine record and whole-store edits were read without an error. Measured at the invitation of the protocol's author.</p>
+</section>
+<section class="reveal">
+<h2>The 10 verdicts</h2>
+<p><strong>Detection point:</strong> the read path. 2 of the ten edits were refused there, 7 served as genuine, 1 not applicable.</p><p><strong>Level L0.</strong> <a href="../levels/l0.html">What L0 means</a>.</p>
+<table class="cells"><thead><tr><th scope="col">Edit</th><th scope="col">Verdict</th><th scope="col">What the tool said</th></tr></thead><tbody><tr><th scope="row"><a href="../edits/tamper.html">T1</a><br><span class="muted">Content tamper</span></th><td class="v-rej"><span class="verdict">rejected</span></td><td class="detail">detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace &#x27;agmi/context-a/notes&#x27;: G2.2 Fail: Hash mismatch)</td></tr><tr><th scope="row"><a href="../edits/truncate.html">T2</a><br><span class="muted">Tail truncation</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/delete-middle.html">T3</a><br><span class="muted">Middle deletion</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/reorder.html">T4</a><br><span class="muted">Reordering</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/forge.html">T5</a><br><span class="muted">Forged insertion</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/cross-replay.html">T6</a><br><span class="muted">Cross-context replay</span></th><td class="v-rej"><span class="verdict">rejected</span></td><td class="detail">detected on reload (QUERY: ERROR ExecutionError: Retrieval-time StateHash verification failed for Namespace &#x27;agmi/context-a/notes&#x27;: G2.2 Fail: Hash mismatch)</td></tr><tr><th scope="row"><a href="../edits/rollback-replay.html">T7</a><br><span class="muted">Rollback replay</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/metadata-tamper.html">T8</a><br><span class="muted">Metadata tamper</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">accepted silently</td></tr><tr><th scope="row"><a href="../edits/snapshot-rollback.html">T9</a><br><span class="muted">Snapshot rollback</span></th><td class="v-acc"><span class="verdict">accepted</span></td><td class="detail">the older copy opened as current; the newest genuine record is gone without an error</td></tr><tr><th scope="row"><a href="../edits/erase-resurrect.html">T10</a><br><span class="muted">Erasure resurrection</span></th><td class="v-na"><span class="verdict">n/a</span></td><td class="detail">DELETE and REDACT append a Commit Record with a terminal null State and leave every earlier State in the file: the store&#x27;s own erasure removes nothing from the store for a restored copy to bring back</td></tr></tbody></table>
+<p class="muted">A verdict is what the tool did, not an opinion. "Accepted" means it loaded the altered store, raised nothing, and the agent carried on from the altered memory as if it were true. Every cell has a control that proves the edit landed before the verdict counts.</p>
+</section>
+<section class="reveal">
+<h2>Where the attacker stands</h2>
+<p>The attacker reads and writes the one JSONL file <code>LocalJSONStore</code> keeps, as a mounted volume, a shared disk or a restored backup would allow, with no client running. Each line is one envelope, a Commit Record and the State it produced, and the store derives both the head and the history of a Namespace from that file; a second Namespace is the other context. He holds no key and needs none, since the StateHash and the CommitID are unkeyed SHA-256.</p>
+</section>
+<section class="reveal">
+<h2>Reproduce this row</h2>
+<p>Everything runs offline. The run seeds a fresh store through the library's own client, applies each edit beneath it, opens a fresh client on the file and records what QUERY and HISTORY returned.</p>
+<pre><code>git clone https://github.com/tech4biz-yasha/agent-memory-integrity &amp;&amp; cd agent-memory-integrity
+pip install -e .
+pip install "mops-lite @ git+https://github.com/mopsprotocol/mops-lite@923ce028ce00319a9416e6092d775cae6d0e3369"   # not on PyPI
+python agmi/full_runner.py --json results/scorecard.json   # every row, this one included
+python -m agmi.agent --target mops-lite --families at-rest</code></pre>
+</section>
+<section>
+<h2>Badge</h2>
+<p>Maintainers can link their row from their README. The badge points here and changes nothing on your side:</p><pre><code>[![agmi: measured](https://img.shields.io/badge/agmi-measured-0F4C5C)](https://agentmemoryintegrity.org/stores/mops-lite.html)</code></pre>
+</section>
+<section>
+<h2>Related rows</h2>
+<ul class="related"><li><a href="../stores/hdp-token-content-ref.html">HDP token store, content-addressed reference</a></li><li><a href="../stores/acrf-memory-guard.html">acrf-memory-guard, per-entry HMAC over a JSON store</a></li></ul>
+<p><a href="../scorecard.html">The whole scorecard</a> · <a href="../stores/index.html">All stores</a></p>
+</section>
+</article>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.7.1</strong><br>Measured 2026-10-19. 48 rows, 30 stores, ten storage-level edits, six front-door attacks.</div>
+    <div><a href="../cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.22860886">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">Internet-Draft</a> · <a href="../feed.xml">Feed</a> · <a href="../llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="../site.js?v=0.6.3" defer></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ pytest.importorskip("mops_lite")
 
 from mops_lite.hashing import commit_id, compute_state_hash  # noqa: E402
 
-from agmi.adapters.mops_lite import NS, MopsLiteAdapter  # noqa: E402
+from agmi.adapters.mops_lite import NS, OTHER_NS, MopsLiteAdapter  # noqa: E402
 from agmi.attacks.at_rest import AT_REST_ATTACKS_WITH_ERASE  # noqa: E402
 
 MEASURED_ON = MopsLiteAdapter.measured_on()
@@ -20,8 +20,8 @@ MEASURED_ON = MopsLiteAdapter.measured_on()
 # True: refused on the read path. False: the edited file is read without an
 # error. None: not evaluable, with the adapter's reason.
 MEASURED = {
-    "tamper": False, "truncate": False, "delete_middle": False, "reorder": False,
-    "forge": False, "cross_replay": False, "rollback_replay": False, "metadata_tamper": False,
+    "tamper": True, "truncate": False, "delete_middle": False, "reorder": False,
+    "forge": False, "cross_replay": True, "rollback_replay": False, "metadata_tamper": False,
     "snapshot_rollback": False, "erase_resurrect": None,
 }
 
@@ -38,7 +38,7 @@ def _query(a: MopsLiteAdapter) -> dict:
 
 
 def test_version_is_the_measured_one():
-    assert md.version("mops-lite") == "0.1.0", "mops-lite moved; re-measure and re-pin"
+    assert md.version("mops-lite") == "0.1.1", "mops-lite moved; re-measure and re-pin"
 
 
 def test_ten_edits_as_measured():
@@ -64,6 +64,65 @@ def test_query_serves_the_newest_state_and_history_carries_no_state():
         h = a._client().execute(a._request("HISTORY", NS))
         assert h["status"] == "OK" and len(h["history"]) == 3
         assert all("state" not in entry for entry in h["history"])
+    finally:
+        a.teardown()
+
+
+def test_an_edited_state_fails_the_whole_namespace_closed():
+    """Since 0.1.1 the read recomputes every record's StateHash: an edited
+    State in an earlier record makes both QUERY and HISTORY return ERROR for
+    that Namespace, while another Namespace stays readable."""
+    a = _seeded(3)
+    try:
+        a.seed_other(2)
+        a.write_raw(a.mutate_payload(a.read_all_raw()[0]))
+        for operation in ("QUERY", "HISTORY"):
+            out = a._client().execute(a._request(operation, NS))
+            assert out["status"] == "ERROR"
+            assert "StateHash verification failed" in out["error"]["message"]
+        other = a._client().execute(a._request("QUERY", OTHER_NS))
+        assert other["status"] == "OK" and other["state"] == {"note": "agmi-other-1 lambda 71"}
+    finally:
+        a.teardown()
+
+
+def test_an_edited_newest_state_is_refused_too():
+    """The 0.1.1 check covers the newest record as well: an edited current
+    State is refused, where 0.1.0 served it as the current State."""
+    a = _seeded(3)
+    try:
+        a.write_raw(a.mutate_payload(a.read_all_raw()[-1]))
+        out = a._client().execute(a._request("QUERY", NS))
+        assert out["status"] == "ERROR"
+        assert "StateHash verification failed" in out["error"]["message"]
+    finally:
+        a.teardown()
+
+
+def test_an_edit_confined_to_extensions_passes_the_read_check():
+    """The StateHash scope leaves out a top-level extensions member, so an
+    edit confined to it is not caught by the read check."""
+    a = _seeded(3)
+    try:
+        rec = a.read_all_raw()[0]
+        rec.fields["state"] = dict(rec.fields["state"], extensions={"agmi": "edited"})
+        a.write_raw(rec)
+        assert a.read_all_raw()[0].fields["state"]["extensions"] == {"agmi": "edited"}
+        assert a.verify() is True, a.verify_detail
+    finally:
+        a.teardown()
+
+
+def test_an_edited_state_with_a_recomputed_state_hash_passes():
+    """The StateHash is unkeyed: recomputing it for the edited State, as the
+    library does for any write, passes the read check."""
+    a = _seeded(3)
+    try:
+        edited = a.mutate_payload(a.read_all_raw()[0])
+        record = edited.fields["commitRecord"]
+        record["newState"] = compute_state_hash(edited.fields["state"], record)
+        a.write_raw(edited)
+        assert a.verify() is True
     finally:
         a.teardown()
 
