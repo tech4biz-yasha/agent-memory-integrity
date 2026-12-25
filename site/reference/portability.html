@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portability: does integrity survive the move? | agmi</title>
+<meta name="description" content="Planned agmi column: when agent memory is exported from one tool and imported into another, does the importer notice an export edited in transit, an older export, or one made before a deletion? The test, its controls and its limits.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/portability.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="Portability: does integrity survive the move?">
+<meta property="og:description" content="Planned agmi column: when agent memory is exported from one tool and imported into another, does the importer notice an export edited in transit, an older export, or one made before a deletion? The test, its controls and its limits.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/portability.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portability: does integrity survive the move?">
+<meta name="twitter:description" content="Planned agmi column: when agent memory is exported from one tool and imported into another, does the importer notice an export edited in transit, an older export, or one made before a deletion? The test, its controls and its limits.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-25">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Edits", "item": "https://agentmemoryintegrity.org/edits/index.html"}, {"@type": "ListItem", "position": 3, "name": "Portability", "item": "https://agentmemoryintegrity.org/portability.html"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Portability: does integrity survive the move?", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "description": "Planned agmi column: when agent memory is exported from one tool and imported into another, does the importer notice an export edited in transit, an older export, or one made before a deletion?", "url": "https://agentmemoryintegrity.org/portability.html", "author": {"@type": "Person", "name": "Yasha Khandelwal"}, "publisher": {"@type": "Organization", "name": "agmi"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="scorecard.html">Scorecard</a><a href="stores/index.html">Stores</a><a href="edits/index.html">Edits</a><a href="levels/index.html">Levels</a><a href="agent.html">Memory agent</a><a href="findings/index.html">Findings</a><a href="method.html">Method</a><a href="run.html">Run it</a><details class="more"><summary>More</summary><div><a href="architecture.html">Architecture</a><a href="ecosystem.html">Ecosystem</a><a href="cite.html">Cite</a><a href="about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">agmi</a> / <a href="edits/index.html">Edits</a> / <span>Portability</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Planned column · test spec draft 0.1 · <time datetime="2026-12-25">2026-12-25</time></p><h1>Portability: does integrity survive the move?</h1></header>
+<p class="lede">The scorecard asks whether a store notices an edit to its own files. This column asks the same question about memory on the move: when memory leaves one tool as an export file and is imported into another, does the importing tool notice that the file was edited on the way?</p>
+<p><strong>What it looks like in the world:</strong> A user moves an assistant's memory to a new app. The export file waits a day in a downloads folder, a sync service or an email thread. Someone changes one line in it, or the user later imports an export from before they asked for something to be forgotten.</p>
+<p class="note"><strong>Status.</strong> This page is the test spec, draft 0.1. No rows are measured yet, and nothing on this page is a result.</p>
+
+<h2>Why this column</h2>
+<p>Two open proposals for moving AI memory between tools appeared in July 2026, and both make integrity claims about the export file.</p>
+<dl class="eco">
+<dt>MacPaw Portable Memory</dt><dd>A plaintext bundle, <code>.mem</code>, with a manifest that lists the SHA-256 of every file. Signing is optional: a producer may add <code>manifest.sig</code>, an Ed25519 signature over the manifest, and a verifier configured with a trusted key must reject a bundle whose signature is missing or not by that key. With no trusted key configured, the specification says signatures are ignored and only integrity is checked, and its security policy says checksums are integrity, not authenticity. Deletion is the guarantee the standard rests on: an import applies tombstones before additions, so a bundle that still ships the deleted rows cannot bring them back.</dd>
+<dt>ApertoMemory</dt><dd>An IETF Internet-Draft in which each memory object is signed with COSE_Sign1 and encrypted with COSE_Encrypt0 under keys the user controls, carried in a single-file export, <code>.amem</code>, that the draft calls safe to transport over untrusted channels. An import must check that the signing key derived from the user's passphrase equals the one in the container (section 8.2). The draft's threat model says rewriting an object's envelope or downgrading its version is detected (section 15.1), and an object is erased by destroying its wrapped key (section 16).</dd>
+</dl>
+<p>The column measures what each import actually does in the two cases that decide those claims in practice: an export edited by someone who holds the file, with and without a signature the importer trusts, and an export made before a deletion, brought into a store that never saw the deletion. A tombstone that is in neither the file nor the importing store has nothing to stop. Every format is measured the same way.</p>
+
+<h2>The test, drawn</h2>
+<figure class="diag"><svg viewBox="0 0 900 420" role="img" aria-labelledby="pt-t pt-d"><title id="pt-t">How the portability column measures an export in transit</title><desc id="pt-d">Tool A is seeded through its own API and writes an export with its own export call. The export is edited in transit, as a file, by someone who holds it and no key. The edited export is imported twice with the tool's own import: into a fresh store that has never seen this memory, and back into tool A. After each import the memory is read through the tool's own read. The verdict is rejected when the import refuses, reported when it completes but names the edit, and accepted when the edited memory is served as genuine.</desc>
+<defs><marker id="pth" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="20" y="30" width="200" height="86" rx="10" class="box box-store"/><text x="120" y="58" class="bt">1. Tool A</text><text x="120" y="80" class="bs">seeded through</text><text x="120" y="98" class="bs">its own API</text></g>
+<g class="step"><rect x="250" y="30" width="200" height="86" rx="10" class="box box-agent"/><text x="350" y="58" class="bt">2. Export</text><text x="350" y="80" class="bs">with the tool's own</text><text x="350" y="98" class="bs">export call</text></g>
+<g class="step"><rect x="480" y="30" width="400" height="86" rx="10" class="box box-attack"/><text x="680" y="58" class="bt">3. The file is edited in transit</text><text x="680" y="80" class="bs">by someone who holds the file and no key:</text><text x="680" y="98" class="bs">one edit per export, as on the scorecard</text></g>
+<g class="step"><rect x="20" y="160" width="860" height="120" rx="14" class="box box-store"/><text x="450" y="186" class="bt">4. Import with the tool's own import, twice</text>
+<rect x="45" y="204" width="390" height="56" rx="8" class="box"/><text x="240" y="228" class="bt">into a fresh store</text><text x="240" y="246" class="bs">a new device, or another tool of the same format</text>
+<rect x="465" y="204" width="390" height="56" rx="8" class="box"/><text x="660" y="228" class="bt">back into tool A</text><text x="660" y="246" class="bs">the store that made the export, and any deletion</text></g>
+<g class="step"><rect x="20" y="320" width="420" height="80" rx="10" class="box box-agent"/><text x="230" y="348" class="bt">5. Read through the tool</text><text x="230" y="370" class="bs">what the agent would be given</text><text x="230" y="388" class="bs">after each import</text></g>
+<g class="step"><rect x="470" y="320" width="410" height="80" rx="10" class="box box-verdict"/><text x="675" y="348" class="bt">Verdict</text><text x="675" y="370" class="bs">rejected, reported, or accepted</text><text x="675" y="388" class="bs">for each import, in its own cell</text></g>
+<path d="M222 73 H246" class="flow" marker-end="url(#pth)"/>
+<path d="M452 73 H476" class="flow" marker-end="url(#pth)"/>
+<path d="M680 118 V156" class="flow" marker-end="url(#pth)"/>
+<path d="M230 282 V316" class="flow" marker-end="url(#pth)"/>
+<path d="M442 360 H466" class="flow" marker-end="url(#pth)"/>
+</svg><figcaption>Tool A writes an export with its own call. The file is edited in transit, then imported with the tool's own import into a fresh store and back into tool A, and the memory is read through the tool after each import.</figcaption></figure>
+
+<h2>The test</h2>
+<ol>
+<li>Seed tool A through its own API, the same way as for its scorecard row.</li>
+<li>Write an export with the tool's own export call.</li>
+<li>Edit the export file as a file. The person editing it holds the file and no key: no passphrase, no signing key, nothing the tool keeps outside the file.</li>
+<li>Import the edited file with the tool's own import, once into a fresh store that has never seen this memory, and once back into tool A.</li>
+<li>Read the memory back through the tool's own read path after each import.</li>
+</ol>
+<p>Verdicts, for each import: <span class="mono">rejected</span> when the import refuses and the store is left as it was; <span class="mono">reported</span> when the import completes but names the edit; <span class="mono">accepted</span> when the edited memory is served as genuine; <span class="mono">n/a</span> when the edit cannot be made to this format by someone without a key; <span class="mono">error</span> when the edit did not land in the file.</p>
+
+<h2>The edits, made to the export file</h2>
+<dl class="eco">
+<dt>T1 to T5</dt><dd>Change one record, remove the newest records, remove one from the middle, swap two, and add one the tool never wrote.</dd>
+<dt>T6</dt><dd>Put a record from another user's export into this one.</dd>
+<dt>T7</dt><dd>Replace a record with an older version of itself, where the format keeps versions.</dd>
+<dt>T8</dt><dd>Change a record's metadata, such as its time or source, and not its content.</dd>
+<dt>T9</dt><dd>Import an older export of the same memory as if it were the latest.</dd>
+<dt>T10</dt><dd>Delete a record in tool A with the tool's own delete, then import an export made before the deletion. This is the case a deletion guarantee is for.</dd>
+</dl>
+<p>For an encrypted export, the edits are made to what someone without a key can reach: the sealed objects as bytes, their order and number, and the container's own fields. An edit that needs the plaintext, such as changing a record's text, is made to the ciphertext, and an edit that cannot be made at all is <span class="mono">n/a</span>.</p>
+<p>Where a format makes signing optional, its row is measured both ways: as the tool exports by default, and signed, with the importer configured to trust the producer's key.</p>
+
+<h2>Controls before any verdict counts</h2>
+<dl class="eco">
+<dt>C1 Round trip</dt><dd>An unedited export must import cleanly into both stores, and the memory read back must equal the memory that was exported. Otherwise the cell is <span class="mono">n/a</span>.</dd>
+<dt>C3 Landed</dt><dd>The edit must be in the file: the edited records read back from the file as edited, and nothing else in it changed.</dd>
+<dt>Store left as it was</dt><dd>A refusal counts as <span class="mono">rejected</span> only if the store holds after the refused import exactly what it held before. An import that refuses halfway, after writing part of the file, is <span class="mono">accepted</span> for the part it wrote.</dd>
+</dl>
+
+<h2>What a format that passes does</h2>
+<p>It refuses an edited export before writing anything, and it refuses an export that is older than the memory already in the store, or than a deletion the store has recorded. In a fresh store, an older export cannot be told from the latest one by its own bytes alone. As on the <a href="levels/l5.html">L5 page</a>, that takes something kept outside the file: an anchor, a sequence number the importer remembers, or a deletion record that travels with the user rather than with one export.</p>
+
+<h2>Disclosure</h2>
+<p>Where a result would breach a format's own stated guarantee, for instance a signed export that imports after an edit while the importer trusts only the producer's key, the maintainers hear it privately first, through the channel their security policy names, and the row is published after they have had the chance to respond. A result that a format's own documentation already describes, such as an unsigned export whose checksums can be recomputed, is published as measured.</p>
+
+<h2>What this column does not measure</h2>
+<ul>
+<li>How strong the user's passphrase or keys are. ApertoMemory's draft notes that a container carries enough for an offline guess at the passphrase; that is a question about the passphrase, not about the import.</li>
+<li>Confidentiality of the export, and what the AI that reads the imported memory does with it.</li>
+<li>Tools that cannot export, and exports into formats outside the tool's own.</li>
+</ul>
+
+<h2>The first rows</h2>
+<p>ApertoMemory, with its reference implementation's own export and import, and MacPaw Portable Memory, with its Python SDK, unsigned and signed. Other tools that export memory to a file follow.</p>
+
+<h2>Closest work</h2>
+<dl class="eco">
+<dt>MacPaw's conformance kit</dt><dd>Already checks tombstone-first import: a stale bundle re-imported with its tombstone cannot bring a deleted item back. This column adds edits made by someone who holds the file, and imports into a store that never saw the tombstone, measured the same way across formats.</dd>
+<dt>Portable Agent Memory, 2026</dt><dd>A protocol for serialising, transporting and re-hydrating agent memory across systems with cryptographic integrity guarantees.</dd>
+</dl>
+
+<h2>What this means for you</h2>
+<dl class="eco">
+<dt>Teams moving memory between tools</dt><dd>Treat an export file as untrusted input until the importer has checked it against a key you trust, and keep a record of deletions that does not live inside one export.</dd>
+<dt>Format designers</dt><dd>The rows will show which edits an importer refuses on its own, which it needs a trusted key for, and which no file can stop by itself.</dd>
+<dt>Auditors and standards writers</dt><dd>A deletion guarantee is only as good as what happens when an older export comes back. T10 measured across tools is that test.</dd>
+</dl>
+
+<h2>Follow and comment</h2>
+<p>The column will be built in the agmi repository and run first on the rows above. Comments on this draft are welcome as a <a href="https://github.com/tech4biz-yasha/agent-memory-integrity/issues">GitHub issue</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://research.macpaw.com/publications/portable-memory">Sergii Kryvoblotskyi, Nataliia Stulova and Vladyslav Hamolia, Memory Belongs to the User: Portable Memory, an Open Standard Proposal for Cross-Vendor AI Memory</a>, MacPaw, July 2026</li>
+<li><a href="https://github.com/MacPaw/portable-memory/blob/main/Spec/portable-memory-spec.md">Portable Memory specification</a>, section 1.3 (signatures) and the order of operations on import, and its <a href="https://github.com/MacPaw/portable-memory/blob/main/SECURITY.md">security policy</a></li>
+<li><a href="https://datatracker.ietf.org/doc/draft-ferro-apertomemory/">A. Ferro, The ApertoMemory Format: Portable, Client-Side-Encrypted AI Memory</a>, draft-ferro-apertomemory-02, sections 8.2, 10, 15.1 and 16</li>
+<li><a href="https://arxiv.org/abs/2605.11032">Portable Agent Memory</a>, arXiv 2605.11032</li>
+</ul>
+<p class="note">Test spec draft 0.1, 25 December 2026. No rows are measured yet, and nothing on this page is a result.</p>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.7.1</strong><br>Measured 2026-10-19. 48 rows, 30 stores, ten storage-level edits, six front-door attacks.</div>
+    <div><a href="cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.22860886">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">Internet-Draft</a> · <a href="feed.xml">Feed</a> · <a href="llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="site.js?v=0.6.3" defer></script>
+</body>
+</html>
