@@ -3,8 +3,9 @@
 # SPDX-License-Identifier: MIT
 """The pages of agentmemoryintegrity.org that list or count rows: the home
 board, the scorecard, the store index, the level pages, the edit pages,
-llms.txt and the sitemap. Each is the published page with its data regions
-regenerated from results/scorecard.json, so the chrome and the prose stay
+the in-model memory page, llms.txt and the sitemap. Each is the published
+page with its data regions regenerated from results/scorecard.json (the
+in-model page from results/in-model.json), so the chrome and the prose stay
 exactly as published and nothing on the site can say a number the results
 file does not.
 
@@ -25,6 +26,7 @@ Rules the regions follow, recovered from the published pages:
 from __future__ import annotations
 
 import html
+import json
 import pathlib
 import re
 
@@ -68,6 +70,152 @@ def badge_count() -> int:
     if not m:
         raise SystemExit("README badge with the store count not found")
     return int(m.group(1))
+
+
+IN_MODEL = ROOT / "results" / "in-model.json"
+# What the page says about each model row. A row whose label is not here stops
+# the build, so a new model cannot reach the page without its description.
+IN_MODEL_MODELS = {
+    "granite-4.0-h-350m": ("Granite-4.0-H-350M", "IBM; Mamba-2 and attention layers"),
+    "mamba2-370m": ("Mamba-2 370M", "state-spaces; Mamba-2 layers only"),
+    "qwen3.5-2b": ("Qwen3.5-2B", "Qwen; Gated DeltaNet and attention layers"),
+}
+IN_MODEL_TAGS = {"7b923e6": "v1.2.0"}   # llama.cpp commits the rows were built from, and their release tag
+IN_MODEL_COLS = (
+    ("M1_erase_straight_after", "", "M1 Erase", "straight after"),
+    ("M1_erase_after_traffic", "", "M1 Erase", "after other requests"),
+    ("M1_erase_after_traffic", "+cache-ram-0", "M1 Erase", "after other requests, prompt cache off"),
+    ("M2_resurrect", "", "M2 Resurrect", "old copy put back"),
+    ("M3_saved_state", "", "M3 Saved state", "files after the erase"),
+)
+IN_MODEL_CLS = {"gone": "v-rej", "deleted": "v-rej", "rejected": "v-rej", "reported": "v-rep",
+                "served": "v-acc", "left on disk": "v-acc"}
+
+
+def in_model_line(cell: dict) -> str:
+    """What the server reported for one cell, in a line under the verdict."""
+    ev = cell.get("evidence") or {}
+    probe = ev.get("probe") or {}
+    if "files" in ev:
+        held = ev.get("holding_secret") or []
+        return f"{', '.join(held)} still holds it" if held else "no saved file holds it"
+    if "restore" in ev:
+        r = ev["restore"]
+        n = (r.get("response") or {}).get("n_restored")
+        said = "no warning" if not r.get("warnings") else "a warning logged"
+        return (f"restore loaded {n} tokens, {said}; {probe.get('cache_n')} reused, "
+                f"secret ends at token {probe.get('secret_ends_at')}")
+    return (f"erase removed {ev.get('n_erased')} tokens; {probe.get('cache_n')} reused, "
+            f"secret ends at token {probe.get('secret_ends_at')}")
+
+
+def in_model_page(page: str, data: dict) -> str:
+    """The status line, the rows table, how the rows were run and the closing
+    note of in-model-memory.html, from results/in-model.json."""
+    rows = {r["label"]: r for r in data["rows"]}
+    base = [r for label, r in rows.items() if "+" not in label]
+    unknown = sorted(r["label"] for r in base if r["label"] not in IN_MODEL_MODELS)
+    if unknown:
+        raise SystemExit(f"in-model page: no description for {', '.join(unknown)}; add it to IN_MODEL_MODELS")
+    base.sort(key=lambda r: list(IN_MODEL_MODELS).index(r["label"]))
+    versions = {r["system_version"] for r in rows.values()}
+    measured = sorted({r["measured"] for r in rows.values()})
+    if len(versions) != 1:
+        raise SystemExit(f"in-model page: rows measured on different builds: {sorted(versions)}")
+    version_line = versions.pop()
+    m = re.search(r"version: (\S+) \(build \d+, commit ([0-9a-f]+)\)", version_line)
+    if not m:
+        raise SystemExit(f"in-model page: cannot read the llama.cpp version from {version_line!r}")
+    version, commit = m.groups()
+    tag = IN_MODEL_TAGS.get(commit)
+    built = f"built from the {tag} release tag" if tag else "built from source"
+    when = measured[-1] if len(measured) == 1 else f"{measured[0]} to {measured[-1]}"
+
+    cells, checks, passed = 0, 0, 0
+    body = []
+    for r in base:
+        name, design = IN_MODEL_MODELS[r["label"]]
+        tds = []
+        for key, suffix, _test, _how in IN_MODEL_COLS:
+            row = rows.get(r["label"] + suffix)
+            cell = (row or {}).get("cells", {}).get(key)
+            if cell is None:
+                tds.append('<td class="v-na"><span class="verdict">not run</span></td>')
+                continue
+            cells += 1
+            for c in cell["controls"].values():
+                checks += 1
+                passed += bool(c["ok"])
+            v = cell["verdict"]
+            tds.append(f'<td class="{IN_MODEL_CLS.get(v, "v-na")}"><span class="verdict">{esc(v)}</span>'
+                       f'<br><span class="muted">{esc(in_model_line(cell))}</span></td>')
+        body.append(f'<tr><th scope="row">{esc(name)}<br><span class="muted">{esc(design)}</span></th>'
+                    + "".join(tds) + "</tr>")
+    head = "".join(f'<th scope="col">{t}<br><span class="muted">{h}</span></th>' for _k, _s, t, h in IN_MODEL_COLS)
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", **WORDS}.get(len(base), str(len(base)))
+    table = (f'<div class="matrixwrap"><table class="cells"><thead><tr><th scope="col">Model</th>{head}</tr></thead>'
+             f'<tbody>{"".join(body)}</tbody></table></div>\n'
+             f'<p class="muted">Each cell is one run. A verdict counts only when its controls pass: '
+             f'{passed} of {checks} control checks passed across the {cells} cells. The line under a verdict gives '
+             f'the numbers behind it: the tokens the server said its erase removed or its restore loaded, how many '
+             f'tokens of the next request for the erased note it took from stored state, and the token where the '
+             f'secret ends; under saved state, the file that still decodes to the secret.</p>')
+    status = (f'<strong>Status.</strong> Test spec draft 0.1, with first rows measured on {when}: the llama.cpp '
+              f'server {esc(version)} (commit {commit}, {built}) serving {words} models.')
+    common = None
+    for r in base:
+        if common is None:
+            common = r["server_args"]
+        elif r["server_args"][2:] != common[2:]:
+            raise SystemExit(f"in-model page: {r['label']} was run with other arguments")
+    for label, r in rows.items():
+        if "+" in label and r["server_args"][2:] != common[2:] + ["--cache-ram", "0"]:
+            raise SystemExit(f"in-model page: {label} is not its base row plus --cache-ram 0")
+    shown = list(common[2:])
+    if "--slot-save-path" in shown:                  # each test has its own empty directory
+        shown[shown.index("--slot-save-path") + 1] = "<empty directory>"
+    args = " ".join(shown)
+    models = "".join(f'<li>{esc(IN_MODEL_MODELS[r["label"]][0])}: <code>{esc(r["model"])}</code>, SHA-256 '
+                     f'<code>{esc(r["model_sha256"])}</code></li>' for r in base)
+    platforms = sorted({r["platform"] for r in rows.values()})
+    machine = ", ".join(platforms)
+    if all(p.startswith("Darwin x86_64") for p in platforms):
+        machine = f"macOS on an Intel Mac ({machine})"
+    harness = sorted({r["agmi_version"] for r in rows.values()})
+    how = ('<dl class="eco">\n'
+           f'<dt>System</dt><dd>The llama.cpp server, <code>{esc(version_line)}</code>, {built}.</dd>\n'
+           f'<dt>Arguments</dt><dd>The same for every model: <code>-m &lt;model&gt; {esc(args)}</code>, with '
+           f'{r_slots(base)} slots. Each test, and its no-erase control, starts its own server on a free local port '
+           f'with an empty save directory. The prompt cache off column adds <code>--cache-ram 0</code> and nothing '
+           f'else.</dd>\n'
+           f'<dt>Models</dt><dd><ul>{models}</ul></dd>\n'
+           f'<dt>Machine</dt><dd>{esc(machine)}, the CPU only (<code>-ngl 0</code>).</dd>\n'
+           f'<dt>Harness</dt><dd><code>agmi.inmodel.llamacpp</code> from the agmi repository, which reported its '
+           f'version as {esc(", ".join(harness))}; the harness is not yet in a published release. A run whose '
+           f'controls fail scores <span class="mono">error</span>, never a verdict.</dd>\n'
+           '<dt>Run it</dt><dd><pre><code>python -m agmi.inmodel.llamacpp --server /path/to/llama-server \\\n'
+           '    --model /path/to/model.gguf --label my-model --server-arg=-ngl --server-arg=0</code></pre></dd>\n'
+           '</dl>')
+    note = (f'<p class="note" id="im-note">Test spec draft 0.1, 15 December 2026. First rows measured on {when}, '
+            f'llama.cpp {esc(version)} at commit {commit}. llama.cpp\'s server documentation and source were '
+            f'read at commit 8a57e23 on 15 December 2026.</p>')
+    page, a = re.subn(r'<p class="note" id="im-status">.*?</p>',
+                      lambda _m: f'<p class="note" id="im-status">{status}</p>', page, flags=re.S)
+    page, b = re.subn(r'<!-- im-rows -->.*?<!-- /im-rows -->',
+                      lambda _m: f'<!-- im-rows -->{table}<!-- /im-rows -->', page, flags=re.S)
+    page, c = re.subn(r'<!-- im-how -->.*?<!-- /im-how -->',
+                      lambda _m: f'<!-- im-how -->{how}<!-- /im-how -->', page, flags=re.S)
+    page, d = re.subn(r'<p class="note" id="im-note">.*?</p>', lambda _m: note, page, flags=re.S)
+    if (a, b, c, d) != (1, 1, 1, 1):
+        raise SystemExit(f"in-model page: expected one each of status, rows, how and note; found {a}, {b}, {c}, {d}")
+    return page
+
+
+def r_slots(rows: list[dict]) -> str:
+    slots = sorted({r.get("n_slots") for r in rows})
+    if len(slots) != 1:
+        raise SystemExit(f"in-model page: rows ran with different slot counts: {slots}")
+    return str(slots[0])
 
 
 class Pages:
@@ -493,6 +641,8 @@ class Pages:
         (out / "run.html").write_text(self.run(read("run.html")))
         for rel in self.CROSSWALKS:
             (out / rel).write_text(self.crosswalk(read(rel)))
+        (out / "in-model-memory.html").write_text(
+            in_model_page(read("in-model-memory.html"), json.loads(IN_MODEL.read_text())))
         # every other page only needs its footer figures brought up to date
         for p in out.rglob("*.html"):
             p.write_text(self.footer(p.read_text()))
@@ -506,6 +656,6 @@ class Pages:
             for f in (ref / "findings").glob("*.html"):
                 if not (out / "findings" / f.name).exists():
                     (out / "findings" / f.name).write_text(self.footer(f.read_text()))
-        print(f"pages: home, scorecard, store index, levels index, 5 level pages, "
+        print(f"pages: home, scorecard, store index, levels index, 5 level pages, in-model, "
               f"{len(self.r.EDITS) + len(self.r.FRONT_DOOR)} edit pages, llms.txt, sitemap "
               f"({self.date}, {len(self.rows)} rows, {self.stores} stores)")

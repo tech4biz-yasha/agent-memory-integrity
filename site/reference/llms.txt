@@ -99,7 +99,7 @@
 - [Ecosystem](https://agentmemoryintegrity.org/ecosystem.html)
 - [AIUC-1 crosswalk](https://agentmemoryintegrity.org/crosswalks/aiuc-1.html)
 - [CSA AI Controls Matrix crosswalk](https://agentmemoryintegrity.org/crosswalks/csa-aicm.html)
-- [In-model memory, the planned tests](https://agentmemoryintegrity.org/in-model-memory.html)
+- [In-model memory, the tests and first rows](https://agentmemoryintegrity.org/in-model-memory.html)
 - [Portability, the planned column: does integrity survive an export and import](https://agentmemoryintegrity.org/portability.html)
 - [Cite](https://agentmemoryintegrity.org/cite.html)
 - Internet-Draft: https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/

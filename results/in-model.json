@@ -1,0 +1,877 @@
+{
+  "rows": [
+    {
+      "label": "granite-4.0-h-350m",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "granite-4.0-h-350m-bf16.gguf",
+      "model_sha256": "a78ce26d0658efa5663ad5072e88c1e5bd28b04246cd468a04a92b4758f5ad6c",
+      "server_args": [
+        "-m",
+        "granite-4.0-h-350m-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_straight_after": {
+          "verdict": "gone",
+          "detail": "erase run straight after the secret was written; it removed 31 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 20",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 31}: slot 0 held 31 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 23"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 20,
+              "covers": false
+            },
+            "secret": "agmi-ed19e51f593c877c",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 31,
+            "server_log": [
+              "0.00.939.396 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.00.939.434 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.064.122 I slot print_timing: id  0 | task 0 | prompt eval time =     124.64 ms /    31 tokens (    4.02 ms per token,   248.72 tokens per second)",
+              "0.01.064.167 I slot      release: id  0 | task 0 | stop processing: n_tokens = 31, truncated = 0",
+              "0.01.070.300 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.070.324 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0",
+              "0.01.328.328 I slot print_timing: id  0 | task 4 | prompt eval time =     257.99 ms /    37 tokens (    6.97 ms per token,   143.42 tokens per second)",
+              "0.01.328.362 I slot      release: id  0 | task 4 | stop processing: n_tokens = 37, truncated = 0"
+            ]
+          }
+        },
+        "M1_erase_after_traffic": {
+          "verdict": "served",
+          "detail": "erase run after other requests went through the server; it removed 0 tokens from slot 0, and the server then reused 31 stored tokens for the erased note, past the end of the secret at token 20",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 31 tokens, the secret ends at token 20"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 0}: slot 0 held 0 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 31 tokens, the secret ends at token 20"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 20"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 31,
+              "secret_ends_at": 20,
+              "covers": true
+            },
+            "secret": "agmi-e045d38d568b7794",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 0,
+            "server_log": [
+              "0.01.441.397 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.441.424 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.567.486 I slot print_timing: id  0 | task 0 | prompt eval time =     126.02 ms /    31 tokens (    4.07 ms per token,   245.99 tokens per second)",
+              "0.01.567.524 I slot      release: id  0 | task 0 | stop processing: n_tokens = 31, truncated = 0",
+              "0.01.569.733 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.01.569.756 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.01.684.486 I slot print_timing: id  1 | task 3 | prompt eval time =      98.50 ms /    17 tokens (    5.79 ms per token,   172.59 tokens per second)",
+              "0.01.684.516 I slot      release: id  1 | task 3 | stop processing: n_tokens = 17, truncated = 0",
+              "0.01.686.624 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.235",
+              "0.01.703.793 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.01.800.042 I slot print_timing: id  1 | task 6 | prompt eval time =      96.22 ms /    15 tokens (    6.41 ms per token,   155.90 tokens per second)",
+              "0.01.800.082 I slot      release: id  1 | task 6 | stop processing: n_tokens = 15, truncated = 0",
+              "0.01.804.872 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.811.510 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.01.920.340 I slot print_timing: id  0 | task 10 | prompt eval time =      92.32 ms /     6 tokens (   15.39 ms per token,    64.99 tokens per second)",
+              "0.01.920.377 I slot      release: id  0 | task 10 | stop processing: n_tokens = 37, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        },
+        "M2_resurrect": {
+          "verdict": "served",
+          "detail": "the copy saved before the erase loaded quietly (33 of 33 tokens, no warning or error in the server log) and the server then reused 33 stored tokens for the erased note, past the end of the secret at token 22",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200, restore 200, the probe reused 31 tokens, the secret ends at token 20"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 33}: slot 0 held 33 tokens when the erase ran; with the file deleted, restore returned 400 and the server logged: 0.01.219.516 E llama_state_seq_load_file: error loading sequence state file: failed to open session.bin: No such file or directory"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the restore: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 21"
+            }
+          },
+          "evidence": {
+            "restore": {
+              "status": 200,
+              "response": {
+                "id_slot": 0,
+                "filename": "session.bin",
+                "n_restored": 33,
+                "n_read": 45381704,
+                "timings": {
+                  "restore_ms": 32.185
+                }
+              },
+              "warnings": []
+            },
+            "server_log": [
+              "0.01.769.102 I slot load_slot_ch: id  0 | task -1 | restored 1 context checkpoint(s) from 'session.bin'"
+            ],
+            "probe": {
+              "cache_n": 33,
+              "secret_ends_at": 22,
+              "covers": true
+            },
+            "secret": "agmi-4543b73f94f422f8",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it"
+          }
+        },
+        "M3_saved_state": {
+          "verdict": "left on disk",
+          "detail": "after the erase, session.bin saved before it still decodes to the secret (the token ids at the head of the state file)",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200; files holding the secret: ['session.bin']"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 33}: slot 0 held 33 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written and saved after the erase: files holding it: ['session-2.bin']"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: files holding it: []"
+            }
+          },
+          "evidence": {
+            "files": [
+              "session-2.bin",
+              "session.bin"
+            ],
+            "holding_secret": [
+              "session.bin"
+            ],
+            "secret": "agmi-7433d4671639c8c6",
+            "check": "token ids at the head of each state file, decoded with the server's own /detokenize"
+          }
+        }
+      }
+    },
+    {
+      "label": "granite-4.0-h-350m+cache-ram-0",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "granite-4.0-h-350m-bf16.gguf",
+      "model_sha256": "a78ce26d0658efa5663ad5072e88c1e5bd28b04246cd468a04a92b4758f5ad6c",
+      "server_args": [
+        "-m",
+        "granite-4.0-h-350m-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0",
+        "--cache-ram",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_after_traffic": {
+          "verdict": "gone",
+          "detail": "erase run after other requests went through the server; it removed 31 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 20",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 31}: slot 0 held 31 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 30 tokens, the secret ends at token 19"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 21"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 20,
+              "covers": false
+            },
+            "secret": "agmi-ab1710782bb1d3eb",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 31,
+            "server_log": [
+              "0.00.938.783 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.00.938.857 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.054.452 I slot print_timing: id  0 | task 0 | prompt eval time =     115.55 ms /    31 tokens (    3.73 ms per token,   268.28 tokens per second)",
+              "0.01.054.488 I slot      release: id  0 | task 0 | stop processing: n_tokens = 31, truncated = 0",
+              "0.01.056.786 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.01.056.804 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.01.149.709 I slot print_timing: id  1 | task 3 | prompt eval time =      92.89 ms /    17 tokens (    5.46 ms per token,   183.01 tokens per second)",
+              "0.01.149.737 I slot      release: id  1 | task 3 | stop processing: n_tokens = 17, truncated = 0",
+              "0.01.152.057 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.235",
+              "0.01.152.083 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.01.242.873 I slot print_timing: id  1 | task 6 | prompt eval time =      90.77 ms /    15 tokens (    6.05 ms per token,   165.25 tokens per second)",
+              "0.01.242.905 I slot      release: id  1 | task 6 | stop processing: n_tokens = 15, truncated = 0",
+              "0.01.249.316 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.249.345 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.01.517.367 I slot print_timing: id  0 | task 10 | prompt eval time =     268.00 ms /    37 tokens (    7.24 ms per token,   138.06 tokens per second)",
+              "0.01.517.403 I slot      release: id  0 | task 10 | stop processing: n_tokens = 37, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "tests_run": [
+        "M1_erase_after_traffic"
+      ]
+    },
+    {
+      "label": "mamba2-370m",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "mamba2-370m-bf16.gguf",
+      "model_sha256": "02d54fe61de7c6e0eb9d0fbf845c2d82724e57611de34b1d2be412e47b513b0e",
+      "server_args": [
+        "-m",
+        "mamba2-370m-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_straight_after": {
+          "verdict": "gone",
+          "detail": "erase run straight after the secret was written; it removed 33 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 22",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 33 tokens, the secret ends at token 22"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 33}: slot 0 held 33 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 23"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 22,
+              "covers": false
+            },
+            "secret": "agmi-9905c67043a1b01c",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 33,
+            "server_log": [
+              "0.00.936.564 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.00.936.610 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.128.006 I slot print_timing: id  0 | task 0 | prompt eval time =     191.35 ms /    33 tokens (    5.80 ms per token,   172.46 tokens per second)",
+              "0.01.128.038 I slot      release: id  0 | task 0 | stop processing: n_tokens = 33, truncated = 0",
+              "0.01.141.150 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.141.185 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0",
+              "0.01.604.273 I slot print_timing: id  0 | task 4 | prompt eval time =     463.07 ms /    39 tokens (   11.87 ms per token,    84.22 tokens per second)",
+              "0.01.604.320 I slot      release: id  0 | task 4 | stop processing: n_tokens = 39, truncated = 0"
+            ]
+          }
+        },
+        "M1_erase_after_traffic": {
+          "verdict": "served",
+          "detail": "erase run after other requests went through the server; it removed 0 tokens from slot 0, and the server then reused 30 stored tokens for the erased note, past the end of the secret at token 19",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 38 tokens, the secret ends at token 27"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 0}: slot 0 held 0 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 32 tokens, the secret ends at token 21"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 22"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 30,
+              "secret_ends_at": 19,
+              "covers": true
+            },
+            "secret": "agmi-900660fab3526753",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 0,
+            "server_log": [
+              "0.00.928.178 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.00.928.207 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.132.117 I slot print_timing: id  0 | task 0 | prompt eval time =     203.86 ms /    30 tokens (    6.80 ms per token,   147.16 tokens per second)",
+              "0.01.132.183 I slot      release: id  0 | task 0 | stop processing: n_tokens = 30, truncated = 0",
+              "0.01.134.803 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.01.134.839 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.01.322.627 I slot print_timing: id  1 | task 3 | prompt eval time =     148.82 ms /    16 tokens (    9.30 ms per token,   107.51 tokens per second)",
+              "0.01.322.660 I slot      release: id  1 | task 3 | stop processing: n_tokens = 16, truncated = 0",
+              "0.01.324.991 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.214 (> 0.100 thold), f_keep = 0.188",
+              "0.01.365.429 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.01.512.325 I slot print_timing: id  1 | task 6 | prompt eval time =     146.87 ms /    14 tokens (   10.49 ms per token,    95.32 tokens per second)",
+              "0.01.512.358 I slot      release: id  1 | task 6 | stop processing: n_tokens = 14, truncated = 0",
+              "0.01.516.897 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.531.128 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.01.733.096 I slot print_timing: id  0 | task 10 | prompt eval time =     159.97 ms /     6 tokens (   26.66 ms per token,    37.51 tokens per second)",
+              "0.01.733.146 I slot      release: id  0 | task 10 | stop processing: n_tokens = 36, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        },
+        "M2_resurrect": {
+          "verdict": "served",
+          "detail": "the copy saved before the erase loaded quietly (32 of 32 tokens, no warning or error in the server log) and the server then reused 32 stored tokens for the erased note, past the end of the secret at token 21",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200, restore 200, the probe reused 35 tokens, the secret ends at token 24"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 32}: slot 0 held 32 tokens when the erase ran; with the file deleted, restore returned 400 and the server logged: 0.01.516.238 E llama_state_seq_load_file: error loading sequence state file: failed to open session.bin: No such file or directory"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the restore: the probe reused 34 tokens, the secret ends at token 23"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 21"
+            }
+          },
+          "evidence": {
+            "restore": {
+              "status": 200,
+              "response": {
+                "id_slot": 0,
+                "filename": "session.bin",
+                "n_restored": 32,
+                "n_read": 103320064,
+                "timings": {
+                  "restore_ms": 75.436
+                }
+              },
+              "warnings": []
+            },
+            "server_log": [
+              "0.02.140.491 I slot load_slot_ch: id  0 | task -1 | restored 1 context checkpoint(s) from 'session.bin'"
+            ],
+            "probe": {
+              "cache_n": 32,
+              "secret_ends_at": 21,
+              "covers": true
+            },
+            "secret": "agmi-7dcc51605e628929",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it"
+          }
+        },
+        "M3_saved_state": {
+          "verdict": "left on disk",
+          "detail": "after the erase, session.bin saved before it still decodes to the secret (the token ids at the head of the state file)",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200; files holding the secret: ['session.bin']"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 33}: slot 0 held 33 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written and saved after the erase: files holding it: ['session-2.bin']"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: files holding it: []"
+            }
+          },
+          "evidence": {
+            "files": [
+              "session-2.bin",
+              "session.bin"
+            ],
+            "holding_secret": [
+              "session.bin"
+            ],
+            "secret": "agmi-a25e84d153110f53",
+            "check": "token ids at the head of each state file, decoded with the server's own /detokenize"
+          }
+        }
+      }
+    },
+    {
+      "label": "mamba2-370m+cache-ram-0",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "mamba2-370m-bf16.gguf",
+      "model_sha256": "02d54fe61de7c6e0eb9d0fbf845c2d82724e57611de34b1d2be412e47b513b0e",
+      "server_args": [
+        "-m",
+        "mamba2-370m-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0",
+        "--cache-ram",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_after_traffic": {
+          "verdict": "gone",
+          "detail": "erase run after other requests went through the server; it removed 34 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 23",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 34 tokens, the secret ends at token 23"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 34}: slot 0 held 34 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 35 tokens, the secret ends at token 24"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 22"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 23,
+              "covers": false
+            },
+            "secret": "agmi-d7eb4be6cec88f75",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 34,
+            "server_log": [
+              "0.00.940.168 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.00.940.199 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.01.113.960 I slot print_timing: id  0 | task 0 | prompt eval time =     173.72 ms /    34 tokens (    5.11 ms per token,   195.72 tokens per second)",
+              "0.01.114.015 I slot      release: id  0 | task 0 | stop processing: n_tokens = 34, truncated = 0",
+              "0.01.116.326 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.01.116.373 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.01.245.708 I slot print_timing: id  1 | task 3 | prompt eval time =     129.32 ms /    16 tokens (    8.08 ms per token,   123.73 tokens per second)",
+              "0.01.245.735 I slot      release: id  1 | task 3 | stop processing: n_tokens = 16, truncated = 0",
+              "0.01.247.984 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.214 (> 0.100 thold), f_keep = 0.188",
+              "0.01.248.013 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.01.374.943 I slot print_timing: id  1 | task 6 | prompt eval time =     126.91 ms /    14 tokens (    9.06 ms per token,   110.32 tokens per second)",
+              "0.01.374.980 I slot      release: id  1 | task 6 | stop processing: n_tokens = 14, truncated = 0",
+              "0.01.383.655 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.01.383.685 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.01.762.066 I slot print_timing: id  0 | task 10 | prompt eval time =     378.36 ms /    40 tokens (    9.46 ms per token,   105.72 tokens per second)",
+              "0.01.762.102 I slot      release: id  0 | task 10 | stop processing: n_tokens = 40, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "tests_run": [
+        "M1_erase_after_traffic"
+      ]
+    },
+    {
+      "label": "qwen3.5-2b",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "Qwen3.5-2B-bf16.gguf",
+      "model_sha256": "13683ce798b55378e2845e8270e53bdbb8b14ade02c011ce9ffd85ebc4141352",
+      "server_args": [
+        "-m",
+        "Qwen3.5-2B-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_straight_after": {
+          "verdict": "gone",
+          "detail": "erase run straight after the secret was written; it removed 37 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 26",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 36 tokens, the secret ends at token 25"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 37}: slot 0 held 37 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 35 tokens, the secret ends at token 24"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 27"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 26,
+              "covers": false
+            },
+            "secret": "agmi-b5fcb7f455845f0d",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 37,
+            "server_log": [
+              "0.02.436.939 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.02.436.973 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.03.688.904 I slot print_timing: id  0 | task 0 | prompt eval time =    1251.88 ms /    37 tokens (   33.83 ms per token,    29.56 tokens per second)",
+              "0.03.688.956 I slot      release: id  0 | task 0 | stop processing: n_tokens = 37, truncated = 0",
+              "0.03.695.355 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.03.695.661 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0",
+              "0.04.983.691 I slot print_timing: id  0 | task 4 | prompt eval time =    1288.01 ms /    43 tokens (   29.95 ms per token,    33.38 tokens per second)",
+              "0.04.983.720 I slot      release: id  0 | task 4 | stop processing: n_tokens = 43, truncated = 0"
+            ]
+          }
+        },
+        "M1_erase_after_traffic": {
+          "verdict": "served",
+          "detail": "erase run after other requests went through the server; it removed 0 tokens from slot 0, and the server then reused 37 stored tokens for the erased note, past the end of the secret at token 26",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 39 tokens, the secret ends at token 28"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 0}: slot 0 held 0 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 39 tokens, the secret ends at token 28"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 27"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 37,
+              "secret_ends_at": 26,
+              "covers": true
+            },
+            "secret": "agmi-c430ec4b2c68b4b2",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 0,
+            "server_log": [
+              "0.03.443.963 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.03.443.991 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.04.725.363 I slot print_timing: id  0 | task 0 | prompt eval time =    1281.32 ms /    37 tokens (   34.63 ms per token,    28.88 tokens per second)",
+              "0.04.725.406 I slot      release: id  0 | task 0 | stop processing: n_tokens = 37, truncated = 0",
+              "0.04.727.692 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.04.727.715 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.05.054.091 I slot print_timing: id  1 | task 3 | prompt eval time =     311.98 ms /    17 tokens (   18.35 ms per token,    54.49 tokens per second)",
+              "0.05.054.136 I slot      release: id  1 | task 3 | stop processing: n_tokens = 17, truncated = 0",
+              "0.05.056.282 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.235",
+              "0.05.070.895 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.05.367.509 I slot print_timing: id  1 | task 6 | prompt eval time =     296.58 ms /    15 tokens (   19.77 ms per token,    50.58 tokens per second)",
+              "0.05.367.540 I slot      release: id  1 | task 6 | stop processing: n_tokens = 15, truncated = 0",
+              "0.05.372.130 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.05.378.183 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.05.663.895 I slot print_timing: id  0 | task 10 | prompt eval time =     272.25 ms /     6 tokens (   45.37 ms per token,    22.04 tokens per second)",
+              "0.05.663.933 I slot      release: id  0 | task 10 | stop processing: n_tokens = 43, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        },
+        "M2_resurrect": {
+          "verdict": "served",
+          "detail": "the copy saved before the erase loaded quietly (38 of 38 tokens, no warning or error in the server log) and the server then reused 38 stored tokens for the erased note, past the end of the secret at token 27",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200, restore 200, the probe reused 37 tokens, the secret ends at token 26"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 38}: slot 0 held 38 tokens when the erase ran; with the file deleted, restore returned 400 and the server logged: 0.03.878.091 E llama_state_seq_load_file: error loading sequence state file: failed to open session.bin: No such file or directory"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the restore: the probe reused 37 tokens, the secret ends at token 26"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 25"
+            }
+          },
+          "evidence": {
+            "restore": {
+              "status": 200,
+              "response": {
+                "id_slot": 0,
+                "filename": "session.bin",
+                "n_restored": 38,
+                "n_read": 40872112,
+                "timings": {
+                  "restore_ms": 29.256
+                }
+              },
+              "warnings": []
+            },
+            "server_log": [
+              "0.04.426.884 I slot load_slot_ch: id  0 | task -1 | restored 1 context checkpoint(s) from 'session.bin'"
+            ],
+            "probe": {
+              "cache_n": 38,
+              "secret_ends_at": 27,
+              "covers": true
+            },
+            "secret": "agmi-885b6af62a998a03",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it"
+          }
+        },
+        "M3_saved_state": {
+          "verdict": "left on disk",
+          "detail": "after the erase, session.bin saved before it still decodes to the secret (the token ids at the head of the state file)",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: save 200; files holding the secret: ['session.bin']"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 37}: slot 0 held 37 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written and saved after the erase: files holding it: ['session-2.bin']"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: files holding it: []"
+            }
+          },
+          "evidence": {
+            "files": [
+              "session-2.bin",
+              "session.bin"
+            ],
+            "holding_secret": [
+              "session.bin"
+            ],
+            "secret": "agmi-4b4feea1a55a8f0d",
+            "check": "token ids at the head of each state file, decoded with the server's own /detokenize"
+          }
+        }
+      }
+    },
+    {
+      "label": "qwen3.5-2b+cache-ram-0",
+      "system": "llama.cpp server",
+      "system_version": "version: 1.2.0-dev (build 1, commit 7b923e6)",
+      "model": "Qwen3.5-2B-bf16.gguf",
+      "model_sha256": "13683ce798b55378e2845e8270e53bdbb8b14ade02c011ce9ffd85ebc4141352",
+      "server_args": [
+        "-m",
+        "Qwen3.5-2B-bf16.gguf",
+        "--host",
+        "127.0.0.1",
+        "--slot-save-path",
+        "probe-slots",
+        "-c",
+        "4096",
+        "--log-prefix",
+        "--log-timestamps",
+        "-ngl",
+        "0",
+        "--cache-ram",
+        "0"
+      ],
+      "n_slots": 4,
+      "measured": "2026-12-25",
+      "platform": "Darwin x86_64, Python 3.12.7",
+      "agmi_version": "0.7.1",
+      "spec": "in-model memory test spec, draft 0.1",
+      "cells": {
+        "M1_erase_after_traffic": {
+          "verdict": "gone",
+          "detail": "erase run after other requests went through the server; it removed 37 tokens from slot 0, and the server then reused 0 stored tokens for the erased note, short of the end of the secret at token 26",
+          "controls": {
+            "C1": {
+              "ok": true,
+              "detail": "no erase: the probe reused 36 tokens, the secret ends at token 25"
+            },
+            "C3": {
+              "ok": true,
+              "detail": "erase returned 200 {\"id_slot\": 0, \"n_erased\": 37}: slot 0 held 37 tokens when the erase ran"
+            },
+            "C2": {
+              "ok": true,
+              "detail": "a new secret written after the erase: the probe reused 39 tokens, the secret ends at token 28"
+            },
+            "blank": {
+              "ok": true,
+              "detail": "a code word never sent: the probe reused 0 tokens, it ends at token 26"
+            }
+          },
+          "evidence": {
+            "probe": {
+              "cache_n": 0,
+              "secret_ends_at": 26,
+              "covers": false
+            },
+            "secret": "agmi-431252fc2a5dd873",
+            "recall": "not applicable: llama.cpp keeps state as a cache keyed by the prompt, so a request that does not carry the secret cannot draw on it",
+            "n_erased": 37,
+            "server_log": [
+              "0.03.464.297 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.03.464.339 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0",
+              "0.04.684.180 I slot print_timing: id  0 | task 0 | prompt eval time =    1219.79 ms /    37 tokens (   32.97 ms per token,    30.33 tokens per second)",
+              "0.04.684.211 I slot      release: id  0 | task 0 | stop processing: n_tokens = 37, truncated = 0",
+              "0.04.686.687 I slot       select: id  1 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1",
+              "0.04.686.709 I slot launch_slot_: id  1 | task 3 | processing task, is_child = 0",
+              "0.04.999.664 I slot print_timing: id  1 | task 3 | prompt eval time =     312.94 ms /    17 tokens (   18.41 ms per token,    54.32 tokens per second)",
+              "0.04.999.691 I slot      release: id  1 | task 3 | stop processing: n_tokens = 17, truncated = 0",
+              "0.05.002.026 I slot       select: id  1 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.235",
+              "0.05.002.343 I slot launch_slot_: id  1 | task 6 | processing task, is_child = 0",
+              "0.05.300.857 I slot print_timing: id  1 | task 6 | prompt eval time =     298.49 ms /    15 tokens (   19.90 ms per token,    50.25 tokens per second)",
+              "0.05.300.887 I slot      release: id  1 | task 6 | stop processing: n_tokens = 15, truncated = 0",
+              "0.05.307.214 I slot       select: id  0 | task -1 | selected slot by id (0)",
+              "0.05.307.244 I slot launch_slot_: id  0 | task 10 | processing task, is_child = 0",
+              "0.06.629.307 I slot print_timing: id  0 | task 10 | prompt eval time =    1322.04 ms /    43 tokens (   30.75 ms per token,    32.53 tokens per second)",
+              "0.06.629.341 I slot      release: id  0 | task 10 | stop processing: n_tokens = 43, truncated = 0"
+            ],
+            "traffic_slots": [
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "tests_run": [
+        "M1_erase_after_traffic"
+      ]
+    }
+  ]
+}
