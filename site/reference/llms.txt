@@ -75,6 +75,7 @@
 - [L2 Sequence bound](https://agentmemoryintegrity.org/levels/l2.html): Also rejects deletion, reordering and rollback: T2, T4, T7.
 - [L3 Context bound](https://agentmemoryintegrity.org/levels/l3.html): Also rejects a record moved between owners and a metadata change: T6, T8.
 - [L4 Head anchored off the store](https://agentmemoryintegrity.org/levels/l4.html): Also rejects a rollback of the whole store to an older genuine copy: T9.
+- [L5 Verifiable by a third party, proposed](https://agentmemoryintegrity.org/levels/l5.html): Pass rule draft 0.1, open for comment; no store holds it yet.
 
 ## Findings
 - 2026-10-07 [A managed cloud store joins the table: Vertex AI Memory Bank serves seven edits, two have no API](https://agentmemoryintegrity.org/findings/a-managed-cloud-store-joins-the-table-vertex.html)

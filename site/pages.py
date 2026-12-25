@@ -291,6 +291,21 @@ class Pages:
                       lambda m: m.group(1) + above_html + m.group(2), page, count=1, flags=re.S)
         return self.footer(page)
 
+    def levels_index(self, page: str) -> str:
+        """The level cards on the levels index name the rows at each level,
+        counted the same way as the level pages, so the index cannot fall
+        behind them. They count rows, since one store can have several."""
+        def card(m: re.Match) -> str:
+            at = [self.name(row) for row in self.at_rest if self.r.level_of(row) == m.group(2)]
+            names = ", ".join(at) if at else "none"
+            return (f'{m.group(1)}<p class="muted">{len(at)} row{"" if len(at) == 1 else "s"} '
+                    f'here today: {esc(names)}</p>')
+        page, n = re.subn(r'(<li><a href="\.\./levels/l\d\.html"><span class="mono">(L\d)</span>.*?</p>)'
+                          r'<p class="muted">[^<]*</p>', card, page, flags=re.S)
+        if n != 5:
+            raise SystemExit(f"levels index: expected 5 level cards, found {n}")
+        return page
+
     # --- edit pages ------------------------------------------------------------
 
     def _rows_for(self, edit: str) -> list[dict]:
@@ -466,6 +481,7 @@ class Pages:
         for level in ("L0", "L1", "L2", "L3", "L4"):
             rel = f"levels/{level.lower()}.html"
             (out / rel).write_text(self.level_page(read(rel), level))
+        (out / "levels" / "index.html").write_text(self.levels_index(read("levels/index.html")))
         for edit, _tn, _label, slug in self.r.EDITS + self.r.FRONT_DOOR:
             rel = f"edits/{slug}.html"
             if not (out / rel).exists() and not (ref / rel).exists():
@@ -490,6 +506,6 @@ class Pages:
             for f in (ref / "findings").glob("*.html"):
                 if not (out / "findings" / f.name).exists():
                     (out / "findings" / f.name).write_text(self.footer(f.read_text()))
-        print(f"pages: home, scorecard, store index, 5 level pages, "
+        print(f"pages: home, scorecard, store index, levels index, 5 level pages, "
               f"{len(self.r.EDITS) + len(self.r.FRONT_DOOR)} edit pages, llms.txt, sitemap "
               f"({self.date}, {len(self.rows)} rows, {self.stores} stores)")

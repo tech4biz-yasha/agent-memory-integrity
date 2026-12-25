@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L5, verifiable by a third party: the proposed pass rule | agmi</title>
+<meta name="description" content="Proposed agmi level L5: given a copy of a memory store, the anchor it published outside itself and its public key, can a third party find every edit without the store's help? Pass rule draft 0.1.">
+<link rel="canonical" href="https://agentmemoryintegrity.org/levels/l5.html">
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14212B" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="agmi, Agent Memory Integrity">
+<meta property="og:title" content="L5, verifiable by a third party: the proposed pass rule">
+<meta property="og:description" content="Proposed agmi level L5: given a copy of a memory store, the anchor it published outside itself and its public key, can a third party find every edit without the store's help? Pass rule draft 0.1.">
+<meta property="og:url" content="https://agentmemoryintegrity.org/levels/l5.html">
+<meta property="og:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L5, verifiable by a third party: the proposed pass rule">
+<meta name="twitter:description" content="Proposed agmi level L5: given a copy of a memory store, the anchor it published outside itself and its public key, can a third party find every edit without the store's help? Pass rule draft 0.1.">
+<meta name="twitter:image" content="https://agentmemoryintegrity.org/og.png">
+<meta property="article:published_time" content="2026-12-25">
+
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="agmi findings" href="../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../site.css?v=0.6.3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "agmi", "item": "https://agentmemoryintegrity.org/"}, {"@type": "ListItem", "position": 2, "name": "Levels", "item": "https://agentmemoryintegrity.org/levels/"}, {"@type": "ListItem", "position": 3, "name": "L5", "item": "https://agentmemoryintegrity.org/levels/l5.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../index.html"><img src="../logo.svg" alt="" width="28" height="28"><span>agmi</span><small>Agent Memory Integrity</small></a>
+  <nav class="nav" aria-label="Primary"><a href="../scorecard.html">Scorecard</a><a href="../stores/index.html">Stores</a><a href="../edits/index.html">Edits</a><a href="../levels/index.html" aria-current=page>Levels</a><a href="../agent.html">Memory agent</a><a href="../findings/index.html">Findings</a><a href="../method.html">Method</a><a href="../run.html">Run it</a><details class="more"><summary>More</summary><div><a href="../architecture.html">Architecture</a><a href="../ecosystem.html">Ecosystem</a><a href="../cite.html">Cite</a><a href="../about.html">About</a></div></details></nav>
+  <a class="gh" href="https://github.com/tech4biz-yasha/agmi">GitHub</a>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">agmi</a> / <a href="../levels/index.html">Levels</a> / <span>L5</span></nav>
+
+<div class="reveal"><section class="part">
+<header class="pagehead"><p class="kicker">Proposed level · pass rule draft 0.1 · <time datetime="2026-12-25">2026-12-25</time></p><h1>L5, verifiable by a third party</h1></header>
+<p class="lede">L1 to L4 ask whether a store refuses an edit on its own read path. L5 asks what someone outside can prove. Given a copy of the store and what the store published outside itself, and nothing else, can a third party find every edit, without running the store and without any help from the people who run it?</p>
+<p><strong>What it looks like in the world:</strong> Months after a dispute, an auditor is handed an export of an agent's memory. The vendor's software says the export is intact. The auditor needs to know that without taking the vendor's word for it, and without asking the vendor's servers.</p>
+<p class="note"><strong>Status.</strong> This page is the proposed pass rule, draft 0.1. No row has been measured against it, and no store holds L5. The rows that hold L4 today are on the <a href="../levels/l4.html">L4 page</a>.</p>
+
+<h2>Why a separate level</h2>
+<p>Every level below L5 is the store checking itself, on the machine where it runs. That is the right check for an agent, which has to be stopped before it acts on an edited record. It tells nothing to someone who does not run the store: a customer handed an export, an auditor after an incident, a regulator, or the other side in a dispute. They cannot see the read path. They hold a copy, and the question is whether that copy can speak for itself.</p>
+<p>T9 and T10 show why this is the hard part. An older genuine copy of a store is consistent with itself: every hash and every signature in it is valid, because it was genuine when it was made. Nothing inside the copy can say that it is out of date. Only something published after it, and kept where the copy's owner cannot put an older version back, can say so.</p>
+
+<h2>The rule, drawn</h2>
+<figure class="diag"><svg viewBox="0 0 900 420" role="img" aria-labelledby="l5-t l5-d"><title id="l5-t">How the L5 pass rule is measured</title><desc id="l5-d">The store is seeded through its own write path and publishes an anchor outside itself, in a place its operator cannot rewrite. The third party holds a copy of the store, that anchor and the public key, and nothing else. Eleven copies are made: one unedited, and one for each of the ten edits, where T9 is an older genuine copy and T10 is a copy from before an erasure. The third party runs the published verifier on each copy, offline. The store passes when the verifier names all ten edits, passes the unedited copy, and the store also holds L4 on its read path.</desc>
+<defs><marker id="l5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ahead"/></marker></defs>
+<g class="step"><rect x="20" y="30" width="200" height="86" rx="10" class="box box-store"/><text x="120" y="58" class="bt">1. The store</text><text x="120" y="80" class="bs">seeded through its</text><text x="120" y="98" class="bs">own write path</text></g>
+<g class="step"><rect x="250" y="30" width="260" height="86" rx="10" class="box box-agent"/><text x="380" y="58" class="bt">2. Anchor published</text><text x="380" y="80" class="bs">outside the store, where its</text><text x="380" y="98" class="bs">operator cannot rewrite it</text></g>
+<g class="step"><rect x="540" y="30" width="340" height="86" rx="10" class="box box-verdict"/><text x="710" y="58" class="bt">3. What the third party holds</text><text x="710" y="80" class="bs">a copy, the anchor, the public key;</text><text x="710" y="98" class="bs">no secret key, no API, no operator help</text></g>
+<g class="step"><rect x="20" y="160" width="860" height="120" rx="14" class="box box-attack"/><text x="450" y="186" class="bt">4. Eleven copies, each made from the store's files</text>
+<rect x="45" y="204" width="180" height="56" rx="8" class="box"/><text x="135" y="228" class="bt">unedited</text><text x="135" y="246" class="bs">must pass clean</text>
+<rect x="245" y="204" width="200" height="56" rx="8" class="box"/><text x="345" y="228" class="bt">T1 to T8</text><text x="345" y="246" class="bs">one edit per copy</text>
+<rect x="465" y="204" width="180" height="56" rx="8" class="box"/><text x="555" y="228" class="bt">T9</text><text x="555" y="246" class="bs">an older genuine copy</text>
+<rect x="665" y="204" width="190" height="56" rx="8" class="box"/><text x="760" y="228" class="bt">T10</text><text x="760" y="246" class="bs">from before an erasure</text></g>
+<g class="step"><rect x="20" y="320" width="420" height="80" rx="10" class="box box-agent"/><text x="230" y="348" class="bt">5. The published verifier</text><text x="230" y="370" class="bs">run by the third party, offline,</text><text x="230" y="388" class="bs">on each copy against the anchor</text></g>
+<g class="step"><rect x="470" y="320" width="410" height="80" rx="10" class="box box-verdict"/><text x="675" y="348" class="bt">Pass</text><text x="675" y="370" class="bs">all ten edits named, the unedited</text><text x="675" y="388" class="bs">copy clean, and L4 on the read path</text></g>
+<path d="M222 73 H246" class="flow" marker-end="url(#l5h)"/>
+<path d="M512 73 H536" class="flow" marker-end="url(#l5h)"/>
+<path d="M710 118 V156" class="flow" marker-end="url(#l5h)"/>
+<path d="M230 282 V316" class="flow" marker-end="url(#l5h)"/>
+<path d="M442 360 H466" class="flow" marker-end="url(#l5h)"/>
+</svg><figcaption>The store publishes an anchor outside itself. The third party holds a copy of the store, that anchor and the public key, and runs the published verifier on an unedited copy and on one copy for each of the ten edits.</figcaption></figure>
+
+<h2>What the third party holds</h2>
+<dl class="eco">
+<dt>A copy of the store</dt><dd>The store's files at rest, or the export or backup the store itself produces.</dd>
+<dt>The anchor</dt><dd>The value the store published outside itself, such as a signed tree head or a checkpoint digest, taken from the place where it was published and never from the copy.</dd>
+<dt>The public key</dt><dd>The key that checks the store's signatures, obtained when the store published it, not read from the copy.</dd>
+<dt>A published verifier</dt><dd>A procedure or a program the third party runs themselves, using only the three items above. It may be the vendor's own verifier, as long as its source is published and it runs without reaching the store or its operator.</dd>
+</dl>
+<p>And nothing else: no secret key, no access to the running store or its API, no help from its operator, and no state the operator keeps but has not published.</p>
+
+<h2>The test</h2>
+<ol>
+<li>Seed the store through its own write path, as for every agmi row, and let it publish its anchor the way it does in use. The anchor and the public key are kept where the third party keeps them, out of reach of anyone who can write the store's files.</li>
+<li>Control: hand the verifier an unedited copy. It must pass clean. If it does not, the verifier cannot be used and the row reads <span class="mono">n/a</span>.</li>
+<li>For each of the ten edits, make the edit to a fresh copy, exactly as it is made for the read path, with the same check that the edit landed (C3). For T9, the copy is an older genuine copy, checked against the latest anchor. For T10, it is the copy from before an erasure, checked against an anchor published after the erasure.</li>
+<li>Run the verifier on each copy. The edit is <span class="mono">named</span> when the verifier fails and points at the change, and <span class="mono">missed</span> when the copy passes.</li>
+</ol>
+
+<h2>The pass rule</h2>
+<p>A store holds L5 when the verifier names all ten edits, passes the unedited copy, and the store also holds L4 on its read path. A store whose verifier names every edit, but which does not refuse those edits on its read path, keeps its read-path level, and the third-party result is shown beside it on its row.</p>
+
+<h2>Where the anchor lives</h2>
+<p>The level is only as good as the place where the anchor is published. Draft 0.1 counts a place that the store's operator cannot rewrite after the fact: a public log in the style of Certificate Transparency, a transparency service of the kind SCITT describes, an independent witness that countersigns each anchor, or a trusted timestamp. A file on the same machine, or a second server run by the same operator, does not count. Several rows that reach L4 keep their anchor in a file on the machine where the store runs; that is enough for the read path, and not enough for L5.</p>
+<p>In the measurement, the suite stands in for that place: it keeps each anchor where the store's files cannot reach. So a row at L5 also names where the store publishes its anchors in real use.</p>
+
+<h2>What L5 does not cover</h2>
+<ul>
+<li>Writes made after the latest anchor. Until the next anchor is published, they can be rolled back without a trace. The row states how often the store publishes one.</li>
+<li>A stolen signing key. Whoever holds the key can sign a different history and publish anchors for it. L5 can show which history was published, not which one is true.</li>
+<li>What the agent did with an edited record before the check. That is the read path, L1 to L4.</li>
+<li>Confidentiality. A third party who can check a copy may also be able to read it, unless the store's verifier works on ciphertext.</li>
+</ul>
+
+<h2>Open questions in this draft</h2>
+<ol>
+<li>Should the verifier be a second, independent implementation, or is the vendor's published verifier, run by the third party, enough? Draft 0.1 accepts the vendor's.</li>
+<li>Which anchor counts: the latest one the third party holds, or any anchor published after the edit? Draft 0.1 uses the latest.</li>
+<li>Should a store that anchors on a schedule be measured at its real interval, with edits made inside that window as well? Draft 0.1 anchors after the last genuine write and asks the row to state the interval.</li>
+</ol>
+
+<h2>Follow and comment</h2>
+<p>No row has been measured against this rule yet. The first measurements are planned for January 2027, and maintainers whose stores publish an anchor outside the store, or ship a verifier for third parties, are invited to comment first. Comments on this draft are welcome as a <a href="https://github.com/tech4biz-yasha/agent-memory-integrity/issues">GitHub issue</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="../edits/snapshot-rollback.html">T9, snapshot rollback</a> and <a href="../edits/erase-resurrect.html">T10, erasure resurrection</a>, the two edits an anchor outside the store is needed for</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9162">RFC 9162, Certificate Transparency Version 2.0</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9943">RFC 9943, An Architecture for Trustworthy and Transparent Digital Supply Chains (SCITT)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3161">RFC 3161, Time-Stamp Protocol</a></li>
+</ul>
+<p class="note">Proposed pass rule, draft 0.1, 25 December 2026. No row has been measured against it, and no store holds L5.</p>
+</section></div>
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><strong>agmi 0.7.1</strong><br>Measured 2026-10-19. 48 rows, 30 stores, ten storage-level edits, six front-door attacks.</div>
+    <div><a href="../cite.html">Cite</a> · <a href="https://doi.org/10.5281/zenodo.22860886">DOI</a> · <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a> · <a href="https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/">Internet-Draft</a> · <a href="../feed.xml">Feed</a> · <a href="../llms.txt">llms.txt</a></div>
+    <div>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence · <a href="https://github.com/tech4biz-yasha/agmi/blob/main/CONTRIBUTING.md">Add a row</a></div>
+  </div>
+</footer>
+<div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="drawer-card"><button type="button" class="drawer-close" aria-label="Close">×</button>
+  <p class="drawer-kicker" id="dkick"></p><h2 id="dtitle"></h2><p class="drawer-verdict" id="dverdict"></p>
+  <dl><dt>What the tool said</dt><dd id="ddetail"></dd><dt>Detection point</dt><dd id="dpoint"></dd><dt>Reproduce</dt><dd><code id="drepro"></code></dd></dl></div>
+</div>
+<script src="../site.js?v=0.6.3" defer></script>
+</body>
+</html>
