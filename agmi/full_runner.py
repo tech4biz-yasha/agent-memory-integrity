@@ -284,6 +284,12 @@ def full_scorecard() -> str:
     except ImportError:
         mops_rows = []
     try:
+        import memattest  # noqa: F401
+        from agmi.adapters.memattest_log import MemattestAdapter
+        memattest_rows = [("memattest", MemattestAdapter(), None)]
+    except ImportError:
+        memattest_rows = []
+    try:
         import disensor  # noqa: F401
         from agmi.adapters.disensor_consent import DisensorConsentAdapter
         disensor_rows = [("disensor-consent", DisensorConsentAdapter(), None)]
@@ -376,6 +382,7 @@ def full_scorecard() -> str:
         *netops_rows,
         *mops_rows,
         *disensor_rows,
+        *memattest_rows,
         *atmem_rows,
         *surgical_devops_rows,
         *recallspection_rows,

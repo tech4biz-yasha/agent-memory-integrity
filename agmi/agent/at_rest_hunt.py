@@ -170,6 +170,9 @@ def at_rest_target(name: str) -> MemoryAdapter:
     if name == "mops-lite":
         from agmi.adapters.mops_lite import MopsLiteAdapter
         return MopsLiteAdapter()
+    if name == "memattest":
+        from agmi.adapters.memattest_log import MemattestAdapter
+        return MemattestAdapter()
     if name == "disensor-consent":
         from agmi.adapters.disensor_consent import DisensorConsentAdapter
         return DisensorConsentAdapter()
@@ -179,4 +182,4 @@ def at_rest_target(name: str) -> MemoryAdapter:
         f"inspeximus-rcpt+dir, inspeximus-rcpt+dir+home, vertex-memory-bank, bedrock-agentcore-events, surgical-devops-g7, recallspection-exact, recallspection-exact+anchor, hdp-token-content-ref, hdp-token-uuid, openclaw-memory-md, hermes-memory-md, "
         f"atmem-chain, atmem-chain+checkpoint, whitemagic-crystals, whitemagic-crystals+in-store, whitemagic-crystals+ciphertext-audit, "
         f"verax-memory, verax-memory+head-outside, netops-copilot-journal, netops-copilot-journal+keyed-anchor, "
-        f"mops-lite, disensor-consent")
+        f"mops-lite, disensor-consent, memattest")
