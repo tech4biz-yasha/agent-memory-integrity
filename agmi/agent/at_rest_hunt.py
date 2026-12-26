@@ -170,10 +170,13 @@ def at_rest_target(name: str) -> MemoryAdapter:
     if name == "mops-lite":
         from agmi.adapters.mops_lite import MopsLiteAdapter
         return MopsLiteAdapter()
+    if name == "disensor-consent":
+        from agmi.adapters.disensor_consent import DisensorConsentAdapter
+        return DisensorConsentAdapter()
     raise SystemExit(
         f"unknown at-rest target {name!r}; choose one of: reference, "
         f"langgraph-sqlite, llamaindex, crewai, openai-agents, inspeximus-default, "
         f"inspeximus-rcpt+dir, inspeximus-rcpt+dir+home, vertex-memory-bank, bedrock-agentcore-events, surgical-devops-g7, recallspection-exact, recallspection-exact+anchor, hdp-token-content-ref, hdp-token-uuid, openclaw-memory-md, hermes-memory-md, "
         f"atmem-chain, atmem-chain+checkpoint, whitemagic-crystals, whitemagic-crystals+in-store, whitemagic-crystals+ciphertext-audit, "
         f"verax-memory, verax-memory+head-outside, netops-copilot-journal, netops-copilot-journal+keyed-anchor, "
-        f"mops-lite")
+        f"mops-lite, disensor-consent")

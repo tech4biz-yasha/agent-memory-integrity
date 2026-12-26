@@ -85,6 +85,8 @@ MAINTAINER_SUBMITTED = {
                        "reviewed and approved by the Recallspection maintainer before publication"),
     "HDP": (["hdp-token-content-ref", "hdp-token-uuid"],
             "reviewed with the HDP maintainer and corrected before publication"),
+    "disensor": (["disensor-consent"],
+                 "description of disensor checked by its author and corrected before publication"),
     "Verax": (["verax-memory", "verax-memory+head-outside"],
               "adapter and rows by the Verax author, pull request #15"),
     "NetOps Copilot": (["netops-copilot-journal", "netops-copilot-journal+keyed-anchor"],
@@ -215,7 +217,7 @@ def build() -> dict:
 
     record = {
         "record": "agmi submission to W3C Agent Conformance and Benchmarking CG",
-        "record_version": "1.4",
+        "record_version": "1.5",
         "changes": [
             "1.0: first record, built at e22196c",
             "1.1: verifier compares every derived field (af7669b); printed totals state "
@@ -230,6 +232,8 @@ def build() -> dict:
             "1.4: results file re-pinned with the MOPS-Lite 0.1.1 row and the Agent Memory "
             "Runtime Baseline v6 rows; the three rule texts taken from docstrings are read with "
             "inspect.cleandoc, so the record builds the same on Python 3.11, 3.12 and 3.13",
+            "1.5: results file re-pinned with the disensor 0.19.0 row, which exposure lists with "
+            "the rows whose maintainer or author took part before publication",
         ],
         "intake_criteria": "v2.1, the text attached to public-agent-conformance list message "
                            "0124 (October 2026); v2 was message 0067",

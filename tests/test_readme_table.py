@@ -77,6 +77,8 @@ ROWS = {
         "whitemagic-crystals+ciphertext-audit",
     "MOPS-Lite, default `LocalJSONStore`, StateHash checked on retrieval, read path":
         "mops-lite",
+    "disensor owner consents, `~/.disensor/reviewers.json` read through `has_consent`, read path":
+        "disensor-consent",
 }
 
 

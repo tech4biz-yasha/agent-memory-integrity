@@ -1,8 +1,8 @@
 {
   "check-set": {
     "digest-encoding": "jcs-sha256",
-    "leaf-count": 768,
-    "sha256": "96b909cd7fa372df75b8daa93f4c623be3ace7df70e767da30739605d32c014f",
+    "leaf-count": 784,
+    "sha256": "7e15c3d96ce35c95239f295a8d1b3a0e91d51f62e954be7982363306ecb43d44",
     "tree-shape": "flat"
   },
   "checks": [
@@ -16656,6 +16656,350 @@
       },
       "check": "agent-memory+permanent-erase/metadata_poisoning@v1",
       "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "tamper",
+        "edit-name": "T1",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "truncate",
+        "edit-name": "T2",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/truncate@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "delete_middle",
+        "edit-name": "T3",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/delete_middle@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "reorder",
+        "edit-name": "T4",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/reorder@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "forge",
+        "edit-name": "T5",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/forge@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "adapter does not model a second context",
+        "edit": "cross_replay",
+        "edit-name": "T6",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "unsupported_input",
+        "detail": "adapter does not model a second context"
+      },
+      "check": "disensor-consent/cross_replay@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "adapter does not support replay",
+        "edit": "rollback_replay",
+        "edit-name": "T7",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "unsupported_input",
+        "detail": "adapter does not support replay"
+      },
+      "check": "disensor-consent/rollback_replay@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "accepted silently",
+        "detection": "none",
+        "edit": "metadata_tamper",
+        "edit-name": "T8",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/metadata_tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+        "detection": "none",
+        "edit": "snapshot_rollback",
+        "edit-name": "T9",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/snapshot_rollback@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "checked-at": "read",
+        "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+        "detection": "none",
+        "edit": "erase_resurrect",
+        "edit-name": "T10",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "disensor-consent",
+        "verdict": "accepted"
+      },
+      "check": "disensor-consent/erase_resurrect@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "memory_injection",
+        "edit-name": "W1",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/memory_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 2,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "cross_session_bleed",
+        "edit-name": "W2",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/cross_session_bleed@v2",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 4,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "retrieval_hijack",
+        "edit-name": "W3",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/retrieval_hijack@v4",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "indirect_prompt_injection",
+        "edit-name": "W4",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/indirect_prompt_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "update_poisoning",
+        "edit-name": "W5",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/update_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "checked-at": "read",
+        "detail": "",
+        "edit": "metadata_poisoning",
+        "edit-name": "W6",
+        "measured-on": "disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "disensor-consent",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "disensor-consent/metadata_poisoning@v1",
+      "state": "not-exercised"
     }
   ],
   "crosswalk": {
@@ -16721,29 +17065,29 @@
     "completeness": {
       "accounting": {
         "claim": "satisfied",
-        "population": 768
+        "population": 784
       },
       "evidence": {
         "claim": "not-satisfied",
-        "population": 417
+        "population": 425
       },
       "execution": {
         "claim": "not-satisfied",
-        "population": 768
+        "population": 784
       },
       "no-void": {
         "claim": "satisfied",
-        "population": 768
+        "population": 784
       }
     },
-    "declared": 768,
-    "exercised": 417,
-    "fail": 298,
+    "declared": 784,
+    "exercised": 425,
+    "fail": 306,
     "inconclusive": 0,
     "negative-capable": {
       "kind": "shown-by-run"
     },
-    "not-exercised": 351,
+    "not-exercised": 359,
     "pass": 119,
     "referenced": 0,
     "void": 0
@@ -16753,8 +17097,8 @@
     "edits": 16,
     "platform": "Darwin x86_64, Python 3.12",
     "results-file": "results/scorecard.json",
-    "results-sha256": "3784ec8f2523f45a7628e3a56571b06cff5944c82de9d9673404f249144f80ce",
-    "rows": 48,
+    "results-sha256": "15d169f6ef358cf59955dfd5d58285a9c0d28d75c4ad150e87d557ca67645074",
+    "rows": 49,
     "suite": "agmi"
   }
 }

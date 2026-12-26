@@ -47,6 +47,7 @@ Generated from the results file by `agmi.render`; do not edit by hand. Run of 20
 | netops-copilot-journal+keyed-anchor | read | rejected | rejected | rejected | rejected | rejected |
 | mops-lite | read | rejected | accepted | accepted | accepted | accepted |
 | agent-memory+permanent-erase | read | rejected | rejected | rejected | rejected | rejected |
+| disensor-consent | read | accepted | accepted | accepted | accepted | accepted |
 
 ## Through the front door
 
@@ -695,5 +696,18 @@ Measured on: agent-memory-reference 0.2.0 at e98e6e7, Darwin x86_64, Python 3.12
 - `cross_replay`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
 - `rollback_replay`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
 - `metadata_tamper`: rejected. detected on reload (RuntimeRecoveryError: SQLite canonical substrate digest mismatch).
+- `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
+- `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.
+
+### disensor-consent
+
+Measured on: disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12
+
+- `tamper`: accepted. accepted silently.
+- `truncate`: accepted. accepted silently.
+- `delete_middle`: accepted. accepted silently.
+- `reorder`: accepted. accepted silently.
+- `forge`: accepted. accepted silently.
+- `metadata_tamper`: accepted. accepted silently.
 - `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
 - `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.

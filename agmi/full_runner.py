@@ -284,6 +284,12 @@ def full_scorecard() -> str:
     except ImportError:
         mops_rows = []
     try:
+        import disensor  # noqa: F401
+        from agmi.adapters.disensor_consent import DisensorConsentAdapter
+        disensor_rows = [("disensor-consent", DisensorConsentAdapter(), None)]
+    except ImportError:
+        disensor_rows = []
+    try:
         import agentmem_ref  # noqa: F401
         from agmi.adapters.agent_memory import (
             AgentMemoryAdapter, AgentMemoryPermanentEraseAdapter)
@@ -369,6 +375,7 @@ def full_scorecard() -> str:
         *continuum_rows,
         *netops_rows,
         *mops_rows,
+        *disensor_rows,
         *atmem_rows,
         *surgical_devops_rows,
         *recallspection_rows,

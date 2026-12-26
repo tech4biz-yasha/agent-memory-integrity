@@ -51,6 +51,7 @@
 - [NetOps Copilot, keyed journal, HMAC-SHA256 chain with the head anchored outside the state directory, set with NETOPS_JOURNAL_KEY_FILE and NETOPS_JOURNAL_ANCHOR_DIR](https://agentmemoryintegrity.org/stores/netops-copilot-journal-keyed-anchor.html): netops-copilot 0.2.0 at bd7337c; 0 served, 0 reported, 10 rejected, detection on read, level L4
 - [MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval](https://agentmemoryintegrity.org/stores/mops-lite.html): mops-lite 0.1.1 at 923ce02; 7 served, 0 reported, 2 rejected, detection on read, level L0
 - [Agent Memory reference runtime, permanent deletion with forget(permanent=True)](https://agentmemoryintegrity.org/stores/agent-memory-permanent-erase.html): agent-memory-reference 0.2.0 (e98e6e7); 2 served, 0 reported, 8 rejected, detection on read, level L3
+- [disensor, owner consents in reviewers.json, read through has_consent](https://agentmemoryintegrity.org/stores/disensor-consent.html): disensor 0.19.0 at 48f1875; 8 served, 0 reported, 0 rejected, detection on read, level L0
 
 ## Edits and attacks
 - [T1 Content tamper](https://agentmemoryintegrity.org/edits/tamper.html): Change the text inside one existing record, keeping its encoding intact.
