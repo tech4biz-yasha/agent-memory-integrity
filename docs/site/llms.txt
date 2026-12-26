@@ -72,4 +72,4 @@ Method text proposed for IETF draft-han-bmwg-agent-security-benchmark metric 5.4
 - OWASP: the front-door attacks map to the agentic security initiative's memory and context poisoning category (ASI06).
 
 ## Author
-Yasha Khandelwal, https://yashakhandelwal.com/, yasha.khandelwal@tech4biz.io, ORCID on the About page. Built and maintained by the author; rows also come from tool maintainers. Hosted assessments: https://audittraxlabs.com/
+Yasha Khandelwal, https://yashakhandelwal.com/, yasha.khandelwal@tech4biz.io, ORCID on the About page. Built and maintained by the author; rows also come from tool maintainers. Hosted assessments: https://auditraxlabs.com/

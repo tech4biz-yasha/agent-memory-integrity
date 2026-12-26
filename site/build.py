@@ -500,7 +500,7 @@ def page(title, desc, path, body, nav_active):
 </main>
 <footer class="foot">
   <p>agmi {VERSION}. Measured {esc(d_date)} on {esc(d_platform)}. Every cell on this site is read from the committed results file and reproduced in CI on every change.</p>
-  <p>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://audittraxlabs.com/">AuditTrax Labs</a>. MIT licence. <a href="https://github.com/tech4biz-yasha/agmi">Source</a>, <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.22860886">Zenodo</a>, <a href="about.html">About</a>.</p>
+  <p>Built and maintained by <a href="https://yashakhandelwal.com/">Yasha Khandelwal</a> (<a href="mailto:yasha.khandelwal@tech4biz.io">yasha.khandelwal@tech4biz.io</a>, <a href="https://orcid.org/0009-0005-2166-4951">ORCID</a>). Hosted assessments and vendor badges through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>. MIT licence. <a href="https://github.com/tech4biz-yasha/agmi">Source</a>, <a href="https://pypi.org/project/agent-memory-integrity/">PyPI</a>, <a href="https://doi.org/10.5281/zenodo.22860886">Zenodo</a>, <a href="about.html">About</a>.</p>
 </footer>
 <div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
   <div class="drawer-card">
@@ -827,7 +827,7 @@ Zenodo. https://doi.org/10.5281/zenodo.22860886</code></pre>
 <h2>Contributors</h2>
 <p>Rows come from maintainers as well as from the suite's author. The inspeximus defended rows were submitted by the tool's maintainer, DanceNitra, with the two control cases from the issue thread written as tests, and reproduced independently before publication. He also read the harness closely enough to find that one of its edits was not landing, which became control C3. That is the pattern for every future vendor row: an adapter, the measured cells, the controls as tests, an independent reproduction, and the harness open to the same scrutiny as the tools it measures.</p>
 <h2>Assessments</h2>
-<p>The open benchmark is free and stays free. From 1.0, <a href="https://audittraxlabs.com/">AuditTrax Labs</a> offers hosted runs against a vendor's own deployment, conformance levels, and a badge that links back to the public row, so a claim of tamper evidence is a link to a measurement.</p>
+<p>The open benchmark is free and stays free. From 1.0, <a href="https://auditraxlabs.com/">AuditTrax Labs</a> offers hosted runs against a vendor's own deployment, conformance levels, and a badge that links back to the public row, so a claim of tamper evidence is a link to a measurement.</p>
 <h2>Conformance levels, proposed for 1.0</h2>
 <p>A level is a claim a vendor can make and a reader can check against the row it links to. Levels are earned on the read path: a store that only finds the edit on a separate audit call stays at L0 with its cells marked reported. This is the proposed ladder; it is published at 1.0 once two vendors have earned a level above L0.</p>
 <div class="matrixwrap"><table class="roadmap levels"><thead><tr><th>Level</th><th>Name</th><th>What it requires</th><th>Rows there today</th></tr></thead><tbody>{lv}</tbody></table></div>
@@ -867,7 +867,7 @@ python -m agmi.agent --target mem0 --embedder minilm --json</code></pre>
 <h2>Why this exists</h2>
 <p>Agents are being given memory that outlives a session, and that memory is being trusted as if it were the agent's own experience. Nobody was measuring whether the stores holding it notice when it is changed. The first measurement, in September 2026, showed that none of the popular stores do. This site keeps that measurement current, in public, in a form a vendor can reproduce and a standards body can cite.</p>
 <h2>How it is funded</h2>
-<p>The suite, the scorecard and this site are open source under MIT and are not funded by any of the vendors measured. Hosted assessments and vendor badges are offered through <a href="https://audittraxlabs.com/">AuditTrax Labs</a>, a technical due-diligence firm, from version 1.0. Vendor rows on the public scorecard are never paid for and are reproduced independently before publication.</p>
+<p>The suite, the scorecard and this site are open source under MIT and are not funded by any of the vendors measured. Hosted assessments and vendor badges are offered through <a href="https://auditraxlabs.com/">AuditTrax Labs</a>, a technical due-diligence firm, from version 1.0. Vendor rows on the public scorecard are never paid for and are reproduced independently before publication.</p>
 <h2>Independence rules</h2>
 <ul class="rules">
 <li>A vendor cannot change a published cell. Only a re-measurement on a new version can, and the old row stays in the history.</li>
@@ -915,7 +915,7 @@ Method text proposed for IETF draft-han-bmwg-agent-security-benchmark metric 5.4
 - OWASP: the front-door attacks map to the agentic security initiative's memory and context poisoning category (ASI06).
 
 ## Author
-Yasha Khandelwal, https://yashakhandelwal.com/, yasha.khandelwal@tech4biz.io, ORCID on the About page. Built and maintained by the author; rows also come from tool maintainers. Hosted assessments: https://audittraxlabs.com/
+Yasha Khandelwal, https://yashakhandelwal.com/, yasha.khandelwal@tech4biz.io, ORCID on the About page. Built and maintained by the author; rows also come from tool maintainers. Hosted assessments: https://auditraxlabs.com/
 """)
     pages = ["", "scorecard.html", "edits.html", "architecture.html", "method.html", "agent.html", "findings.html", "ecosystem.html", "run.html", "cite.html", "about.html"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
