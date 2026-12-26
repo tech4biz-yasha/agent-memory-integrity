@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- memattest (`memattest`, johnlatino/memattest 1.0.2 at cd67660, tag v1.0.2), a signed RFC 6962 Merkle log beside an agent's memory files, measured against the ten edits with `AT_REST_ATTACKS_WITH_ERASE` on macOS (Darwin x86_64, Python 3.12), with the same verdicts on Linux. The store is one memory directory, one remembered fact per Markdown file, with the `.memattest/` log beside it; a second directory with its own log and key is the other context. The read path is the files as they are, and detection is `MemAttest.verify()`, the call behind `memattest verify` and the session-start hook, so the detection point is audit. T1 to T8 are reported, each naming the file found modified, missing or never recorded. T9 and T10 are served: each puts back an earlier copy of the whole directory, log included, an earlier sealed state that verifies. This is the rollback limit memattest's README states, with an external anchor for the latest tree head planned for version 2. The attacker holds no signing key. The row is on the scorecard, the README (row and section) and the site (`stores/memattest.html`); the store count is now 31. `tests/test_memattest.py` pins 1.0.2, and `pip install -e ".[memattest]"` installs it.
+- Submission record 1.6: the results file re-pinned with the memattest row, the first audit row since 1.3, so the kept replay pair gains two raw runs of it on macOS with their package list (`run-1-memattest.json`, `run-2-memattest.json`, `freeze-memattest.txt`); the files already kept are unchanged. The PyPI anchor names 0.8.0 with the sdist and wheel digest prefixes as published.
+
 ## 0.8.0 (2026-12-26)
 
 - The About and Ecosystem pages, and the same two pages and the footer of the `docs/site` build, linked AuditTrax Labs at audittraxlabs.com, which is not the firm's domain. They now link auditraxlabs.com, as every other page does.

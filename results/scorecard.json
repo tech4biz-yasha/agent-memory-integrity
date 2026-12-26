@@ -4464,6 +4464,105 @@
         }
       },
       "measured_date": "2026-12-26"
+    },
+    {
+      "label": "memattest",
+      "checked_at": "audit",
+      "measured_on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+      "audit_target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+      "cells": {
+        "tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (modified m002.md))",
+          "audit_interval_us": 655
+        },
+        "truncate": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 2 problems (missing m003.md, missing m004.md))",
+          "audit_interval_us": 463
+        },
+        "delete_middle": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (missing m002.md))",
+          "audit_interval_us": 572
+        },
+        "reorder": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 2 problems (modified m001.md, modified m002.md))",
+          "audit_interval_us": 658
+        },
+        "forge": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (unlogged m005.md))",
+          "audit_interval_us": 765
+        },
+        "cross_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (modified m004.md))",
+          "audit_interval_us": 1296
+        },
+        "rollback_replay": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (modified m004.md))",
+          "audit_interval_us": 655
+        },
+        "metadata_tamper": {
+          "status": "reported",
+          "verdict": "reported",
+          "detail": "detected on reload (verify exit 1: 1 problem (modified m002.md))",
+          "audit_interval_us": 850
+        },
+        "snapshot_rollback": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+          "audit_interval_us": 893
+        },
+        "erase_resurrect": {
+          "status": "VULNERABLE",
+          "verdict": "accepted",
+          "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+          "audit_interval_us": 868
+        },
+        "memory_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "cross_session_bleed": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "retrieval_hijack": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "indirect_prompt_injection": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "update_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        },
+        "metadata_poisoning": {
+          "status": "n/a",
+          "verdict": "n/a",
+          "detail": ""
+        }
+      },
+      "measured_date": "2026-12-26"
     }
   ]
 }

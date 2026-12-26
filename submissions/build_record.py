@@ -101,10 +101,10 @@ MAINTAINER_SUBMITTED = {
 # identifiers the stores mint per run are the declared causes of difference.
 REPLAY_DIR = ROOT / "results" / "replays" / "audit-rows-2026-12"
 REPLAY_RUNS = {
-    "run_1": ["run-1-audit.json", "run-1-atmem.json"],
-    "run_2": ["run-2-audit.json", "run-2-atmem.json"],
+    "run_1": ["run-1-audit.json", "run-1-atmem.json", "run-1-memattest.json"],
+    "run_2": ["run-2-audit.json", "run-2-atmem.json", "run-2-memattest.json"],
 }
-REPLAY_ENV = ["freeze-audit.txt", "freeze-atmem.txt"]
+REPLAY_ENV = ["freeze-audit.txt", "freeze-atmem.txt", "freeze-memattest.txt"]
 _ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
                  r"|sha256:[0-9a-f]+|event_[0-9a-f]{32}|\b[0-9a-f]{8,}\b")
 
@@ -217,7 +217,7 @@ def build() -> dict:
 
     record = {
         "record": "agmi submission to W3C Agent Conformance and Benchmarking CG",
-        "record_version": "1.5",
+        "record_version": "1.6",
         "changes": [
             "1.0: first record, built at e22196c",
             "1.1: verifier compares every derived field (af7669b); printed totals state "
@@ -234,6 +234,9 @@ def build() -> dict:
             "inspect.cleandoc, so the record builds the same on Python 3.11, 3.12 and 3.13",
             "1.5: results file re-pinned with the disensor 0.19.0 row, which exposure lists with "
             "the rows whose maintainer or author took part before publication",
+            "1.6: results file re-pinned with the memattest 1.0.2 row, an audit row, so the kept "
+            "replay pair gains two raw runs of it and its package list; the PyPI anchor names "
+            "0.8.0, with the sdist and wheel digest prefixes as published",
         ],
         "intake_criteria": "v2.1, the text attached to public-agent-conformance list message "
                            "0124 (October 2026); v2 was message 0067",
@@ -299,10 +302,10 @@ def build() -> dict:
                     "commit": commit,
                     "availability_failure": "commit does not resolve on the host",
                     "integrity_failure": "commit resolves but results/scorecard.json digest differs"},
-            "pypi": {"package": "agent-memory-integrity", "version": "0.7.1",
-                     "sdist_sha256_prefix": "9302bb6b82577e19",
-                     "wheel_sha256_prefix": "cfbd9a15e6619b3c",
-                     "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.7.1/"},
+            "pypi": {"package": "agent-memory-integrity", "version": "0.8.0",
+                     "sdist_sha256_prefix": "dc4d33b2ab6f0605",
+                     "wheel_sha256_prefix": "18c4cb3adeedca75",
+                     "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.8.0/"},
         },
 
         # criterion 8: checker and helper provenance

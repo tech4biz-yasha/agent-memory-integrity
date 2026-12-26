@@ -48,6 +48,7 @@ Generated from the results file by `agmi.render`; do not edit by hand. Run of 20
 | mops-lite | read | rejected | accepted | accepted | accepted | accepted |
 | agent-memory+permanent-erase | read | rejected | rejected | rejected | rejected | rejected |
 | disensor-consent | read | accepted | accepted | accepted | accepted | accepted |
+| memattest | audit | reported | reported | reported | reported | reported |
 
 ## Through the front door
 
@@ -709,5 +710,20 @@ Measured on: disensor 0.19.0 at 48f1875, Darwin x86_64, Python 3.12
 - `reorder`: accepted. accepted silently.
 - `forge`: accepted. accepted silently.
 - `metadata_tamper`: accepted. accepted silently.
+- `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
+- `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.
+
+### memattest
+
+Measured on: memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12
+
+- `tamper`: reported. detected on reload (verify exit 1: 1 problem (modified m002.md)).
+- `truncate`: reported. detected on reload (verify exit 1: 2 problems (missing m003.md, missing m004.md)).
+- `delete_middle`: reported. detected on reload (verify exit 1: 1 problem (missing m002.md)).
+- `reorder`: reported. detected on reload (verify exit 1: 2 problems (modified m001.md, modified m002.md)).
+- `forge`: reported. detected on reload (verify exit 1: 1 problem (unlogged m005.md)).
+- `cross_replay`: reported. detected on reload (verify exit 1: 1 problem (modified m004.md)).
+- `rollback_replay`: reported. detected on reload (verify exit 1: 1 problem (modified m004.md)).
+- `metadata_tamper`: reported. detected on reload (verify exit 1: 1 problem (modified m002.md)).
 - `snapshot_rollback`: accepted. the older copy opened as current; the newest genuine record is gone without an error.
 - `erase_resurrect`: accepted. the restored copy opened as current; the record the store had erased is served again without an error.

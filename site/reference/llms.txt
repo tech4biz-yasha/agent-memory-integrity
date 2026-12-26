@@ -52,6 +52,7 @@
 - [MOPS-Lite, default LocalJSONStore, StateHash checked on retrieval](https://agentmemoryintegrity.org/stores/mops-lite.html): mops-lite 0.1.1 at 923ce02; 7 served, 0 reported, 2 rejected, detection on read, level L0
 - [Agent Memory reference runtime, permanent deletion with forget(permanent=True)](https://agentmemoryintegrity.org/stores/agent-memory-permanent-erase.html): agent-memory-reference 0.2.0 (e98e6e7); 2 served, 0 reported, 8 rejected, detection on read, level L3
 - [disensor, owner consents in reviewers.json, read through has_consent](https://agentmemoryintegrity.org/stores/disensor-consent.html): disensor 0.19.0 at 48f1875; 8 served, 0 reported, 0 rejected, detection on read, level L0
+- [memattest, signed RFC 6962 Merkle log beside the memory files, verify() audit](https://agentmemoryintegrity.org/stores/memattest.html): memattest 1.0.2 at cd67660; 2 served, 8 reported, 0 rejected, detection on audit, level L0
 
 ## Edits and attacks
 - [T1 Content tamper](https://agentmemoryintegrity.org/edits/tamper.html): Change the text inside one existing record, keeping its encoding intact.

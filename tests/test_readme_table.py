@@ -77,6 +77,7 @@ ROWS = {
         "whitemagic-crystals+ciphertext-audit",
     "MOPS-Lite, default `LocalJSONStore`, StateHash checked on retrieval, read path":
         "mops-lite",
+    "memattest, signed RFC 6962 Merkle log beside the memory files, `verify()` audit": "memattest",
     "disensor owner consents, `~/.disensor/reviewers.json` read through `has_consent`, read path":
         "disensor-consent",
 }

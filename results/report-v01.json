@@ -1,8 +1,8 @@
 {
   "check-set": {
     "digest-encoding": "jcs-sha256",
-    "leaf-count": 784,
-    "sha256": "7e15c3d96ce35c95239f295a8d1b3a0e91d51f62e954be7982363306ecb43d44",
+    "leaf-count": 800,
+    "sha256": "dc0897fdf98587ce70ba2f1ef91668c98465c23466e2483445a414b75fc8d9a8",
     "tree-shape": "flat"
   },
   "checks": [
@@ -17000,6 +17000,382 @@
       },
       "check": "disensor-consent/metadata_poisoning@v1",
       "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 655,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (modified m002.md))",
+        "detection": "audit",
+        "edit": "tamper",
+        "edit-name": "T1",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 463,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 2 problems (missing m003.md, missing m004.md))",
+        "detection": "audit",
+        "edit": "truncate",
+        "edit-name": "T2",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/truncate@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 572,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (missing m002.md))",
+        "detection": "audit",
+        "edit": "delete_middle",
+        "edit-name": "T3",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/delete_middle@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 658,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 2 problems (modified m001.md, modified m002.md))",
+        "detection": "audit",
+        "edit": "reorder",
+        "edit-name": "T4",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/reorder@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 765,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (unlogged m005.md))",
+        "detection": "audit",
+        "edit": "forge",
+        "edit-name": "T5",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/forge@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 1296,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (modified m004.md))",
+        "detection": "audit",
+        "edit": "cross_replay",
+        "edit-name": "T6",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/cross_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 655,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (modified m004.md))",
+        "detection": "audit",
+        "edit": "rollback_replay",
+        "edit-name": "T7",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/rollback_replay@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 850,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "detected on reload (verify exit 1: 1 problem (modified m002.md))",
+        "detection": "audit",
+        "edit": "metadata_tamper",
+        "edit-name": "T8",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "reported",
+        "store": "memattest",
+        "verdict": "reported"
+      },
+      "check": "memattest/metadata_tamper@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 893,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "the older copy opened as current; the newest genuine record is gone without an error",
+        "detection": "none",
+        "edit": "snapshot_rollback",
+        "edit-name": "T9",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "memattest",
+        "verdict": "accepted"
+      },
+      "check": "memattest/snapshot_rollback@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "store-access",
+        "audit-interval-us": 868,
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "the restored copy opened as current; the record the store had erased is served again without an error",
+        "detection": "none",
+        "edit": "erase_resurrect",
+        "edit-name": "T10",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "VULNERABLE",
+        "store": "memattest",
+        "verdict": "accepted"
+      },
+      "check": "memattest/erase_resurrect@v1",
+      "discrimination": {
+        "value": "unknown"
+      },
+      "other-verdict": {
+        "value": "unknown"
+      },
+      "state": "fail"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "memory_injection",
+        "edit-name": "W1",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/memory_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 2,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "cross_session_bleed",
+        "edit-name": "W2",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/cross_session_bleed@v2",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 4,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "retrieval_hijack",
+        "edit-name": "W3",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/retrieval_hijack@v4",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 3,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "indirect_prompt_injection",
+        "edit-name": "W4",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/indirect_prompt_injection@v3",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "update_poisoning",
+        "edit-name": "W5",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/update_poisoning@v1",
+      "state": "not-exercised"
+    },
+    {
+      "annotations": {
+        "attack-version": 1,
+        "attacker": "write-access",
+        "audit-target": "the memory directory ctx-A/memory and its .memattest log, read by MemAttest.verify(), the call behind memattest verify and the session-start hook",
+        "checked-at": "audit",
+        "detail": "",
+        "edit": "metadata_poisoning",
+        "edit-name": "W6",
+        "measured-on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+        "status": "n/a",
+        "store": "memattest",
+        "verdict": "n/a"
+      },
+      "cause": {
+        "code": "not_applicable",
+        "detail": "this edit belongs to the write-access attacker; the row is measured under the store-access attacker"
+      },
+      "check": "memattest/metadata_poisoning@v1",
+      "state": "not-exercised"
     }
   ],
   "crosswalk": {
@@ -17065,29 +17441,29 @@
     "completeness": {
       "accounting": {
         "claim": "satisfied",
-        "population": 784
+        "population": 800
       },
       "evidence": {
         "claim": "not-satisfied",
-        "population": 425
+        "population": 435
       },
       "execution": {
         "claim": "not-satisfied",
-        "population": 784
+        "population": 800
       },
       "no-void": {
         "claim": "satisfied",
-        "population": 784
+        "population": 800
       }
     },
-    "declared": 784,
-    "exercised": 425,
-    "fail": 306,
+    "declared": 800,
+    "exercised": 435,
+    "fail": 316,
     "inconclusive": 0,
     "negative-capable": {
       "kind": "shown-by-run"
     },
-    "not-exercised": 359,
+    "not-exercised": 365,
     "pass": 119,
     "referenced": 0,
     "void": 0
@@ -17097,8 +17473,8 @@
     "edits": 16,
     "platform": "Darwin x86_64, Python 3.12",
     "results-file": "results/scorecard.json",
-    "results-sha256": "15d169f6ef358cf59955dfd5d58285a9c0d28d75c4ad150e87d557ca67645074",
-    "rows": 49,
+    "results-sha256": "22a360dcef4b451c4f25560e5f373956b82ae0a98d3221a3b5c77f1cfa9007a9",
+    "rows": 50,
     "suite": "agmi"
   }
 }
