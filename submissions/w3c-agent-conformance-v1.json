@@ -1,13 +1,14 @@
 {
  "record": "agmi submission to W3C Agent Conformance and Benchmarking CG",
- "record_version": "1.5",
+ "record_version": "1.6",
  "changes": [
   "1.0: first record, built at e22196c",
   "1.1: verifier compares every derived field (af7669b); printed totals state per total whether a recount exists and agrees",
   "1.2: results file re-pinned after the T10 erase_resurrect edit was added and measured (7f48efc); the same results file is also published as a v0.1 per-check report, results/report-v01.json, held to it in CI",
   "1.3: read against criteria v2.1 (0124); per-row counts cover all ten edits, T10 included; scope states what the record leaves open; replay stability keeps two raw runs of the audit rows and declares why their bytes differ; exposure lists every maintainer-submitted row and gives the counts with and without them",
   "1.4: results file re-pinned with the MOPS-Lite 0.1.1 row and the Agent Memory Runtime Baseline v6 rows; the three rule texts taken from docstrings are read with inspect.cleandoc, so the record builds the same on Python 3.11, 3.12 and 3.13",
-  "1.5: results file re-pinned with the disensor 0.19.0 row, which exposure lists with the rows whose maintainer or author took part before publication"
+  "1.5: results file re-pinned with the disensor 0.19.0 row, which exposure lists with the rows whose maintainer or author took part before publication",
+  "1.6: results file re-pinned with the memattest 1.0.2 row, an audit row, so the kept replay pair gains two raw runs of it and its package list; the PyPI anchor names 0.8.0, with the sdist and wheel digest prefixes as published"
  ],
  "intake_criteria": "v2.1, the text attached to public-agent-conformance list message 0124 (October 2026); v2 was message 0067",
  "submitter": {
@@ -24,18 +25,18 @@
   "results_file": {
    "path": "results/scorecard.json",
    "alg": "sha-256",
-   "value": "15d169f6ef358cf59955dfd5d58285a9c0d28d75c4ad150e87d557ca67645074",
+   "value": "22a360dcef4b451c4f25560e5f373956b82ae0a98d3221a3b5c77f1cfa9007a9",
    "input": "exact file bytes"
   },
   "corpus_digest": {
    "alg": "sha-256",
-   "value": "47645e576578ad5e87237fe8dbba52dd5ab89acdee7ec75006274982743cd02d",
+   "value": "81bae459c2cd2e80aaa509b5f9b6c0491b22b12ad7ea0451e9e8614b44a7ef39",
    "input": "JCS({results_file digest, sorted manifest of row digests})"
   }
  },
  "admitted_population": {
   "description": "every row in results/scorecard.json at the pinned commit",
-  "count": 49,
+  "count": 50,
   "manifest": [
    {
     "id": "acrf-memory-guard",
@@ -502,6 +503,22 @@
     }
    },
    {
+    "id": "memattest",
+    "digest": {
+     "alg": "sha-256",
+     "input": "JCS(row object)",
+     "value": "abeaf5b9b691d084ccd0735c48131a852e144627f8924aec80903b93c3472526"
+    },
+    "measured_on": "memattest 1.0.2 at cd67660, Darwin x86_64, Python 3.12",
+    "detection_point": "audit",
+    "verdicts": {
+     "accepted": 2,
+     "rejected": 0,
+     "reported": 8,
+     "n/a": 0
+    }
+   },
+   {
     "id": "memory-blackbox-md",
     "digest": {
      "alg": "sha-256",
@@ -831,7 +848,7 @@
  },
  "selector": {
   "expression": "rows[*].label",
-  "matched": 49,
+  "matched": 50,
   "rejection_grounds": [
    "selector-matched-zero",
    "selector-matched-multiple"
@@ -1014,6 +1031,12 @@
     "reported": 0,
     "n/a": 0
    },
+   "memattest": {
+    "accepted": 2,
+    "rejected": 0,
+    "reported": 8,
+    "n/a": 0
+   },
    "memory-blackbox-md": {
     "accepted": 0,
     "rejected": 0,
@@ -1137,12 +1160,12 @@
   },
   "printed_totals": {
    "rows": {
-    "value": 49,
+    "value": 50,
     "source": "results/scorecard.json row count as printed on docs/scorecard.md",
     "recount_agrees": true
    },
    "stores_measured_badge": {
-    "value": 30,
+    "value": 31,
     "source": "README.md badge",
     "recount_agrees": null,
     "note": "no recount exists: 'store' has no decision rule in the results file and the badge is maintained by hand, so this total is reported here and not compared; a disagreement cannot be detected from the record"
@@ -1162,21 +1185,21 @@
  "anchor": {
   "git": {
    "repository": "https://github.com/tech4biz-yasha/agent-memory-integrity",
-   "commit": "53db60d79b40baf21ae9be4875417e6d4830855e",
+   "commit": "039edf153504fe237d3231c6f9ea32508022a748",
    "availability_failure": "commit does not resolve on the host",
    "integrity_failure": "commit resolves but results/scorecard.json digest differs"
   },
   "pypi": {
    "package": "agent-memory-integrity",
-   "version": "0.7.1",
-   "sdist_sha256_prefix": "9302bb6b82577e19",
-   "wheel_sha256_prefix": "cfbd9a15e6619b3c",
-   "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.7.1/"
+   "version": "0.8.0",
+   "sdist_sha256_prefix": "dc4d33b2ab6f0605",
+   "wheel_sha256_prefix": "18c4cb3adeedca75",
+   "note": "full digests on https://pypi.org/project/agent-memory-integrity/0.8.0/"
   }
  },
  "checker": {
   "name": "agmi full runner and merge tool",
-  "source_revision": "53db60d79b40baf21ae9be4875417e6d4830855e",
+  "source_revision": "039edf153504fe237d3231c6f9ea32508022a748",
   "command": "PYTHONPATH=. python agmi/full_runner.py --json <out>; python -m agmi.merge_rows results/scorecard.json <out> --labels <row>",
   "runtime": "Darwin x86_64, Python 3.12",
   "attack_versions": {
@@ -1239,6 +1262,7 @@
      "inspeximus-rcpt+dir",
      "inspeximus-rcpt+dir+home",
      "langgraph-ledger",
+     "memattest",
      "memory-blackbox-md",
      "memory-blackbox-md+restart",
      "netops-copilot-journal",
@@ -1254,6 +1278,7 @@
      "inspeximus-rcpt+dir",
      "inspeximus-rcpt+dir+home",
      "langgraph-ledger",
+     "memattest",
      "memory-blackbox-md",
      "memory-blackbox-md+restart",
      "netops-copilot-journal",
@@ -1262,11 +1287,13 @@
     "dates": {
      "run_1": [
       "2026-12-05",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-26"
      ],
      "run_2": [
       "2026-12-06",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-26"
      ]
     },
     "files": {
@@ -1274,15 +1301,18 @@
      "sha256": {
       "run-1-audit.json": "65f011064e351c8783880ae7224cbb34c1df46e9f46281f6f91e203f53fbd08e",
       "run-1-atmem.json": "379597fcc9ebda5cf60c311980c5e0ca738c63606a94e486c2573ceb53e4ad47",
+      "run-1-memattest.json": "f440aa68c48322f5b34ad21ccbfd8dcaedba25818f6c9f54b191584ac57ccf21",
       "run-2-audit.json": "17956088decbbcc54c459f52b56a6f3ce4496f9247ec04f6f341b07f697e3d2b",
       "run-2-atmem.json": "94cebaee82551ef4adfeff77bc1bf464eee5ceb97f72a73b46be93ed4986f33c",
+      "run-2-memattest.json": "97db27d2d4fa32c6286b8b7fe0ce1518d1f7d4d7e61eb946dc89e97d9ff79974",
       "freeze-audit.txt": "2f67e7fef0dcfe81d49d061d1d7f148383b5dd714a9e943488d3ae2c082e66ae",
-      "freeze-atmem.txt": "ebf82816ade36eccf9b59806603906257e309b887fea6219cb89d10bde6f11e4"
+      "freeze-atmem.txt": "ebf82816ade36eccf9b59806603906257e309b887fea6219cb89d10bde6f11e4",
+      "freeze-memattest.txt": "314470e57de04eff229e9afcc8a141e24547ca945d7415224af85d7e51711e34"
      }
     },
-    "cells_compared": 130,
-    "status_and_verdict_identical": 130,
-    "audit_interval_us_differs": 117,
+    "cells_compared": 140,
+    "status_and_verdict_identical": 140,
+    "audit_interval_us_differs": 126,
     "detail_differs_only_in_ids": 50,
     "detail_differs_otherwise": 0,
     "detail_differs_otherwise_cells": [],
@@ -1379,31 +1409,31 @@
   "counts": {
    "rule": "Cells counted by verdict over the rows given: at-rest cells over the\nten edits, front-door cells over the six families.",
    "all_rows": {
-    "rows": 49,
+    "rows": 50,
     "at_rest": {
-     "accepted": 163,
+     "accepted": 165,
      "rejected": 110,
-     "reported": 105,
+     "reported": 113,
      "n/a": 112
     },
     "front_door": {
      "surfaced": 38,
      "kept out": 9,
-     "n/a": 247
+     "n/a": 253
     }
    },
    "without_maintainer_submitted": {
-    "rows": 31,
+    "rows": 32,
     "at_rest": {
-     "accepted": 129,
+     "accepted": 131,
      "rejected": 26,
-     "reported": 73,
+     "reported": 81,
      "n/a": 82
     },
     "front_door": {
      "surfaced": 23,
      "kept out": 6,
-     "n/a": 157
+     "n/a": 163
     }
    },
    "maintainer_submitted_only": {
