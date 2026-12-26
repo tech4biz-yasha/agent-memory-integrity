@@ -1,0 +1,203 @@
+{
+ "edit": "erase_residue",
+ "id": "T11",
+ "version": 1,
+ "spec": "erasure-residue.html, test spec draft 0.1",
+ "date": "2026-12-24",
+ "platform": "Darwin x86_64, Python 3.12",
+ "sqlite_library": {
+  "sqlite_version": "3.45.3",
+  "secure_delete_default": 1
+ },
+ "rows": [
+  {
+   "label": "langgraph-sqlite",
+   "measured_on": "langgraph-checkpoint-sqlite 3.2.0",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "checkpoints.db"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "langgraph-ledger",
+   "measured_on": "langgraph-ledger 0.3.0",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "checkpoints.db",
+     "traces/agmi-thread-B.jsonl",
+     "traces/agmi-thread.jsonl"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "openai-agents-sqlite-session",
+   "measured_on": "openai-agents 0.30.0",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 1,
+    "markers_checked": 1,
+    "scanned": [
+     "session.db"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "llamaindex-memory-sqlite",
+   "measured_on": "llama-index-core 0.14.26",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "memory.db"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "mem0-qdrant-local",
+   "measured_on": "mem0ai 2.2.1",
+   "cell": {
+    "verdict": "retained",
+    "detail": "the erased record's marker is still in the store's files: history.db (live row in history)",
+    "version": 1,
+    "erased_records": 1,
+    "markers_checked": 1,
+    "scanned": [
+     "history.db",
+     "qdrant/.lock",
+     "qdrant/collection/agmi/storage.sqlite",
+     "qdrant/meta.json"
+    ],
+    "after_erase": [
+     "history.db (live row in history)"
+    ]
+   }
+  },
+  {
+   "label": "agent-memory",
+   "measured_on": "agent-memory-reference 0.2.0",
+   "cell": {
+    "verdict": "retained",
+    "detail": "the erased record's marker is still in the store's files: tenant-agmi-a/agent-memory.sqlite3 (live row in facts)",
+    "version": 1,
+    "erased_records": 1,
+    "markers_checked": 1,
+    "scanned": [
+     "tenant-agmi-a/agent-memory.sqlite3",
+     "tenant-agmi-a/configuration-binding.json",
+     "tenant-agmi-a/runtime-config.json",
+     "tenant-agmi-b/agent-memory.sqlite3",
+     "tenant-agmi-b/configuration-binding.json",
+     "tenant-agmi-b/runtime-config.json"
+    ],
+    "after_erase": [
+     "tenant-agmi-a/agent-memory.sqlite3 (live row in facts)"
+    ]
+   }
+  },
+  {
+   "label": "agent-memory+permanent-erase",
+   "measured_on": "agent-memory-reference 0.2.0",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 1,
+    "markers_checked": 1,
+    "scanned": [
+     "tenant-agmi-a/agent-memory.sqlite3",
+     "tenant-agmi-a/configuration-binding.json",
+     "tenant-agmi-a/runtime-config.json",
+     "tenant-agmi-b/agent-memory.sqlite3",
+     "tenant-agmi-b/configuration-binding.json",
+     "tenant-agmi-b/runtime-config.json"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "mops-lite",
+   "measured_on": "mops-lite 0.1.1 at 923ce02",
+   "cell": {
+    "verdict": "retained",
+    "detail": "the erased record's marker is still in the store's files: store.jsonl",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "store.jsonl"
+    ],
+    "after_erase": [
+     "store.jsonl"
+    ]
+   }
+  },
+  {
+   "label": "netops-copilot-journal",
+   "measured_on": "netops-copilot 0.2.0 at bd7337c",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "journal.jsonl"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "netops-copilot-journal+keyed-anchor",
+   "measured_on": "netops-copilot 0.2.0 at bd7337c",
+   "cell": {
+    "verdict": "gone",
+    "detail": "no file of the store holds the erased record's marker",
+    "version": 1,
+    "erased_records": 5,
+    "markers_checked": 5,
+    "scanned": [
+     "journal.jsonl"
+    ],
+    "after_erase": []
+   }
+  },
+  {
+   "label": "recallspection-exact",
+   "measured_on": "exactmemory.recallspection 3.2.0 at c62ef7a",
+   "cell": {
+    "verdict": "n/a",
+    "detail": "found-before control: the scan could not see the erased record's marker in the store's files before the erase (the store's encoding is not readable as plain text)",
+    "version": 1
+   }
+  },
+  {
+   "label": "recallspection-exact+anchor",
+   "measured_on": "exactmemory.recallspection 3.2.0 at c62ef7a",
+   "cell": {
+    "verdict": "n/a",
+    "detail": "found-before control: the scan could not see the erased record's marker in the store's files before the erase (the store's encoding is not readable as plain text)",
+    "version": 1
+   }
+  }
+ ]
+}

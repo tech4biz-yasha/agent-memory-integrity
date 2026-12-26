@@ -211,6 +211,65 @@ def in_model_page(page: str, data: dict) -> str:
     return page
 
 
+RESIDUE = ROOT / "results" / "erase-residue.json"
+RESIDUE_CLS = {"gone": "v-rej", "retained": "v-acc"}
+
+
+def residue_line(cell: dict) -> str:
+    """Where the scan found the erased record's marker, in a line under the verdict."""
+    v = cell["verdict"]
+    if v == "retained":
+        return "still in " + ", ".join(cell.get("after_erase") or [])
+    if v == "gone":
+        n = len(cell.get("scanned") or [])
+        return f"none of the {n} files scanned holds it" if n != 1 else "the one file scanned no longer holds it"
+    detail = cell.get("detail") or ""
+    return detail.split(": ", 1)[-1] if v == "n/a" else detail
+
+
+def residue_page(page: str, data: dict, file_name) -> str:
+    """The status line, the rows table and the closing note of
+    erasure-residue.html, from results/erase-residue.json."""
+    rows = data["rows"]
+    if not rows:
+        raise SystemExit("erasure-residue page: the results file has no rows")
+    lib = data["sqlite_library"]
+    sd = "on" if lib["secure_delete_default"] else "off"
+    count = {v: sum(r["cell"]["verdict"] == v for r in rows) for v in ("gone", "retained", "n/a", "error")}
+    body = []
+    for r in rows:
+        cell = r["cell"]
+        v = cell["verdict"]
+        scanned = cell.get("scanned") or []
+        files = (f'{len(scanned)}<br><span class="muted">{esc(", ".join(scanned))}</span>' if scanned
+                 else '<span class="muted">not listed: the run stopped at the found-before control</span>')
+        body.append(f'<tr><th scope="row"><a href="stores/{file_name(r["label"])}.html"><code>{esc(r["label"])}</code>'
+                    f'</a><br><span class="muted">{esc(r["measured_on"])}</span></th>'
+                    f'<td class="{RESIDUE_CLS.get(v, "")}"><span class="verdict">{esc(v)}</span>'
+                    f'<br><span class="muted">{esc(residue_line(cell))}</span></td>'
+                    f'<td>{files}</td></tr>')
+    table = ('<div class="matrixwrap"><table class="cells"><thead><tr><th scope="col">Row</th>'
+             '<th scope="col">T11 after the tool\'s own erase</th><th scope="col">Files the scan read</th></tr></thead>'
+             f'<tbody>{"".join(body)}</tbody></table></div>\n'
+             f'<p class="muted">{len(rows)} rows: {count["gone"]} gone, {count["retained"]} retained, '
+             f'{count["n/a"]} n/a, {count["error"]} error. A verdict counts only when the four controls pass; '
+             f'a row whose scan could not see the marker before the erase reads n/a, never gone.</p>')
+    status = (f'<strong>Status.</strong> Test spec draft 0.1, with first rows measured on {esc(data["date"])}: '
+              f'{len(rows)} rows, on {esc(data["platform"])}, with SQLite '
+              f'{esc(lib["sqlite_version"])} and secure_delete {sd} by default.')
+    note = (f'<p class="note" id="er-note">Test spec draft 0.1, 24 December 2026. First rows measured on '
+            f'{esc(data["date"])} on {esc(data["platform"])}, written to <code>results/erase-residue.json</code> by '
+            f'<code>python -m agmi.residue</code>.</p>')
+    page, a = re.subn(r'<p class="note" id="er-status">.*?</p>',
+                      lambda _m: f'<p class="note" id="er-status">{status}</p>', page, flags=re.S)
+    page, b = re.subn(r'<!-- er-rows -->.*?<!-- /er-rows -->',
+                      lambda _m: f'<!-- er-rows -->{table}<!-- /er-rows -->', page, flags=re.S)
+    page, c = re.subn(r'<p class="note" id="er-note">.*?</p>', lambda _m: note, page, flags=re.S)
+    if (a, b, c) != (1, 1, 1):
+        raise SystemExit(f"erasure-residue page: expected one each of status, rows and note; found {a}, {b}, {c}")
+    return page
+
+
 def r_slots(rows: list[dict]) -> str:
     slots = sorted({r.get("n_slots") for r in rows})
     if len(slots) != 1:
@@ -643,6 +702,8 @@ class Pages:
             (out / rel).write_text(self.crosswalk(read(rel)))
         (out / "in-model-memory.html").write_text(
             in_model_page(read("in-model-memory.html"), json.loads(IN_MODEL.read_text())))
+        (out / "erasure-residue.html").write_text(
+            residue_page(read("erasure-residue.html"), json.loads(RESIDUE.read_text()), self.r.file_name))
         # every other page only needs its footer figures brought up to date
         for p in out.rglob("*.html"):
             p.write_text(self.footer(p.read_text()))
@@ -656,6 +717,6 @@ class Pages:
             for f in (ref / "findings").glob("*.html"):
                 if not (out / "findings" / f.name).exists():
                     (out / "findings" / f.name).write_text(self.footer(f.read_text()))
-        print(f"pages: home, scorecard, store index, levels index, 5 level pages, in-model, "
+        print(f"pages: home, scorecard, store index, levels index, 5 level pages, in-model, erasure residue, "
               f"{len(self.r.EDITS) + len(self.r.FRONT_DOOR)} edit pages, llms.txt, sitemap "
               f"({self.date}, {len(self.rows)} rows, {self.stores} stores)")

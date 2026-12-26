@@ -100,6 +100,7 @@
 - [AIUC-1 crosswalk](https://agentmemoryintegrity.org/crosswalks/aiuc-1.html)
 - [CSA AI Controls Matrix crosswalk](https://agentmemoryintegrity.org/crosswalks/csa-aicm.html)
 - [In-model memory, the tests and first rows](https://agentmemoryintegrity.org/in-model-memory.html)
+- [Erasure residue (T11), the test and first rows: what a tool's own erase leaves in its files](https://agentmemoryintegrity.org/erasure-residue.html)
 - [Portability, the planned column: does integrity survive an export and import](https://agentmemoryintegrity.org/portability.html)
 - [Cite](https://agentmemoryintegrity.org/cite.html)
 - Internet-Draft: https://datatracker.ietf.org/doc/draft-khandelwal-bpm-agent-memory-integrity/
