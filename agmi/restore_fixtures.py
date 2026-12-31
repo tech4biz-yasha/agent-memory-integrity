@@ -195,7 +195,10 @@ def checker_identity() -> dict:
 
 def isolation(root: Path, ids: list[str]) -> dict:
     """Relax each check in turn, then the two anchor checks together, and record
-    which fixtures change. Run with agmi's reader on the fixture bytes."""
+    which fixtures change. Run with agmi's reader on the fixture bytes.
+    `decision_changed` lists the fixtures whose decision changed under the
+    relaxation; `reason_changed` lists those that kept their decision and
+    changed only their reason. The two lists never overlap."""
     def run(skip: frozenset) -> dict:
         return {fid: verify_case(root / fid / "case.json", skip) for fid in ids}
 
@@ -204,7 +207,10 @@ def isolation(root: Path, ids: list[str]) -> dict:
     for relaxed in [[name] for name in CHECKS] + [["anchored_head_missing", "anchored_head_mismatch"]]:
         got = run(frozenset(relaxed))
         changed = {fid: got[fid] for fid in ids if got[fid] != plain[fid]}
-        relaxations.append({"relaxed": relaxed, "changed": changed, "unchanged_count": len(ids) - len(changed)})
+        decision = sorted(f for f in changed if got[f]["decision"] != plain[f]["decision"])
+        reason = sorted(f for f in changed if got[f]["decision"] == plain[f]["decision"])
+        relaxations.append({"relaxed": relaxed, "changed": changed, "decision_changed": decision,
+                            "reason_changed": reason, "unchanged_count": len(ids) - len(changed)})
     ident = checker_identity()
     return {"suite": SUITE, "checker": ident["checker"], "checker_revision": ident["checker_revision"],
             "unrelaxed": plain, "relaxations": relaxations}

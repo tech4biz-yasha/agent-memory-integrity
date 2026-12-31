@@ -4,6 +4,8 @@
   "relaxations": [
     {
       "changed": {},
+      "decision_changed": [],
+      "reason_changed": [],
       "relaxed": [
         "signature_invalid"
       ],
@@ -11,6 +13,8 @@
     },
     {
       "changed": {},
+      "decision_changed": [],
+      "reason_changed": [],
       "relaxed": [
         "anchor_signature_invalid"
       ],
@@ -18,6 +22,8 @@
     },
     {
       "changed": {},
+      "decision_changed": [],
+      "reason_changed": [],
       "relaxed": [
         "record_from_other_chain"
       ],
@@ -25,6 +31,8 @@
     },
     {
       "changed": {},
+      "decision_changed": [],
+      "reason_changed": [],
       "relaxed": [
         "chain_link_broken"
       ],
@@ -37,6 +45,10 @@
           "reason": "anchored_head_mismatch"
         }
       },
+      "decision_changed": [],
+      "reason_changed": [
+        "MR-01"
+      ],
       "relaxed": [
         "anchored_head_missing"
       ],
@@ -49,6 +61,10 @@
           "reason": "records_after_last_anchor"
         }
       },
+      "decision_changed": [
+        "MR-02"
+      ],
+      "reason_changed": [],
       "relaxed": [
         "anchored_head_mismatch"
       ],
@@ -65,6 +81,11 @@
           "reason": "records_after_last_anchor"
         }
       },
+      "decision_changed": [
+        "MR-01",
+        "MR-02"
+      ],
+      "reason_changed": [],
       "relaxed": [
         "anchored_head_missing",
         "anchored_head_mismatch"

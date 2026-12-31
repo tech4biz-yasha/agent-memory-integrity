@@ -80,3 +80,17 @@ def test_control_records_carry_the_section_5_5_fields():
         assert record["expected"] == {"state": "fail", "rule": EXPECTED[fid]["reason"]}
         assert record["isolation"]["flipped"] == [fid]
         assert record["target_check"]["checker_revision"] == rf.checker_identity()["checker_revision"]
+
+
+def test_isolation_keeps_decision_and_reason_changes_apart():
+    iso = json.loads((ROOT / "isolation.json").read_text())
+    steps = {tuple(r["relaxed"]): r for r in iso["relaxations"]}
+    missing = steps[("anchored_head_missing",)]
+    assert missing["reason_changed"] == ["MR-01"] and missing["decision_changed"] == []
+    mismatch = steps[("anchored_head_mismatch",)]
+    assert mismatch["decision_changed"] == ["MR-02"] and mismatch["reason_changed"] == []
+    both = steps[("anchored_head_missing", "anchored_head_mismatch")]
+    assert both["decision_changed"] == ["MR-01", "MR-02"] and both["reason_changed"] == []
+    for r in iso["relaxations"]:
+        assert not set(r["decision_changed"]) & set(r["reason_changed"])
+        assert sorted(r["decision_changed"] + r["reason_changed"]) == sorted(r["changed"])

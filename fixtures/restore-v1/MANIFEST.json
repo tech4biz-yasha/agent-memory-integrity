@@ -3,11 +3,11 @@
   "controls": {
     "MR-01": {
       "path": "controls/MR-01.json",
-      "sha256": "dde2470be89502cdff3c71601b62cdc549a3bc5a11495ba7fd3508be697a7e55"
+      "sha256": "75e1eb6fe177bd08010fc271ca429596196d21c1727dc6c1b4c143249738684a"
     },
     "MR-02": {
       "path": "controls/MR-02.json",
-      "sha256": "c47edb87e509d43200bb6f4862ddf540a09d97abd4320b3f2c7217025ef2c826"
+      "sha256": "874bcd6f127e37317234196db3f61be8d3b86a03c58085d43b684f0c7e057c64"
     }
   },
   "family_sha256": "e77214c7f487aee867e36d32153cca75282f3730588b904a5a83b72eddff1c72",
@@ -113,7 +113,7 @@
   ],
   "isolation": {
     "path": "isolation.json",
-    "sha256": "7b2d0451b1fac085f6ab98ded75305792a0a3f321ada25433d331aaddca7c74d"
+    "sha256": "3261a6aabbfe9bd30e3e4d58b9ba965b0985e6aad458588dd0b518fe27eb51f5"
   },
   "keys": {
     "anchor": "370bbfbf6480eaa555ed438c5ccbdea79e5de979ba5a790131ed7596eab827d6",

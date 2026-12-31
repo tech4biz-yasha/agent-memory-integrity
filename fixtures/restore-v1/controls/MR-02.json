@@ -22,7 +22,7 @@
   "isolation": {
     "evidence": {
       "ref": "https://github.com/tech4biz-yasha/agent-memory-integrity/blob/main/fixtures/restore-v1/isolation.json",
-      "sha256": "7b2d0451b1fac085f6ab98ded75305792a0a3f321ada25433d331aaddca7c74d"
+      "sha256": "3261a6aabbfe9bd30e3e4d58b9ba965b0985e6aad458588dd0b518fe27eb51f5"
     },
     "flipped": [
       "MR-02"
