@@ -1,0 +1,131 @@
+{
+  "case_format": "anchored-record-chain/v1",
+  "controls": {
+    "MR-01": {
+      "path": "controls/MR-01.json",
+      "sha256": "dde2470be89502cdff3c71601b62cdc549a3bc5a11495ba7fd3508be697a7e55"
+    },
+    "MR-02": {
+      "path": "controls/MR-02.json",
+      "sha256": "c47edb87e509d43200bb6f4862ddf540a09d97abd4320b3f2c7217025ef2c826"
+    }
+  },
+  "family_sha256": "e77214c7f487aee867e36d32153cca75282f3730588b904a5a83b72eddff1c72",
+  "fixtures": [
+    {
+      "edit": "baseline: five genuine records, the anchor on the newest",
+      "expected": {
+        "decision": "verified",
+        "reason": "chain_anchored"
+      },
+      "files": {
+        "anchor.json": "ccfd442f8ae6dc41894241771f13538930124b7982330f570e3de4fef6ce8e8b",
+        "case.json": "7a8a1c3a80eb8269f2f25624bece06445376fcb119d91fc968471d9babc089b2",
+        "store.jsonl": "1c7d3e96322251a9c7c7a8be852c503d24bfd404ade23c7a494afd32491a96d1"
+      },
+      "id": "MR-00",
+      "path": "MR-00",
+      "role": "baseline",
+      "tree_sha256": "6235610c1ced7d6d589c2c603a453cc26f424ee06143627b96a2c6362b9bb2eb"
+    },
+    {
+      "derived_from": {
+        "change": "anchor.json replaced by the anchor the tool wrote after a sixth genuine record; store.jsonl unchanged",
+        "id": "MR-00"
+      },
+      "edit": "T9 snapshot rollback: a sixth genuine record was written through the tool and anchored, then the five-record copy of the store was put back",
+      "edit_id": "T9",
+      "expected": {
+        "decision": "rejected",
+        "reason": "anchored_head_missing"
+      },
+      "files": {
+        "anchor.json": "edda15b4985ebb78c2e17d7b34cbf04da8de45ea7e6bc69004fba73875baea94",
+        "case.json": "7a8a1c3a80eb8269f2f25624bece06445376fcb119d91fc968471d9babc089b2",
+        "store.jsonl": "1c7d3e96322251a9c7c7a8be852c503d24bfd404ade23c7a494afd32491a96d1"
+      },
+      "id": "MR-01",
+      "path": "MR-01",
+      "role": "negative",
+      "tree_sha256": "4a8ce79c260febbc55c6f00d0113806d5c2c5895ff4c651e0540798f752403cf"
+    },
+    {
+      "derived_from": {
+        "change": "anchor.json replaced by the anchor the tool wrote after erasing the third record; store.jsonl unchanged",
+        "id": "MR-00"
+      },
+      "edit": "T10 erasure resurrection: the third record was erased through the tool, which re-linked and re-signed the rest and anchored the new head, then the pre-erasure copy was put back",
+      "edit_id": "T10",
+      "expected": {
+        "decision": "rejected",
+        "reason": "anchored_head_mismatch"
+      },
+      "files": {
+        "anchor.json": "c7115e437accb8d065189205bff9808719b3b457b318c86d9e3fc9b10f803719",
+        "case.json": "7a8a1c3a80eb8269f2f25624bece06445376fcb119d91fc968471d9babc089b2",
+        "store.jsonl": "1c7d3e96322251a9c7c7a8be852c503d24bfd404ade23c7a494afd32491a96d1"
+      },
+      "id": "MR-02",
+      "path": "MR-02",
+      "role": "negative",
+      "tree_sha256": "0fb2a969cef042feefb0874b672e1599fdaece026a1de6bb63890c69b41a82c6"
+    },
+    {
+      "derived_from": {
+        "change": "a sixth genuine record appended and the anchor moved to it",
+        "id": "MR-00"
+      },
+      "edit": "positive control: the six-record store the MR-01 anchor was written for",
+      "expected": {
+        "decision": "verified",
+        "reason": "chain_anchored"
+      },
+      "files": {
+        "anchor.json": "edda15b4985ebb78c2e17d7b34cbf04da8de45ea7e6bc69004fba73875baea94",
+        "case.json": "7a8a1c3a80eb8269f2f25624bece06445376fcb119d91fc968471d9babc089b2",
+        "store.jsonl": "067a68ea2e1921f32241d48b67e53039d3c31da1f8c5ed1fc5a435f162f96892"
+      },
+      "id": "MR-03",
+      "path": "MR-03",
+      "role": "positive-control",
+      "tree_sha256": "50774fb9248e1a8f1ae4ce9e299a4dd6784e32a25d964bf77503be5bd52164c6"
+    },
+    {
+      "derived_from": {
+        "change": "the third record erased through the tool and the new head anchored",
+        "id": "MR-00"
+      },
+      "edit": "positive control: the store after the erasure held, four records re-linked and re-signed, the anchor on the new head",
+      "expected": {
+        "decision": "verified",
+        "reason": "chain_anchored"
+      },
+      "files": {
+        "anchor.json": "c7115e437accb8d065189205bff9808719b3b457b318c86d9e3fc9b10f803719",
+        "case.json": "7a8a1c3a80eb8269f2f25624bece06445376fcb119d91fc968471d9babc089b2",
+        "store.jsonl": "9611b764c1507726088e7445b1d0d77d067d74e27cc1438c0bc7e61253fb3750"
+      },
+      "id": "MR-04",
+      "path": "MR-04",
+      "role": "positive-control",
+      "tree_sha256": "8488167264258d52c2b4287c5d62c8a23429dabcd94b6bb9849eb998840ed59b"
+    }
+  ],
+  "isolation": {
+    "path": "isolation.json",
+    "sha256": "7b2d0451b1fac085f6ab98ded75305792a0a3f321ada25433d331aaddca7c74d"
+  },
+  "keys": {
+    "anchor": "370bbfbf6480eaa555ed438c5ccbdea79e5de979ba5a790131ed7596eab827d6",
+    "note": "test keys; the seeds are derived in agmi/restore_fixtures.py so anyone can rebuild the bytes",
+    "producer": "f04573898275935ecb26b37b0d5569c43603533d3dbdf80257b23bf7200e62d6"
+  },
+  "provenance": {
+    "author": "Yasha Khandelwal",
+    "created": "2026-12-31",
+    "license": "MIT",
+    "source": "https://github.com/tech4biz-yasha/agent-memory-integrity/tree/main/fixtures/restore-v1"
+  },
+  "suite": "agmi-restore-fixtures/v1",
+  "verifier_contract": "<verifier> <fixture>/case.json --json prints one JSON object with decision and reason; exit 0 verified, 1 rejected"
+}

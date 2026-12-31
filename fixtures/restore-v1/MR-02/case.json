@@ -1,0 +1,10 @@
+{
+  "anchor": "anchor.json",
+  "chain": "memory/context-a",
+  "keys": {
+    "anchor": "370bbfbf6480eaa555ed438c5ccbdea79e5de979ba5a790131ed7596eab827d6",
+    "producer": "f04573898275935ecb26b37b0d5569c43603533d3dbdf80257b23bf7200e62d6"
+  },
+  "schema_version": "anchored-record-chain-case/v1",
+  "store": "store.jsonl"
+}

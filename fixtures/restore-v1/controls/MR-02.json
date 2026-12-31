@@ -1,0 +1,45 @@
+{
+  "derived_from": {
+    "change": "anchor.json replaced by the anchor the tool wrote after erasing the third record; store.jsonl unchanged",
+    "ref": "https://github.com/tech4biz-yasha/agent-memory-integrity/tree/main/fixtures/restore-v1/MR-00",
+    "sha256": "6235610c1ced7d6d589c2c603a453cc26f424ee06143627b96a2c6362b9bb2eb"
+  },
+  "expected": {
+    "rule": "anchored_head_mismatch",
+    "state": "fail"
+  },
+  "fixture_id": "MR-02",
+  "input": {
+    "tree": {
+      "entries": 3,
+      "manifest": {
+        "ref": "https://github.com/tech4biz-yasha/agent-memory-integrity/blob/main/fixtures/restore-v1/MR-02/MANIFEST.sha256",
+        "sha256": "0fb2a969cef042feefb0874b672e1599fdaece026a1de6bb63890c69b41a82c6"
+      },
+      "shape": "flat"
+    }
+  },
+  "isolation": {
+    "evidence": {
+      "ref": "https://github.com/tech4biz-yasha/agent-memory-integrity/blob/main/fixtures/restore-v1/isolation.json",
+      "sha256": "7b2d0451b1fac085f6ab98ded75305792a0a3f321ada25433d331aaddca7c74d"
+    },
+    "flipped": [
+      "MR-02"
+    ],
+    "relaxed_rule": "anchored_head_mismatch",
+    "unchanged_count": 4
+  },
+  "provenance": {
+    "author": "Yasha Khandelwal",
+    "created": "2026-12-31",
+    "license": "MIT",
+    "source": "https://github.com/tech4biz-yasha/agent-memory-integrity/tree/main/fixtures/restore-v1"
+  },
+  "target_check": {
+    "check_id": "anchored_head_mismatch",
+    "checker_revision": "sha256:83b1c696e408ce4bfd0bed0124f078b996c6f3475c001f4d217cbb3ff5fb80dc",
+    "config_digest": "2450eaeab5954e84ece3d0176a18182ad0461071483ed8750f32c5279e09ce10"
+  },
+  "why_must_fail": "The anchor commits to the head the tool wrote after the erasure, and the store holds the pre-erasure history with the erased record in it."
+}

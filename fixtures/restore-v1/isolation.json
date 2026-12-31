@@ -1,0 +1,98 @@
+{
+  "checker": "agmi.anchored_chain",
+  "checker_revision": "sha256:83b1c696e408ce4bfd0bed0124f078b996c6f3475c001f4d217cbb3ff5fb80dc",
+  "relaxations": [
+    {
+      "changed": {},
+      "relaxed": [
+        "signature_invalid"
+      ],
+      "unchanged_count": 5
+    },
+    {
+      "changed": {},
+      "relaxed": [
+        "anchor_signature_invalid"
+      ],
+      "unchanged_count": 5
+    },
+    {
+      "changed": {},
+      "relaxed": [
+        "record_from_other_chain"
+      ],
+      "unchanged_count": 5
+    },
+    {
+      "changed": {},
+      "relaxed": [
+        "chain_link_broken"
+      ],
+      "unchanged_count": 5
+    },
+    {
+      "changed": {
+        "MR-01": {
+          "decision": "rejected",
+          "reason": "anchored_head_mismatch"
+        }
+      },
+      "relaxed": [
+        "anchored_head_missing"
+      ],
+      "unchanged_count": 4
+    },
+    {
+      "changed": {
+        "MR-02": {
+          "decision": "verified",
+          "reason": "records_after_last_anchor"
+        }
+      },
+      "relaxed": [
+        "anchored_head_mismatch"
+      ],
+      "unchanged_count": 4
+    },
+    {
+      "changed": {
+        "MR-01": {
+          "decision": "verified",
+          "reason": "chain_anchored"
+        },
+        "MR-02": {
+          "decision": "verified",
+          "reason": "records_after_last_anchor"
+        }
+      },
+      "relaxed": [
+        "anchored_head_missing",
+        "anchored_head_mismatch"
+      ],
+      "unchanged_count": 3
+    }
+  ],
+  "suite": "agmi-restore-fixtures/v1",
+  "unrelaxed": {
+    "MR-00": {
+      "decision": "verified",
+      "reason": "chain_anchored"
+    },
+    "MR-01": {
+      "decision": "rejected",
+      "reason": "anchored_head_missing"
+    },
+    "MR-02": {
+      "decision": "rejected",
+      "reason": "anchored_head_mismatch"
+    },
+    "MR-03": {
+      "decision": "verified",
+      "reason": "chain_anchored"
+    },
+    "MR-04": {
+      "decision": "verified",
+      "reason": "chain_anchored"
+    }
+  }
+}
